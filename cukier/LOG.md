@@ -4,3 +4,10 @@
 - Decyzje: GitHub Pages zamiast Cloudflare (jak gry Łucji i Róży, push = wdrożenie); kitrunek 40 szt. i 15% ryzyka; rower/wózek skalują czas i siły razem.
 - Niedokończone / ryzyka: nic nie testowane na prawdziwym telefonie; balans (koszt pól, ceny sprzętu, 75 min do Skansenu) nie sprawdzony graniem; sprzęt znika po dniu (tylko kitrunek się przenosi).
 - Następny krok: zagrać partię na telefonie i spisać uwagi, potem poprawki balansu.
+
+## 2026-11-26 16:03 — Menel: pakiet A, poprawki z telefonu, backlog
+- Zrobione: pakiet A (balans cen botem, dźwięki i wibracja, samouczek, większe napisy); pasek planszy nie zasłania pól; prawdziwa data w HUD; „Przykitraj butelki”; BACKLOG.md. Opublikowane jako v9.
+- Zmienione pliki: public/index.html, public/sw.js, narzedzia/bot.js, BACKLOG.md, NOTATKI.md, cukier/.
+- Decyzje: tańszy sprzęt, bo poza torbami się nie opłacał; jedna lista pomysłów w BACKLOG.md.
+- Niedokończone / ryzyka: cały dzień nie zagrany na telefonie; dźwięki, siły i nowe ceny niesprawdzone graniem.
+- Następny krok: zagrać dzień na telefonie i spisać 3 rzeczy, które wkurzają.
