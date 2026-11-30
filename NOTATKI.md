@@ -63,3 +63,5 @@ Wymyślone: „Ławka pod blokiem” (start), „Sklep z punktem zwrotu” (godz
 - v28: zlecenia (popup): Zbychu na Letnisku (8 szklanych → 11 zł), starsza pani na Rynku (zakupy ze sklepu w 4 h → 5 zł, +30 sił), Pan z działki przy OKiS (klucz znad Biezdruchowa → 10 zł). Naraz jedno, postać raz dziennie. Kwoty na oko.
 - v29: Poznań etap 1 (ekran 2, kolumny 36-53): Dworzec, Żabka 24 h i 4 miejsca w centrum (v30). Odblokowanie: torba, worek, rower z wózkiem. Bilet 50 zł, gapa 30% złapania (mandat 100 zł, koniec w Pobiedziskach), 40 min jazdy.
 - v30: dzielnice (ekrany 3-6): Wilda, Piątkowo, Jeżyce, Rataje, po 8 miejsc i Żabka (na Dworcu też 8 i Żabka) 6–23; przejście strzałką 30 min pieszo / 15 rower. Układ ulic i liczby butelek na oko.
+
+- v31 (30.11): styl 1 (niebiesko-żółty, wzór design/propozycje/wariant-1.png), czcionka Baloo 2 w public/fonts (OFL), pasek przy „Cele”. Tła i postać: osobny krok.

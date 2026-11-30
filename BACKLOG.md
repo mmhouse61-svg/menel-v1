@@ -18,8 +18,8 @@ Rozmiar: S = jedna krótka sesja, M = jedna sesja, L = kilka sesji.
   - Plan 30.11 (etap 1 w v29, etap 2 w v30; zostały misje (etap 3)): przycisk „🚆 Poznań” pod „◀ Wsie” po kupieniu torby, worka i roweru z wózkiem; dworzec PKP, 40 min jazdy; bilet 50 zł albo gapa (30% złapania → Biskupice, mandat 100 zł; za mało = zabierają wszystko).
   - 5 plansz: środek Dworzec Główny, lewo Wilda, prawo Piątkowo, góra Jeżyce, dół Rataje; przejścia strzałkami. Etapy: 1) dojazd + Dworzec (sklep 24 h, powrót), 2) cztery dzielnice.
   - Na każdej z 5 planszy (też na Dworcu) Żabka: zwrot butelek, jedzenie i picie. Godziny 6–23, tylko Żabka w centrum (Dworzec Główny) całodobowa. Dodatkowe misje w Poznaniu jako etap 3.
-- [ ] Bilet za 50 zł albo jazda na gapę; po złapaniu wysiadasz w Biskupicach i płacisz 100 zł mandatu (S)
-- [ ] Poznań: znane wszystkim miejsca i sklep 24 h (L)
+- [x] Bilet za 50 zł albo jazda na gapę; po złapaniu wysiadasz w Biskupicach i płacisz 100 zł mandatu (S)
+- [x] Poznań: znane wszystkim miejsca i sklep 24 h (L)
 - [ ] Możliwość dojechania dalej, kolejny etap (L, kierunek do ustalenia)
 
 ## 2. Więcej życia w grze

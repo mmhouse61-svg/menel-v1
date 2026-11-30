@@ -121,6 +121,39 @@ button{font:inherit;color:inherit}
   .btn b{font-size:19px} .btn small{font-size:14px} #bag{font-size:18px} #log{font-size:17px}
 }
 @media (max-height:360px){ #locname p{font-size:11.5px} .btn{padding:6px 7px;min-height:40px} .btn b{font-size:13px} }
+/* styl 1: niebiesko-żółty (design/propozycje/wariant-1.png) */
+@font-face{font-family:'Baloo';font-weight:100 600;font-display:swap;src:url(fonts/b600.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:'Baloo';font-weight:100 600;font-display:swap;src:url(fonts/b600x.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+1E00-1E9F,U+20A0-20AB}
+@font-face{font-family:'Baloo';font-weight:700 900;font-display:swap;src:url(fonts/b800.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:'Baloo';font-weight:700 900;font-display:swap;src:url(fonts/b800x.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+1E00-1E9F,U+20A0-20AB}
+:root{--bg:#0c1f4d;--panel:#132a63;--panel2:#1b3a80;--line:#3a5cab;--txt:#fff;--dim:#b4c4ee;--sodium:#ffb21e;--sodium2:#ffd53a;--green:#6fd04a;--blood:#ef5b3b;--plastic:#7fd4ff;--glass:#7fe8a8}
+html,body{font-family:'Baloo',system-ui,sans-serif;font-weight:600}
+#hud{background:linear-gradient(#173474,#0f2558);border-bottom:2px solid var(--line)}
+#hud .clock{background:var(--sodium2);color:#10224f;border-radius:10px;padding:0 10px;line-height:1.35;box-shadow:0 3px 0 #b77c00}
+.bar{background:#08163a;border:2px solid var(--line);border-radius:9px;height:12px;overflow:hidden}
+.bar i{border-radius:9px}
+#side{border-left:2px solid var(--line)}
+#locname h1{font-weight:800;line-height:1.1;text-shadow:0 2px 0 #10224f,2px 0 0 #10224f,-2px 0 0 #10224f,0 -2px 0 #10224f,0 4px 0 #10224f}
+#locname p{opacity:1;text-shadow:0 1px 3px #000}
+#tag{background:#132a63cc;border:1px solid var(--line);border-radius:6px;color:var(--txt)}
+#log div{background:#0c1f4dd9;border-radius:6px}
+.btn{background:var(--panel2);border:2px solid var(--line);border-radius:12px;box-shadow:0 3px 0 #08163a}
+.btn b{font-weight:800;line-height:1.2}
+.btn small{color:var(--dim)}
+#actions .btn,#intro .btn,#mapgo,#tutnext{background:linear-gradient(#ffe14d,#ffb81c);border-color:#fff0a0;box-shadow:0 3px 0 #a86d00}
+#actions .btn b,#actions .btn small,#intro .btn b,#intro .btn small,#mapgo b,.btn #tutnext{color:#10224f}
+#actions .btn:active,#intro .btn:active,#mapgo:active{background:#ffc42e;box-shadow:0 1px 0 #a86d00}
+#actions .btn:hover:not([disabled]){background:#ffe873;border-color:#fff}
+#actions .btn.wide{background:var(--panel2);border-color:var(--line);box-shadow:0 3px 0 #08163a}
+#actions .btn.wide b{color:var(--sodium2)} #actions .btn.wide small{color:var(--txt)}
+#bag{background:#0f2558;border-top:2px solid var(--line)}
+#bag .row{gap:10px;align-items:center} #bag .row span:first-child{min-width:0} #bag .row span:last-child{white-space:nowrap}
+.gbar{height:8px;border-radius:6px;border:1px solid var(--line);overflow:hidden;background:#08163a} .gbar i{background:var(--sodium)}
+#actions .btn[disabled]{background:var(--panel2);border-color:var(--line);box-shadow:none;opacity:.45}
+#actions .btn[disabled] b,#actions .btn[disabled] small{color:var(--txt)}
+#map{background:#0c1f4d} #mapbar{background:#0f2558}
+.ov{background:#08163af2}
+.hb{border-radius:8px}
 </style>
 </head>
 <body>
@@ -1060,7 +1093,7 @@ function render(){
   a+=`<button class="btn" onclick="rest()"><b>💤 Odpocznij</b><small>60 min · +${restGain()} sił</small></button>`;
   if(canSleep()) a+=`<button class="btn" onclick="sleepNight()"><b>🌙 Śpij do rana</b><small>pobudka 7:00</small></button>`;
   if(S.inf){const nx=Object.keys(GOALS).find(k=>!own(k));
-    a+=`<button class="btn wide" onclick="showGoals()"><b>🎯 Cele</b><small>${nx?`${GOALS[nx].ic} ${GOALS[nx].n}: ${zl(S.cash)} / ${zl(GOALS[nx].price)}`:'wszystko zdobyte'}</small></button>`;}
+    a+=`<button class="btn wide" onclick="showGoals()"><b>🎯 Cele</b><small>${nx?`${GOALS[nx].ic} ${GOALS[nx].n}: ${zl(S.cash)} / ${zl(GOALS[nx].price)}`:'wszystko zdobyte'}</small>${nx?`<span class="gbar"><i style="width:${Math.min(100,S.cash/GOALS[nx].price*100)}%"></i></span>`:''}</button>`;}
   if(l.id==='skansen'&&!isOpen(l,S.t)) a+=`<button class="btn wide" disabled><b>Skansen zamknięty</b><small>czynny 8:00–20:00</small></button>`;
   document.getElementById('actions').innerHTML=a;
   const n=S.bagP+S.bagG;
@@ -1321,7 +1354,7 @@ function startGame(inf){
   if(!seen)showTut();
 }
 /* ten sam numer co WERSJA w sw.js */
-document.getElementById('ver').textContent='v30';
+document.getElementById('ver').textContent='v31';
 S=newState(); render(); soundIcon(); drawMenu();
 addEventListener('pagehide',saveGame);
 </script>
