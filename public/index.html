@@ -70,6 +70,8 @@ button{font:inherit;color:inherit}
 #mapinfo{flex:1;min-width:0}
 #mapbar .btn{min-height:36px;padding:6px 14px;text-align:center}
 .tile.ok{cursor:pointer}
+.cloud{pointer-events:none;opacity:.38;animation:cloud linear infinite}
+@keyframes cloud{from{transform:translateX(-180px)}to{transform:translateX(860px)}}
 .tc{fill:#aaa396;font-size:12px;text-anchor:middle;font-family:inherit}
 .tc.on{fill:#ffcf7a;font-weight:bold;text-anchor:end;font-size:12px;paint-order:stroke;stroke:#000;stroke-width:2.5px}
 .pl{font-size:10.5px;font-weight:bold;fill:#e9e2d4;paint-order:stroke;stroke:#000;stroke-width:2.5px;text-anchor:middle;font-family:inherit}
@@ -612,7 +614,7 @@ function loopSnd(n,on){
 }
 function ambient(){ if(!AC)return;
   loopSnd('muzyka',!MUTE&&!MUZOFF);
-  loopSnd('deszcz',!MUTE&&!!(S&&S.live&&!S.over&&S.wx&&S.wx.w==='deszcz'));
+  loopSnd('deszcz',!MUTE&&!!(S&&S.live&&!S.over&&S.wx&&S.wx.now==='deszcz'));
 }
 function audioStart(){ const C=window.AudioContext||window.webkitAudioContext; if(!C)return;
   if(!AC){AC=new C(); loadSfx();} if(AC.state==='suspended'&&!document.hidden)AC.resume(); ambient(); }
@@ -774,13 +776,13 @@ function ridesOffered(){ return S.ride==='rowerwozek'?[]:S.ride?['rowerwozek']:O
 const SW=18, COLS=126, ROWS=8;
 const screenOf=c=>(c/SW)|0;   // 2 = Poznań Główny (dojazd pociągiem), 3-6 = dzielnice
 const GRID=[
-"FRRFFFFFFFFFFFFGGGFFFFRGGWWWGRGRGGGGHHRHHHHHRHHHHHRHHHHHHRHHHHHRHHHHHRHHHHRHHHHHRHHHHHRHHHHHHRHHHHHRHHHHHRHHHHRHHHHHRHHHHHRHHH",
-"FFRRRFFFFFFGGGGGGGFGGGGRGWWWRRGRGRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
-"FFFFRRRGGGGGGGGGGGFFGGGGRRGWRHRRRRGGHHRHHGGGRHHHHHRHGGGGHRHHHHHRGGGHHRHHHHRHHGGGRHHHHHRHGGGGHRHHHHHRGGGHHRHHHHRHHGGGRHHHHHRHGG",
-"FWWWWFRRRGGGGGGGGGRRRRGGGRRRRRRRHGFFRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
-"FFWWWWFGRRRRGGGGGGGWWRGGRRRHRHRRGGGFHHRHHHHHRHHHHHRHHHHHHRHHHHHRHHHHHRHHHHRHHHHHRHHHHHRHHHHHHRHHHHHRHHHHHRHHHHRHHHHHRHHHHHRHHH",
-"FFFFFFFGWWWRRRRRGGRRRRRRRHRRRRWRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
-"FFFFFFFFWWWGGRGHGGGRGGGGRRHRHRGWRGGFGGRHHHRHHHRHHHRGGFFGGRHHHRHHHRHHHRGGGGRHHHRHHHRHHHRGGFFGGRHHHRHHHRHHHRGGGGRHHHRHHHRHHHRGGF",
+"FRRFFFFFFFFFFFFGGGFFFFRRGWWWGRGRGGGGHHRHHHHHRHHHHHRHHHHHHRHHHHHRHHHHHRHHHHRHHHHHRHHHHHRHHHHHHRHHHHHRHHHHHRHHHHRHHHHHRHHHHHRHHH",
+"FFRRRFFFFFFGGGGGGGFGGGGRGWWWRRGRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+"FFFFRRRGGGGGGGGGGGFFGGGRRRGWRHRRRRGGHHRHHGGGRHHHHHRHGGGGHRHHHHHRGGGHHRHHHHRHHGGGRHHHHHRHGGGGHRHHHHHRGGGHHRHHHHRHHGGGRHHHHHRHGG",
+"FWWWWFRRRGGGGGGGGGRRRRGRGRRRRRRRRRFFRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+"FFWWWWFGRRRRGGGGGGGWWRGRRRRHRHRRGRGFHHRHHHHHRHHHHHRHHHHHHRHHHHHRHHHHHRHHHHRHHHHHRHHHHHRHHHHHHRHHHHHRHHHHHRHHHHRHHHHHRHHHHHRHHH",
+"FFFFFFFGWWWRRRRRGGRRRRRRRRRRRRWRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+"FFFFFFFFWWWGGRGHGGGRGGGRRRHRRRGWRRGFGGRHHHRHHHRHHHRGGFFGGRHHHRHHHRHHHRGGGGRHHHRHHHRHHHRGGFFGGRHHHRHHHRHHHRGGGGRHHHRHHHRHHHRGGF",
 "FFFFFFFFFFFFWWGGGGFRRRRRRGGGRRGWRFFFGGRRRRRRRRRRRRRGFFFFGRRRRRRRRRRRRRGGGGRRRRRRRRRRRRRGFFFFGRRRRRRRRRRRRRGGGGRRRRRRRRRRRRRGFF"];
 /* t = minut na pole, e = siły na pole (pieszo); ok = można wejść */
 const TERR={
@@ -790,7 +792,7 @@ const TERR={
  W:{n:'woda',    fill:'#10202e', ok:0},
  H:{n:'budynki', fill:'#0f0e12', ok:0},
 };
-const PLACES={lawka:[28,5],sklep:[27,5],rynek:[30,4],michal:[31,3],duch:[31,2],kazimierz:[29,3],pkp:[27,3],letnisko:[18,5],okis:[29,6],dobre:[32,6],biezdruchowo:[28,1],skansen:[21,4],zlotniczki:[14,5],wronczyn:[8,3],steszewko:[1,0],szuwarek:[13,6],czapka:[14,6],maciejowa:[15,4],kosciolw:[9,3],sklepw:[7,3],eco:[2,0],ryj:[4,2],dworzecp:[44,3],zabkap:[46,3],zabkaw:[63,3],wildarynek:[60,3],wildapark:[66,5],zabkapi:[81,3],pst:[77,1],bloki:[83,5],zabkaj:[99,3],jezrynek:[96,3],zoo:[102,1],zabkara:[117,3],malta:[114,5],posnania:[120,3],cegielski:[58,1],debina:[68,1],wieza:[85,1],morasko:[76,5],rusalka:[93,5],teatr:[105,5],termy:[112,1],politechnika:[121,1],staryrynek:[49,5],browar:[40,5],zamek:[40,1],wolnosci:[49,1],okraglak:[37,3],tumski:[52,3],cytadela:[43,7],szyca:[55,5],wartostrada:[58,7],bema:[69,7],hetmanska:[70,3],batorego:[88,5],sobieskiego:[73,3],zurawiniec:[79,7],fort:[74,7],rialto:[91,1],botanik:[101,7],golecin:[106,1],solacz:[95,7],nowezoo:[124,5],kopiec:[110,7],rondorataje:[109,3],parkrataje:[118,7]};
+const PLACES={lawka:[28,5],sklep:[25,5],rynek:[30,4],michal:[33,3],duch:[32,1],kazimierz:[28,3],pkp:[25,3],letnisko:[18,5],okis:[28,7],dobre:[32,6],biezdruchowo:[28,1],skansen:[21,4],zlotniczki:[14,5],wronczyn:[8,3],steszewko:[1,0],szuwarek:[13,6],czapka:[14,6],maciejowa:[15,4],kosciolw:[9,3],sklepw:[7,3],eco:[2,0],ryj:[4,2],dworzecp:[44,3],zabkap:[46,3],zabkaw:[63,3],wildarynek:[60,3],wildapark:[66,5],zabkapi:[81,3],pst:[77,1],bloki:[83,5],zabkaj:[99,3],jezrynek:[96,3],zoo:[102,1],zabkara:[117,3],malta:[114,5],posnania:[120,3],cegielski:[58,1],debina:[68,1],wieza:[85,1],morasko:[76,5],rusalka:[93,5],teatr:[105,5],termy:[112,1],politechnika:[121,1],staryrynek:[49,5],browar:[40,5],zamek:[40,1],wolnosci:[49,1],okraglak:[37,3],tumski:[52,3],cytadela:[43,7],szyca:[55,5],wartostrada:[58,7],bema:[69,7],hetmanska:[70,3],batorego:[88,5],sobieskiego:[73,3],zurawiniec:[79,7],fort:[74,7],rialto:[91,1],botanik:[101,7],golecin:[106,1],solacz:[95,7],nowezoo:[124,5],kopiec:[110,7],rondorataje:[109,3],parkrataje:[118,7]};
 const SHORT={lawka:'Ławka',sklep:'Sklep',rynek:'Rynek',michal:'Michał',duch:'Duch',kazimierz:'Pomnik',pkp:'PKP',letnisko:'Letn.',okis:'OKiS',dobre:'Dobre',biezdruchowo:'Biezdr.',skansen:'Skansen',zlotniczki:'Złotn.',wronczyn:'Wron.',steszewko:'Stęsz.',szuwarek:'Kajaki',czapka:'Czapka',maciejowa:'Chata',kosciolw:'Kościół',sklepw:'Sklep',eco:'Eco',ryj:'Ryj',dworzecp:'Dworzec',zabkap:'Żabka',zabkaw:'Żabka',wildarynek:'Rynek',wildapark:'Park',zabkapi:'Żabka',pst:'PST',bloki:'Bloki',zabkaj:'Żabka',jezrynek:'Rynek',zoo:'Zoo',zabkara:'Żabka',malta:'Malta',posnania:'Galeria',cegielski:'HCP',debina:'Łęgi',wieza:'Wieża',morasko:'Morasko',rusalka:'Rusałka',teatr:'Teatr',termy:'Termy',politechnika:'Polibuda',staryrynek:'Rynek',browar:'Browar',zamek:'Zamek',wolnosci:'Plac',okraglak:'Okrąg.',tumski:'Tumski',cytadela:'Cytad.',szyca:'Szyca',wartostrada:'Warta',bema:'Giełda',hetmanska:'Wiadukt',batorego:'Batory',sobieskiego:'Sobies.',zurawiniec:'Żuraw.',fort:'Fort V',rialto:'Rialto',botanik:'Botanik',golecin:'Golęcin',solacz:'Sołacz',nowezoo:'Zoo',kopiec:'Kopiec',rondorataje:'Rondo',parkrataje:'Park'};
 const ICON={lawka:'🏠',sklep:'🏪',rynek:'⛲',michal:'⛪',duch:'⛪',kazimierz:'🗿',pkp:'🚉',letnisko:'🚏',okis:'🏟',dobre:'🎣',biezdruchowo:'🏖',skansen:'🏰',zlotniczki:'⛺',wronczyn:'🏫',steszewko:'🌲',szuwarek:'🛶',czapka:'🧢',maciejowa:'🛖',kosciolw:'⛪',sklepw:'🏪',eco:'🏖',ryj:'🐷',dworzecp:'🚉',zabkap:'🐸',zabkaw:'🐸',wildarynek:'🛒',wildapark:'🌳',zabkapi:'🐸',pst:'🚊',bloki:'🏢',zabkaj:'🐸',jezrynek:'🥕',zoo:'🦒',zabkara:'🐸',malta:'🚣',posnania:'🛍',cegielski:'🏭',debina:'🌲',wieza:'🗼',morasko:'🎓',rusalka:'🏊',teatr:'🎭',termy:'🛁',politechnika:'📐',staryrynek:'🐐',browar:'🛍',zamek:'🏰',wolnosci:'⛲',okraglak:'🏬',tumski:'⛪',cytadela:'🌳',szyca:'🏟',wartostrada:'🚴',bema:'📦',hetmanska:'🌉',batorego:'🏘',sobieskiego:'🏘',zurawiniec:'🐸',fort:'🧱',rialto:'🎬',botanik:'🌺',golecin:'🥅',solacz:'🦆',nowezoo:'🐘',kopiec:'⛰',rondorataje:'🚋',parkrataje:'🌳'};
 const PLACE_AT={};
@@ -854,11 +856,25 @@ const WEATHER={
   deszcz:{ic:'🌧',n:'deszcz',b:.6,e:1.25,txt:'🌧 Pada: butelek mniej, a chodzenie męczy bardziej.'},
   upal:  {ic:'🥵',n:'upał',b:1.4,e:1.35,txt:'🥵 Upał: butelek więcej, ale siły uciekają szybciej.'},
 };
-function rollWeather(r=Math.random(),m=new Date().getMonth()+1){ return r<0.25?'deszcz':(m>=5&&m<=9&&r>=0.8)?'upal':'slonce'; }
+/* plan na dzień: w = słońce/upał, rain = okna deszczu [od,do] w minutach doby */
+function rollRain(r=Math.random()){
+  const win=(od,doo,len)=>{const a=od+Math.floor(Math.random()*((doo-len-od)/5+1))*5; return [a,a+len]};
+  if(r<0.35) return [];                                   // bez deszczu
+  if(r<0.60) return [win(420,1380,30)];                   // pół godziny
+  if(r<0.75) return [win(420,1380,180)];                  // trzy godziny
+  const k=()=>10+5*Math.floor(Math.random()*3);           // dwa razy po 10-20 min
+  return [win(420,900,k()), win(960,1380,k())];
+}
+function rollWeather(r=Math.random(),m=new Date().getMonth()+1){ return (m>=5&&m<=9&&r>=0.75)?'upal':'slonce'; }
 function weather(){
-  if(!S.wx||S.wx.d!==dayNo()){ S.wx={d:dayNo(),w:rollWeather()};
-    const w=WEATHER[S.wx.w]; if(w.txt){S.log.unshift({t:`[${fmt(S.t)}] ${w.txt}`,c:''}); S.log=S.log.slice(0,6);} }
-  return WEATHER[S.wx.w];
+  if(!S.wx||S.wx.d!==dayNo()||!S.wx.rain){ S.wx={d:dayNo(),w:rollWeather(),rain:rollRain(),now:null}; }
+  const m=S.t%1440, now=S.wx.rain.some(([a,b])=>m>=a&&m<b)?'deszcz':S.wx.w;
+  if(now!==S.wx.now){
+    const txt=WEATHER[now].txt||(S.wx.now==='deszcz'?'⛅ Przestało padać.':'');
+    S.wx.now=now;
+    if(txt){S.log.unshift({t:`[${fmt(S.t)}] ${txt}`,c:''}); S.log=S.log.slice(0,6);}
+  }
+  return WEATHER[now];
 }
 const drainRate=()=>(isNight(S.t)?0.5:0.3)*weather().e;
 
@@ -1174,7 +1190,7 @@ function render(){
   document.getElementById('clock').textContent=fmt(S.t);
   const dzien=S.inf?`dzień ${dayNo()} · ${['niedz.','pon.','wt.','śr.','czw.','pt.','sob.'][dow(S.t)]}`:new Date().toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long'});
   const wx=weather();
-  document.getElementById('day').innerHTML=`<img class="hi" src="img/i/kalendarz.png" alt=""> ${dzien} <img class="hi" src="img/i/${S.wx.w}.png" alt=""> ${wx.n}`;
+  document.getElementById('day').innerHTML=`<img class="hi" src="img/i/kalendarz.png" alt=""> ${dzien} <img class="hi" src="img/i/${S.wx.now}.png" alt=""> ${wx.n}`;
   document.getElementById('cash').textContent=zl(S.cash);
   const hp=Math.max(0,S.hp);
   const hpEl=document.getElementById('hp'); hpEl.style.width=hp+'%'; hpEl.style.background=hp<25?'var(--blood)':hp<50?'var(--sodium)':'var(--green)';
@@ -1233,7 +1249,7 @@ const img=n=>`<img class="ic" src="img/i/${n}.png" alt="">`;
 const ico=h=>h.replace(/🌭(?= Corndog)/g,img('corndog')).replace(new RegExp('('+Object.keys(ICONS).join('|')+')\uFE0F?','gu'),(m,e)=>img(ICONS[e]));
 /* ===== PLANSZA: rysowanie i ruch ===== */
 const TS=44, OX=4, OY=4;
-let SEL=null, WALKING=false;
+let SEL=null, WALKING=false, FACE=1, LASTC=null;
 function toggleMap(on){
   const m=document.getElementById('map'); m.classList.toggle('on',on);
   if(on){SEL=null; drawBoard(); updateBar();}
@@ -1243,28 +1259,55 @@ function drawBoard(){
   if(SEL) SEL.path.forEach(([c,r])=>{acc+=stepCost(c,r).e; onPath[c+','+r]=1; cum[c+','+r]=acc;});
   let o='';
   const scr=screenOf(S.pos.c), c0=scr*SW;
-  for(let r=0;r<ROWS;r++) for(let c=c0;c<c0+SW;c++){
-    const ch=GRID[r][c], T=TERR[ch], x=OX+(c-c0)*TS, y=OY+r*TS, k=c+','+r, id=PLACE_AT[k], w=TS-2;
-    o+=`<g class="tile${T.ok?' ok':''}" onclick="tapTile(${c},${r})"><rect x="${x}" y="${y}" width="${w}" height="${w}" rx="4" fill="${T.fill}"/>`;
-    if(ch==='H') o+=`<path d="M${x+9} ${y+w-8}V${y+20}L${x+w/2} ${y+9}L${x+w-9} ${y+20}V${y+w-8}z" fill="#1c1a21"/>`;
-    if(ch==='W') o+=`<path d="M${x+6} ${y+16}q8 -6 16 0t16 0M${x+6} ${y+30}q8 -6 16 0t16 0" stroke="#1d3a52" fill="none" stroke-width="2"/>`;
-    if(ch==='F') o+=`<circle cx="${x+13}" cy="${y+15}" r="8" fill="#1f3a26"/><circle cx="${x+29}" cy="${y+26}" r="9" fill="#234530"/>`;
-    if(ch==='G') o+=`<circle cx="${x+10}" cy="${y+12}" r="1.5" fill="#3d5230"/><circle cx="${x+30}" cy="${y+30}" r="1.5" fill="#3d5230"/>`;
-    if(onPath[k]) o+=`<rect x="${x}" y="${y}" width="${w}" height="${w}" rx="4" fill="#e8a33d" opacity=".28"/>`;
-    if(id){
-      const open=!L[id].open||isOpen(L[id],S.t);
-      o+=`<rect x="${x+1}" y="${y+1}" width="${w-2}" height="${w-2}" rx="4" fill="none" stroke="${open?'#e8a33d':'#555'}" stroke-width="1.5"/>
-          <text x="${x+w/2}" y="${y+21}" text-anchor="middle" font-size="19" opacity="${open?1:.4}">${ICON[id]}</text>
-          <text class="pl" x="${x+w/2}" y="${y+w-4}">${SHORT[id]}</text>`;
-      if(S.q&&questStep().at===id) o+=`<text x="${x+8}" y="${y+14}" font-size="14">❗</text>`;
+  /* DEMO: ciągła mapa - najpierw teren, potem pola i miejsca */
+  const at=(c,r)=>(c<c0||c>=c0+SW||r<0||r>=ROWS)?null:GRID[r][c];
+  const rnd=(c,r,n)=>{const v=Math.sin(c*127.1+r*311.7+n*74.7)*43758.5;return v-Math.floor(v)};
+  const each=f=>{for(let r=0;r<ROWS;r++)for(let c=c0;c<c0+SW;c++)f(c,r,GRID[r][c],OX+(c-c0)*TS,OY+r*TS,PLACE_AT[c+','+r])};
+  const W=SW*TS, H=ROWS*TS, ink='#241040';
+  o+=`<clipPath id="mc"><rect x="${OX}" y="${OY}" width="${W}" height="${H}" rx="10"/></clipPath><g clip-path="url(#mc)"><rect x="${OX}" y="${OY}" width="${W}" height="${H}" fill="#6f8a34"/>`;
+  each((c,r,ch,x,y)=>{ for(let i=0;i<4;i++){const px=x+rnd(c,r,i)*40+2,py=y+rnd(c,r,i+9)*40+2;o+=`<path d="M${px-3} ${py}l2 -4l1 3l2 -4l1 5" stroke="#4d6a24" fill="none" stroke-width="1"/>`} });
+  /* woda: jedna plama z piaszczystym brzegiem */
+  for(const [col,grow] of [[ink,7],['#e8b866',5.5],['#2f6fb0',2]]) each((c,r,ch,x,y)=>{ if(ch!=='W')return;
+    o+=`<rect x="${x-grow}" y="${y-grow}" width="${TS+2*grow}" height="${TS+2*grow}" rx="17" fill="${col}"/>`;
+    if(at(c+1,r)==='W') o+=`<rect x="${x+TS/2}" y="${y-grow}" width="${TS}" height="${TS+2*grow}" fill="${col}"/>`;
+    if(at(c,r+1)==='W') o+=`<rect x="${x-grow}" y="${y+TS/2}" width="${TS+2*grow}" height="${TS}" fill="${col}"/>`; });
+  each((c,r,ch,x,y)=>{ if(ch==='W') o+=`<path d="M${x+8} ${y+16}q6 -5 12 0t12 0M${x+16} ${y+32}q5 -4 10 0t10 0" stroke="#8fd0ee" fill="none" stroke-width="1.6" stroke-linecap="round"/>`; });
+  /* asfalt: łączy sąsiednie pola ulic i miejsca */
+  const road=(c,r)=>{const ch=at(c,r);return ch==='R'};
+  let segs='';
+  each((c,r,ch,x,y)=>{ if(ch!=='R')return; const cx=x+TS/2, cy=y+TS/2; let n=0;
+    if(road(c+1,r)){segs+=`M${cx} ${cy}h${TS}`;n++} if(road(c,r+1)){segs+=`M${cx} ${cy}v${TS}`;n++}
+    if(road(c-1,r))n++; if(road(c,r-1))n++;
+    
+    if(c===c0&&scr)segs+=`M${cx} ${cy}h${-TS}`; if(c===c0+SW-1)segs+=`M${cx} ${cy}h${TS}`; });
+  for(const [col,wd,dash] of [[ink,25,''],['#c9bfd0',22,''],['#4a4653',17,''],['#f4e7b0',1.3,'6 7']])
+    o+=`<path d="${segs}" fill="none" stroke="${col}" stroke-width="${wd}" stroke-linecap="${dash?'butt':'round'}" stroke-linejoin="round" stroke-dasharray="${dash}"/>`;
+  const spr=(n,x,y,w)=>`<image href="img/t/${n}.png" x="${x-w/2}" y="${y-w}" width="${w}" height="${w}" preserveAspectRatio="xMidYMax meet"/>`;
+  each((c,r,ch,x,y,id)=>{
+    const tr=i=>'d'+(1+((rnd(c,r,i+7)*4)|0));
+    if(ch==='F'&&!id) [[13,24],[33,29],[20,44]].forEach(([dx,dy],i)=>o+=spr(tr(i),x+dx+rnd(c,r,i)*6-3,y+dy,24+rnd(c,r,i+2)*7));
+    if(ch==='G'&&!id&&rnd(c,r,3)>.55) o+=spr(tr(1),x+14+rnd(c,r,1)*16,y+36,23+rnd(c,r,4)*6);
+    if(ch==='H') o+=spr('h'+(1+((c*3+r)%4)),x+22,y+43,46);
+  });
+  o+=`<rect x="${OX}" y="${OY}" width="${W}" height="${H}" fill="#ff7a3c" opacity=".09"/></g>`;
+  /* trasa */
+  if(SEL){ const pts=[[S.pos.c,S.pos.r],...SEL.path].filter(([c])=>c>=c0&&c<c0+SW).map(([c,r])=>`${OX+(c-c0)*TS+TS/2},${OY+r*TS+TS/2}`).join(' ');
+    for(const [col,wd,d] of [[ink,8,''],['#ffd23f',4.5,'7 6']]) o+=`<polyline points="${pts}" fill="none" stroke="${col}" stroke-width="${wd}" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="${d}"/>`; }
+  const top=[], labels=[];
+  each((c,r,ch,x,y,id)=>{
+    const T=TERR[ch], k=c+','+r;
+    o+=`<g class="tile${T.ok?' ok':''}" onclick="tapTile(${c},${r})"><rect x="${x}" y="${y}" width="${TS}" height="${TS}" fill="transparent"/></g>`;
+    if(id){ const open=!L[id].open||isOpen(L[id],S.t), art=ART[id], cx=x+TS/2, cy=y+19, sel=SEL&&SEL.c===c&&SEL.r===r;
+      let g=`<g class="tile ok" onclick="tapTile(${c},${r})"><clipPath id="p${c}_${r}"><circle cx="${cx}" cy="${cy}" r="21"/></clipPath><circle cx="${cx+2}" cy="${cy+3}" r="23" fill="#000" opacity=".3"/><circle cx="${cx}" cy="${cy}" r="23.5" fill="${ink}"/><circle cx="${cx}" cy="${cy}" r="22" fill="${sel?'#fff':open?'#ffd23f':'#8a8590'}"/><circle cx="${cx}" cy="${cy}" r="20" fill="#4a2672"/>`;
+      g+=art?`<image href="img/${art}.jpg" x="${cx-21}" y="${cy-21}" width="42" height="42" preserveAspectRatio="xMidYMid slice" clip-path="url(#p${c}_${r})" opacity="${open?1:.4}"/>`:`<text x="${cx}" y="${cy+7}" text-anchor="middle" font-size="19">${ICON[id]}</text>`;
+      const lw=SHORT[id].length*6+10;
+      labels.push(`<g pointer-events="none"><rect x="${cx-lw/2}" y="${y+33}" width="${lw}" height="13" rx="6.5" fill="${ink}" stroke="#ffd23f" stroke-width="1"/><text class="pl" x="${cx}" y="${y+43}">${SHORT[id]}</text></g>`);
+      if(S.q&&questStep().at===id) g+=`<text x="${x+4}" y="${y+10}" font-size="14">❗</text>`;
+      top.push(g+'</g>');
     }
-    if(T.ok){
-      if(onPath[k]) o+=`<text class="tc on" x="${x+w-4}" y="${y+11}" text-anchor="end">−${fE(cum[k])}</text>`;
-      else if(!id) o+=`<text class="tc" x="${x+w/2}" y="${y+w-6}">${fE(stepCost(c,r).e)}</text>`;
-    }
-    if(SEL&&SEL.c===c&&SEL.r===r) o+=`<rect x="${x}" y="${y}" width="${w}" height="${w}" rx="4" fill="none" stroke="#ffcf7a" stroke-width="2.5"/>`;
-    o+=`</g>`;
-  }
+    if(SEL&&SEL.c===c&&SEL.r===r&&T.ok){ const acc2=cum[k]||SEL.e; top.push(`<g pointer-events="none">${id?'':`<circle cx="${x+TS/2}" cy="${y+TS/2}" r="9" fill="none" stroke="#fff" stroke-width="3"/>`}<rect x="${x+TS/2-19}" y="${y-12}" width="38" height="14" rx="7" fill="#ffd23f" stroke="${ink}" stroke-width="1.5"/><text x="${x+TS/2}" y="${y-1.5}" text-anchor="middle" font-size="11" font-weight="bold" fill="${ink}">−${fE(acc2)}</text></g>`); }
+  });
+  o+=top.join('')+labels.join('');
   /* strzałka na drugi ekran: z miasta w lewo, ze wsi w prawo */
   const ax=scr?-42:OX+SW*TS, ay=OY+(scr?EXIT[1]:PLACES.zlotniczki[1])*TS-TS;
   if(scr<2) o+=`<g class="tile ok" onclick="tapArrow()"><rect x="${ax}" y="${ay}" width="38" height="${TS*3-2}" rx="6" fill="#2b2831" stroke="#e8a33d" stroke-width="${SEL&&SEL.cross?3:1.5}"/>
@@ -1278,7 +1321,13 @@ function drawBoard(){
       <text class="pl" x="-23" y="${ty+TS*3-10}">${scr===2?'Powrót':'Poznań'}</text></g>`;
   }
   const px=OX+(S.pos.c-c0)*TS+(TS-2)/2, py=OY+S.pos.r*TS+(TS-2)/2;
-  o+=`<g pointer-events="none"><circle cx="${px}" cy="${py}" r="10" fill="#e8a33d" stroke="#fff" stroke-width="2"/><text x="${px}" y="${py+4}" text-anchor="middle" font-size="11" font-weight="bold" fill="#000">Ty</text></g>`;
+  if(LASTC!==null&&S.pos.c!==LASTC) FACE=S.pos.c<LASTC?-1:1;
+  LASTC=S.pos.c;
+  o+=`<g pointer-events="none"><ellipse cx="${px-17}" cy="${py+5}" rx="9" ry="4" fill="#000" opacity=".35"/><image transform="translate(${FACE<0?2*(px-17):0} 0) scale(${FACE} 1)" href="img/bohater-stoi.webp" x="${px-30}" y="${py-30}" width="26" height="36"/></g>`;
+  const now=Date.now()/1000;
+  [[10,1,90,0],[150,.7,120,40],[255,1.25,105,70],[80,.55,140,100]].forEach(([y,k,dur,off])=>{
+    o+=`<g class="cloud" style="animation-duration:${dur}s;animation-delay:-${((now+off)%dur).toFixed(2)}s"><g transform="translate(0 ${y}) scale(${k})"><path d="M20 40a18 18 0 0 1 12-30a26 26 0 0 1 46-4a20 20 0 0 1 30 12a14 14 0 0 1-4 27H26a8 8 0 0 1-6-5z" fill="#fff"/></g></g>`;
+  });
   o+=linkArrows(scr);
   document.getElementById('mapsvg').setAttribute('viewBox',scr<2?'-44 0 888 360':'-44 -34 888 426');
   document.getElementById('mapsvg').innerHTML=o;
@@ -1476,7 +1525,7 @@ function startGame(inf){
   if(!seen)showTut();
 }
 /* ten sam numer co WERSJA w sw.js */
-document.getElementById('ver').textContent='v49';
+document.getElementById('ver').textContent='v50';
 S=newState(); render(); soundIcon(); drawMenu();
 addEventListener('pagehide',saveGame);
 </script>
