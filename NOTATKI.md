@@ -83,3 +83,5 @@ Wymyślone: „Ławka pod blokiem” (start), „Sklep z punktem zwrotu” (godz
 - v47 (30.11): service worker pobiera świeże pliki (omija 10-minutową kopię GitHub Pages).
 - v48 (30.11): kajak w Szuwarku (20 zł, +50 sił, 9–19), animowany deszcz, dźwięk deszczu i muzyka w tle (ElevenLabs), przycisk „Muzyka” w menu.
 - v49 (30.11): cel „Hulajnoga KuKirin” (1000 zł), bohater na hulajnodze i z Golfem 1.
+
+- v50 (1.12): plansza jako ciągła mapa (asfalt, medaliony miejsc, obrazki drzew i domków w public/img/t/, chmury, bohater obraca się przy ruchu w lewo); w mieście więcej ulic i miejsca rozsunięte. Pogoda: słońce/upał na dzień + okna deszczu (35% bez, 25% 30 min, 15% 3 h, 25% dwa razy 10–20 min). Zastępuje deszcz całodzienny z v27 i planszę z kafli.

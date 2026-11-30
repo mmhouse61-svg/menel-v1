@@ -67,3 +67,10 @@
 - Decyzje: Titan One (Lilita bez polskich znaków); kajak cały rok 9–19 (sezon odrzucony); nowy wygląd planszy na parking.
 - Niedokończone / ryzyka: na prawdziwym telefonie nietestowane przez Claude; nagrania deszczu i muzyki niesłyszane przez Claude; dziennik na obrazie zasłania koła pojazdów; ElevenLabs ok. 917 kredytów.
 - Następny krok: pograć w v49 i spisać 3 rzeczy, które wkurzają.
+
+## 2026-12-01 00:19 — Menel: nowa mapa i pogoda (v50)
+- Zrobione: 5 propozycji planszy, 2 dema, ciągła mapa z asfaltem, nowe drzewa i domki, chmury, obracanie bohatera, więcej ulic, rozsunięte miejsca, deszcz w oknach czasowych. Online v50.
+- Zmienione pliki: public/index.html, public/sw.js, public/img/t/, NOTATKI.md, cukier/; design/ lokalnie.
+- Decyzje: asfalt zamiast bruku; kafle odrzucone na rzecz ciągłej mapy.
+- Niedokończone / ryzyka: balans po zmianie tras nieograny; pogoda nieoglądana na telefonie; 4 dzielnice Poznania nieobejrzane; drobna kratka z ulic.
+- Następny krok: pograć w v50 i spisać 3 rzeczy, które wkurzają.

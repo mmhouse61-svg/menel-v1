@@ -1,20 +1,20 @@
 # Stan projektu: Menel: Pobiedziska
-Zaktualizowano: 2026-11-30 23:51
+Zaktualizowano: 2026-12-01 00:19
 
 ## Kierunek
 Przeglądarkowa gra na telefon (poziomo) o zbieraniu butelek z kaucją w Pobiedziskach; tryby „Jeden dzień” (7:00–24:00) i „Bez końca” z celami. Prototyp dla siebie, hostowany jak gry Łucji i Róży. Bez planu biznesowego, cel: grywalna, zbalansowana wersja.
 
 ## Gdzie jesteśmy
-- Online **v49**: https://mmhouse61-svg.github.io/menel-v1/ (repo mmhouse61-svg/menel-v1; push do `main` = wdrożenie, po „wrzuć” od Marcina). Wersja i tryb w menu ☰.
-- Układ jak wariant 1 w kolorach stylu 3: panel w 1 kolumnie (29%), dolny pasek pod obrazem, Titan One, ikony w górnym pasku; telefon do krawędzi, na PC pełny ekran.
-- Nowe: kajak w Szuwarku, animowany deszcz z dźwiękiem, muzyka w tle, cel „Hulajnoga KuKirin”.
-- Bohater: stoi i szuka, ze sprzętem, hulajnogą i Golfem 1.
-- Bez teł: cały Poznań (ok. 40 miejsc). Emotki zostały na planszy i w okienkach.
-- Grafiki: `codex exec`; dźwięki: ElevenLabs; źródła w `design/` poza gitem. Podgląd przed wdrożeniem: kopia `public/` w scratchpadzie + headless Chrome.
+- Online **v50**: https://mmhouse61-svg.github.io/menel-v1/ (repo mmhouse61-svg/menel-v1; push do `main` = wdrożenie, po „wrzuć” od Marcina). Wersja i tryb w menu ☰.
+- Układ jak wariant 1 w kolorach stylu 3: panel w 1 kolumnie, dolny pasek, Titan One.
+- v50: nowa mapa (asfalt, medaliony z teł, drzewa i domki `public/img/t/`, chmury, bohater obraca się), więcej ulic i rozsunięte miejsca w mieście, deszcz w oknach czasowych.
+- Mapę przed v50 Marcin zaakceptował („super pasuje”). Pogody w grze na telefonie jeszcze nie oglądał.
+- Obejrzane na zrzutach: miasto, wsie, Dworzec; 4 dzielnice Poznania nie. Poznań bez teł (emotki w medalionach).
+- Grafiki: `codex exec` (wycinanie ffmpeg, PNG; webp nie konwertuje, brak PIL); dźwięki ElevenLabs; źródła w `design/` poza gitem (kopia demo `design/demo-plansza3`, niepotrzebna).
 - Kod: `public/index.html` + `public/sw.js` (podbij wersję w obu, nowe pliki do PLIKI). [NOTATKI.md](../NOTATKI.md), [BACKLOG.md](../BACKLOG.md).
 
 ## Następny krok
-1. Pograć w v49 na telefonie i spisać 3 rzeczy, które wkurzają (zwłaszcza: przewijanie akcji w sklepie, głośność muzyki i deszczu, płynność deszczu, dziennik zasłaniający pojazdy).
+1. Pograć w v50 na telefonie i spisać 3 rzeczy, które wkurzają (zwłaszcza: długość tras i zmęczenie po rozsunięciu miejsc, częstość deszczu, kratka z ulic, czytelność mapy).
 2. Poprawki z tej listy.
 3. Bohater: idzie, śpi, je, pije.
 4. Potem etap 3: misje w Poznaniu.
@@ -57,14 +57,16 @@ Przeglądarkowa gra na telefon (poziomo) o zbieraniu butelek z kaucją w Pobiedz
 - 2026-11-30 — Baner sklepu we Wronczynie jak w rzeczywistości, z reklamą Maciejowej Chaty, bez numeru telefonu.
 - 2026-11-30 — Pola po drodze na wsi bez zabudowań; w mieście osobne wersje.
 
+- 2026-12-01 — Plansza: ciągła rysowana mapa z asfaltem (w Pobiedziskach nie ma bruku na ulicach); odpadły kafle z teksturami (wariant 3). Nie przerabiamy bez uwag z grania.
+- 2026-12-01 — Deszcz w losowych oknach czasowych, są dni suche (prośba Marcina).
+
 ## Parking pomysłów
-- Nowy wygląd planszy (30.11, odłożone): A czytelna (rekomendacja), B kamera, C obok akcji; podglądy `design/propozycje/plansza-*.png`. Przy A: zmniejszyć bohatera (zasłania Ławkę).
 - Tła Poznania (po sprawdzeniu stylu na telefonie); wariant nocny teł (deszcz załatwiony nakładką).
 Wszystkie pomysły są w [BACKLOG.md](../BACKLOG.md).
 - Prawdziwa pogoda z Open-Meteo z wpływem na butelki (część punktu „Pogoda”).
 
 ## Blokery / pytania do użytkownika
-- Strażnik: znów cała sesja to wygląd i dodatki (v40–v49) zamiast spisania uwag z grania, choć to był zapisany następny krok; kolejne grafiki i funkcje dopiero po liście 3 uwag.
+- Strażnik: znów cała sesja to wygląd i dodatki (nowa mapa, chmury, pogoda), a zapisany krok „3 uwagi z grania” nie powstał; kolejne funkcje dopiero po tej liście.
 - Do oceny Marcina: rozpoznawalność teł (OKiS zwłaszcza; Maciejowa, Letnisko, Rynek).
 - Prawdziwy sklep w Pobiedziskach i jego godziny: czeka na zrzut.
 - Podróż dalej niż Poznań: kierunek nieustalony.
