@@ -52,3 +52,4 @@ Wymyślone: „Ławka pod blokiem” (start), „Sklep z punktem zwrotu” (godz
 ## Pliki
 - `public/index.html` – cała gra (jeden plik)
 - `wrangler.jsonc` – konfiguracja Cloudflare (statyczne assets)
+- Dźwięki: nagrania z ElevenLabs (model eleven_text_to_sound_v2) w public/sfx, mapowanie FILES/ALIAS/VOL w index.html; syntezator SFX to zapas. Nowy plik dopisz też w sw.js.

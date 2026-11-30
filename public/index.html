@@ -296,12 +296,22 @@ const SFX={
   end:   {w:'triangle', v:.15, n:[[523,0,.18],[392,.18,.18],[262,.36,.5]], vib:80},
 };
 let NOISE;
+/* nagrania z ElevenLabs (public/sfx); syntezator z SFX to zapas, gdy plik się jeszcze nie wczytał */
+const FILES=['step','ride','rummage','find','empty','bottles','cash','eat','drink','stash','rest','wake','faint','bike','bad','luck'];
+const ALIAS={buy:'cash'}, VOL={step:.35,ride:.3,empty:1.6,bad:.6}, BUF={};
+function loadSfx(){
+  FILES.forEach(n=>fetch(`sfx/${n}.mp3`).then(r=>r.arrayBuffer())
+    .then(a=>AC.decodeAudioData(a,b=>{BUF[n]=b},()=>{})).catch(()=>{}));
+}
 function sfx(name,delay=0){
   const d=SFX[name], now=Date.now(); if(!d||MUTE||now-(LAST[name]||0)<120)return; LAST[name]=now;
   try{
     if(d.vib&&navigator.vibrate)navigator.vibrate(d.vib);
     const C=window.AudioContext||window.webkitAudioContext; if(!C)return;
-    AC=AC||new C(); if(AC.state==='suspended')AC.resume();
+    if(!AC){AC=new C(); loadSfx();} if(AC.state==='suspended')AC.resume();
+    const file=ALIAS[name]||name;
+    if(BUF[file]){ const o=AC.createBufferSource(), g=AC.createGain(); o.buffer=BUF[file]; g.gain.value=VOL[name]||.8;
+      o.connect(g).connect(AC.destination); o.start(AC.currentTime+delay); return; }
     d.n.forEach(([f,t,len])=>{
       const g=AC.createGain(), a=AC.currentTime+delay+t; let o,src;
       if(d.w==='noise'){ /* szum przez filtr: kroki, szelest, chrupanie */
@@ -539,7 +549,7 @@ function search(){
   if(fp+fg>room){ lost=fp+fg-room; const k=room/(fp+fg); const keepG=Math.min(fg,Math.ceil(fg*k)); fg=keepG; fp=Math.max(0,room-fg); }
   pl.p-=fp; pl.g-=fg; pl.searched++;
   S.bagP+=fp; S.bagG+=fg;
-  sfx('rummage'); sfx(fp+fg?'find':'empty',.3);
+  sfx('rummage'); sfx(fp+fg?'find':'empty',.75);
   if(fp+fg===0) log(pick(['Nic. Ktoś był tu przed tobą.','Same kapsle i pety.','Pusto. Tylko kot patrzy z pogardą.']));
   else log(`Znalazłeś: ${fp?fp+'× plastik ':''}${fg?fg+'× szkło':''}.${lost?` Nie zmieściłeś ${lost} szt., torba pełna.`:''}`,'good');
   if(!bikeTheft()&&Math.random()<0.18) searchEvent();
@@ -552,7 +562,7 @@ function cashIn(){
   passTime(Math.max(5,Math.ceil(n/5)*5)); if(S.over)return;
   const v=S.bagP*PLASTIC+S.bagG*GLASS;
   S.cash+=v; S.totalP+=S.bagP; S.totalG+=S.bagG;
-  sfx('bottles'); sfx('cash',.35);
+  sfx('bottles'); sfx('cash',1.3);
   log(`Automat połknął ${S.bagP} plastik i ${S.bagG} szkło. +${zl(v)}`,'good');
   S.bagP=0;S.bagG=0; render();
 }
@@ -894,7 +904,7 @@ function startGame(inf){
   if(!seen)showTut();
 }
 /* ten sam numer co WERSJA w sw.js */
-document.getElementById('ver').textContent='v20';
+document.getElementById('ver').textContent='v21';
 S=newState(); render(); soundIcon(); drawMenu();
 addEventListener('pagehide',saveGame);
 </script>
