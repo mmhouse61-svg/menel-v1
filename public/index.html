@@ -62,6 +62,7 @@ button{font:inherit;color:inherit}
 #bag .row{display:flex;justify-content:space-between;margin-top:3px}
 #bag .p{color:var(--plastic)} #bag .g{color:var(--glass)}
 /* map */
+#ver{font-size:11px;color:var(--dim)}
 #map{position:fixed;inset:0;background:#07060aee;display:none;z-index:5}
 #map.on{display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
 #map svg{width:100%;flex:1;min-height:0;display:block}
@@ -119,6 +120,7 @@ button{font:inherit;color:inherit}
 <div id="app">
   <div id="hud">
     <span class="clock" id="clock">07:00</span>
+    <span id="ver"></span>
     <span class="day" id="day"></span>
     <span class="st">💰 <b id="cash">0,00 zł</b></span>
     <span class="st">Siły <span class="bar"><i id="hp"></i></span></span>
@@ -143,7 +145,7 @@ button{font:inherit;color:inherit}
 </div>
 
 <div id="map">
-  <svg id="mapsvg" viewBox="0 0 800 360" preserveAspectRatio="xMidYMid meet"></svg>
+  <svg id="mapsvg" viewBox="0 0 1064 360" preserveAspectRatio="xMidYMid meet"></svg>
   <div id="mapbar"><div id="mapinfo"></div>
     <button class="btn" id="mapgo" onclick="confirmWalk()" style="display:none"><b>Idź</b></button>
     <button class="btn" onclick="toggleMap(false)"><b>✕ Zamknij</b></button></div>
@@ -220,6 +222,15 @@ const LOCS = [
  {id:'skansen', name:'Skansen Miniatur', real:true, x:730,y:330, far:true,
   desc:'Miniatury zabytków Wielkopolski w skali 1:20, ok. 5 km od miasta przy trasie na Gniezno. Turyści i ich butelki.',
   p:4, g:.8, peak:[11,17], open:[8,20]},
+ {id:'zlotniczki', name:'Złotniczki', real:true,
+  desc:'Jezioro Jerzyńskie, łowisko Jerzyn i pole namiotowe. Po wędkarzach i biwakach zostaje szkło.',
+  p:2, g:3.5, peak:[12,20]},
+ {id:'wronczyn', name:'Wronczyn', real:true,
+  desc:'Kościół św. Stanisława, szkoła, sklep spożywczy i dwa Jeziora Wronczyńskie na skraju Puszczy Zielonki.',
+  p:3.5, g:3, peak:[15,21]},
+ {id:'steszewko', name:'Stęszewko', real:true,
+  desc:'Ośrodek wypoczynkowy Wrzos w Puszczy Zielonce. Daleko, ale po letnikach jest co zbierać.',
+  p:5, g:5, peak:[11,19]},
 ];
 /* pola między miejscami: przeszukiwalne, ale ubogie */
 const TLOCS = [
@@ -313,16 +324,16 @@ function saveGear(){ try{localStorage.setItem('menel_gear',JSON.stringify({has:S
 function ridePrice(id){ return RIDES[id].price-(S.ride&&id==='rowerwozek'?RIDES[S.ride].price:0); }
 function ridesOffered(){ return S.ride==='rowerwozek'?[]:S.ride?['rowerwozek']:Object.keys(RIDES); }
 /* ===== PLANSZA ===== */
-const COLS=18, ROWS=8;
+const COLS=24, ROWS=8;
 const GRID=[
- "WWWGFFGGGFWWWFFFFF",
- "WWGGRRRRRGGWWGFFFF",
- "WGRRHRHRHRGWWGFFFF",
- "GRRRRRRRRRRRRRRRRR",
- "GRHRHRHRHRHGGGFFFF",
- "RRRRRRRRRRRFFGFFFF",
- "RGRGGGRGGGRGGFFFFF",
- "RGRRRRRRRRRFFFFFFF"];
+ "RRGFFFWWWGFFGGGFWWWFFFFF",
+ "WRRRGFWWGGRRRRRGGWWGFFFF",
+ "WWGRRGWGRRHRHRHRGWWGFFFF",
+ "FFGGRRRRRRRRRRRRRRRRRRRR",
+ "FFGGGFGRHRHRHRHRHGGGFFFF",
+ "FFFGGGRRRRRRRRRRRFFGFFFF",
+ "FFFFFGRGRGGGRGGGRGGFFFFF",
+ "FFFFFFRGRRRRRRRRRFFFFFFF"];
 /* t = minut na pole, e = siły na pole (pieszo); ok = można wejść */
 const TERR={
  R:{n:'ulica',   t:5,  e:.5, fill:'#2b2831', ok:1},
@@ -331,9 +342,9 @@ const TERR={
  W:{n:'woda',    fill:'#10202e', ok:0},
  H:{n:'budynki', fill:'#0f0e12', ok:0},
 };
-const PLACES={lawka:[6,7],sklep:[6,6],rynek:[5,3],michal:[5,2],duch:[3,2],kazimierz:[7,2],pkp:[0,5],letnisko:[0,7],okis:[9,4],dobre:[10,2],biezdruchowo:[2,1],skansen:[17,3]};
-const SHORT={lawka:'Ławka',sklep:'Sklep',rynek:'Rynek',michal:'Michał',duch:'Duch',kazimierz:'Pomnik',pkp:'PKP',letnisko:'Letn.',okis:'OKiS',dobre:'Dobre',biezdruchowo:'Biezdr.',skansen:'Skansen'};
-const ICON={lawka:'🏠',sklep:'🏪',rynek:'⛲',michal:'⛪',duch:'⛪',kazimierz:'🗿',pkp:'🚉',letnisko:'🚏',okis:'🏟',dobre:'🎣',biezdruchowo:'🏖',skansen:'🏰'};
+const PLACES={lawka:[12,7],sklep:[12,6],rynek:[11,3],michal:[11,2],duch:[9,2],kazimierz:[13,2],pkp:[6,5],letnisko:[6,7],okis:[15,4],dobre:[16,2],biezdruchowo:[8,1],skansen:[23,3],zlotniczki:[4,2],wronczyn:[2,1],steszewko:[0,0]};
+const SHORT={lawka:'Ławka',sklep:'Sklep',rynek:'Rynek',michal:'Michał',duch:'Duch',kazimierz:'Pomnik',pkp:'PKP',letnisko:'Letn.',okis:'OKiS',dobre:'Dobre',biezdruchowo:'Biezdr.',skansen:'Skansen',zlotniczki:'Złotn.',wronczyn:'Wron.',steszewko:'Stęsz.'};
+const ICON={lawka:'🏠',sklep:'🏪',rynek:'⛲',michal:'⛪',duch:'⛪',kazimierz:'🗿',pkp:'🚉',letnisko:'🚏',okis:'🏟',dobre:'🎣',biezdruchowo:'🏖',skansen:'🏰',zlotniczki:'⛺',wronczyn:'🏫',steszewko:'🌲'};
 const PLACE_AT={};
 LOCS.forEach(l=>{ [l.c,l.r]=PLACES[l.id]; PLACE_AT[l.c+','+l.r]=l.id; });
 function walkable(c,r){return c>=0&&r>=0&&c<COLS&&r<ROWS&&!!TERR[GRID[r][c]].ok}
@@ -548,6 +559,9 @@ function cityFor(id,t){
     lawka:()=>`<rect x="0" y="90" width="230" height="170" fill="#0d0c10"/>${win(30,120)}${win(80,150)}${win(150,120)}<rect x="300" y="225" width="140" height="8" fill="#16141a"/><rect x="310" y="233" width="6" height="27" fill="#16141a"/><rect x="424" y="233" width="6" height="27" fill="#16141a"/>`,
     dobre:()=>`<rect x="0" y="225" width="600" height="35" fill="#101820"/>${[...Array(25)].map((_,i)=>`<rect x="${i*24}" y="${200+(i%3)*6}" width="2" height="30" fill="#0d0c10"/>`).join('')}<path d="M380 225l60-90" stroke="#0d0c10" stroke-width="2"/>`,
     biezdruchowo:()=>`<rect x="0" y="215" width="600" height="45" fill="#101820"/><path d="M0 215c100-30 200-10 300-25s200-10 300 0v10H0z" fill="#0d0c10"/><rect x="420" y="150" width="4" height="70" fill="#0d0c10"/><rect x="200" y="150" width="4" height="70" fill="#0d0c10"/><path d="M202 152L422 152" stroke="#0d0c10"/>`,
+    zlotniczki:()=>`<rect x="0" y="225" width="600" height="35" fill="#101820"/><path d="M90 225l55-75 55 75zM250 225l40-55 40 55z" fill="#0d0c10"/><rect x="380" y="205" width="90" height="4" fill="#0d0c10"/>`,
+    wronczyn:()=>`<rect x="60" y="170" width="200" height="90" fill="#0d0c10"/>${win(90,195)}${win(150,195)}${win(210,195)}<path d="M330 260V150l60-40 60 40v110zM375 115V60l15-25 15 25v55z" fill="#0d0c10"/>`,
+    steszewko:()=>`${[...Array(10)].map((_,i)=>`<path d="M${i*62-5} 260L${i*62+20} ${110+(i%3)*22}L${i*62+45} 260z" fill="#090d0a"/>`).join('')}<path d="M240 260v-50l55-35 55 35v50z" fill="#16141a"/>${win(285,225)}`,
     skansen:()=>`${[...Array(8)].map((_,i)=>`<path d="M${40+i*70} 260v-${30+(i%3)*12}l20 -15 20 15v${30+(i%3)*12}z" fill="#0d0c10"/>`).join('')}<path d="M0 230c150-40 400-40 600 0v30H0z" fill="#0d0c10"/>`,
   };
   b=(sil[id]||sil.lawka)();
@@ -716,6 +730,8 @@ function startGame(){
   let seen=false; try{seen=localStorage.getItem('menel_tut')==='1'}catch(e){}
   if(!seen)showTut();
 }
+/* ten sam numer co WERSJA w sw.js */
+document.getElementById('ver').textContent='v12';
 S=newState(); render(); soundIcon();
 </script>
 <script>if ('serviceWorker' in navigator) {   // PWA: działa offline po pierwszym wejściu

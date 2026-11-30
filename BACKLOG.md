@@ -17,7 +17,6 @@ Rozmiar: S = jedna krótka sesja, M = jedna sesja, L = kilka sesji.
 - [ ] Gra trwa 24 h zamiast 7:00–24:00 (M, zmienia „Kierunek” i balans)
 
 ### Okolice
-- [ ] Złotniczki, Wronczyn i Stęszewko z szukaniem butelek (M)
 
 ### Pociąg i Poznań
 - [ ] PKP do Poznania, odblokowane po kupieniu wszystkich rzeczy ze sklepu w Pobiedziskach (M)
@@ -56,6 +55,8 @@ Rozmiar: S = jedna krótka sesja, M = jedna sesja, L = kilka sesji.
 - [x] Kitrunek na ławce
 - [x] Sprzęt zostaje na kolejne dni
 - [x] Gang kukuriniarzy
+- [x] Złotniczki, Wronczyn, Stęszewko
+- [x] Numer wersji w pasku
 - [x] Na rowerze sił starcza na dłuższe trasy
 - [x] Przycisk „Zacznij od zera”
 - [x] Plansza z polami zamiast mapy
