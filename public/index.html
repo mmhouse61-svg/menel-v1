@@ -191,6 +191,30 @@ html,body{font-family:'Baloo',system-ui,sans-serif;font-weight:600}
 @font-face{font-family:'Titan';font-display:swap;src:url(fonts/titan1.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
 @font-face{font-family:'Titan';font-display:swap;src:url(fonts/titan2.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
 #actions .btn b{font-size:14px}
+/* dolny pasek jak w wariancie 1 */
+#main{grid-template-rows:minmax(0,1fr) auto}
+#scene{grid-column:1;grid-row:1} #side{grid-column:2;grid-row:1/3}
+#main #bag{grid-column:1;grid-row:2;display:flex;align-items:center;padding:3px 6px;border-top:3px solid var(--line);background:#2e0f55}
+#bag .it{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;font-size:15px;font-family:Titan,Baloo,sans-serif;font-weight:400;color:#fff;text-transform:uppercase}
+#bag .it+.it{border-left:2px solid var(--line)}
+#bag .it .ic{width:34px;height:34px;margin:0}
+#bag .it em{font-style:normal;color:#7fe8e0;font-size:17px}
+@media (max-width:760px){ #bag .it{font-size:13px;gap:3px} #bag .it .ic{width:26px;height:26px} #bag .it em{font-size:14px} }
+/* komputer: większe i czytelniejsze (musi być na końcu) */
+@media (min-width:900px) and (min-height:560px){
+ #app{max-width:1600px}
+ #hud{font-size:20px;padding:12px 22px;gap:28px} #hud .clock{font-size:30px} #hud .day{font-size:17px} #hud .bar{width:160px;height:16px}
+ #main{grid-template-columns:1fr minmax(340px,27%)}
+ #locname{left:26px;top:20px} #locname h1{font-size:44px} #scene.art #locname p{font-size:19px;max-width:70%;padding:6px 12px}
+ #log{font-size:18px;left:20px;right:20px;bottom:18px}
+ #actions{gap:12px;padding:16px}
+ #actions .btn{min-height:78px;padding:10px 14px 10px 84px}
+ #actions .btn b{font-size:21px} #actions .btn small{font-size:16px}
+ #actions .btn b .ic{width:58px;height:58px;left:14px;margin-top:-29px}
+ #main #bag{padding:8px} #main #bag .it{font-size:22px;gap:10px} #main #bag .it em{font-size:26px} #main #bag .it .ic{width:52px;height:52px}
+ #hud{font-size:22px} #hud .clock{font-size:34px} #hud .day{font-size:19px} #ver{font-size:14px} .hb{min-width:48px;height:42px;font-size:22px}
+ #log{font-size:20px}
+}
 </style>
 </head>
 <body>
@@ -216,8 +240,8 @@ html,body{font-family:'Baloo',system-ui,sans-serif;font-weight:600}
     </div>
     <div id="side">
       <div id="actions"></div>
-      <div id="bag"></div>
     </div>
+    <div id="bag"></div>
   </div>
 </div>
 
@@ -1148,22 +1172,14 @@ function render(){
   if(l.id==='skansen'&&!isOpen(l,S.t)) a+=`<button class="btn wide" disabled><b>Skansen zamknięty</b><small>czynny 8:00–20:00</small></button>`;
   document.getElementById('actions').innerHTML=ico(a);
   const n=S.bagP+S.bagG;
-  document.getElementById('bag').innerHTML=ico(`<div class="row"><span>${img('reklamowka')} ${gearLabel()}</span><span>${n}/${S.cap}</span></div>
-    ${L[S.at].sleep&&(S.kit.p+S.kit.g)?`<div class="row" style="color:var(--sodium)"><span>📦 kitrunek</span><span>${S.kit.p} plastik · ${S.kit.g} szkło</span></div>`:''}
-    <div class="row"><span class="p">${img('plastik')} plastik × ${S.bagP}</span><span class="g">${img('szklo')} szkło × ${S.bagG}</span><span>= ${zl(S.bagP*PLASTIC+S.bagG*GLASS)}</span></div>`);
+  const [gi,gn]=own('auto')?['auto','Auto']:S.ride?(S.ride==='rower'?['rower','Rower']:S.ride==='wozek'?['wozek','Wózek']:['rower','Rower+wózek']):S.has.worek?['worek','Worek']:S.has.torba?['torba','Torba']:['reklamowka','Reklamówka'];
+  document.getElementById('bag').innerHTML=`<div class="it">${img('plastik')} Plastik × <em>${S.bagP}</em></div><div class="it">${img('szklo')} Szkło × <em>${S.bagG}</em></div><div class="it">${img(gi)} ${gn} <em>${n}/${S.cap}</em></div>`;
   saveGame();
 }
 /* rysowane ikony zamiast emotek w prawym panelu */
 const ICONS={'🔍':'szukaj','🗺':'mapa','♻':'oddaj','🥖':'bulka','🍺':'piwo','👜':'torba','🛍':'worek','🛒':'wozek','🚲':'rower','🌭':'hotdog','🍔':'burger','🍲':'rosol','🍽':'schabowy','🥣':'zurek','🍖':'golonka','☕':'kawa','📦':'schowaj','🎒':'plecak','❗':'wykrzyknik','🚆':'pociag','🙏':'modlitwa','💤':'odpocznij','🌙':'spij','🎯':'cele','🥾':'buty','🛌':'spiwor','🚗':'auto','🏢':'kawalerka'};
 const img=n=>`<img class="ic" src="img/i/${n}.png" alt="">`;
 const ico=h=>h.replace(/🌭(?= Corndog)/g,img('corndog')).replace(new RegExp('('+Object.keys(ICONS).join('|')+')\uFE0F?','gu'),(m,e)=>img(ICONS[e]));
-function gearLabel(){
-  const p=['Reklamówka'];
-  Object.keys(BAGS).forEach(k=>{if(S.has[k])p.push(BAGS[k].ic+' '+BAGS[k].n.toLowerCase())});
-  if(own('auto'))p.push('🚗 auto');
-  else if(S.ride)p.push(RIDES[S.ride].ic+' '+RIDES[S.ride].n.toLowerCase());
-  return p.join(' + ');
-}
 /* ===== PLANSZA: rysowanie i ruch ===== */
 const TS=44, OX=4, OY=4;
 let SEL=null, WALKING=false;
@@ -1409,7 +1425,7 @@ function startGame(inf){
   if(!seen)showTut();
 }
 /* ten sam numer co WERSJA w sw.js */
-document.getElementById('ver').textContent='v41';
+document.getElementById('ver').textContent='v42';
 S=newState(); render(); soundIcon(); drawMenu();
 addEventListener('pagehide',saveGame);
 </script>
