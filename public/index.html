@@ -286,11 +286,11 @@ const BAGS={
   torba:{n:'Mocna torba', ic:'👜', price:3, cap:10},
   worek:{n:'Duży worek',  ic:'🛍', price:6, cap:15},
 };
-/* time = mnożnik czasu przejścia (mniej = szybciej); cap = dodatkowe miejsce na butelki */
+/* time = mnożnik czasu przejścia (mniej = szybciej); effort = mnożnik sił (domyślnie jak time); cap = dodatkowe miejsce na butelki */
 const RIDES={
   wozek:     {n:'Wózek sklepowy', ic:'🛒',   price:8,  cap:30, time:1.15, note:'wolniej, ale dużo miejsca'},
-  rower:     {n:'Rower',          ic:'🚲',   price:12, cap:5,  time:0.5,  note:'idziesz 2× szybciej, mniej sił'},
-  rowerwozek:{n:'Rower + wózek',  ic:'🚲🛒', price:18, cap:35, time:0.5, note:'szybko i dużo miejsca'},
+  rower:     {n:'Rower',          ic:'🚲',   price:12, cap:5,  time:0.5,  effort:0.3,  note:'2× szybciej, sił starcza na długie trasy'},
+  rowerwozek:{n:'Rower + wózek',  ic:'🚲🛒', price:18, cap:35, time:0.5, effort:0.3, note:'szybko i dużo miejsca'},
 };
 /* ===== KITRUNEK (schowek na ławce, przechodzi na następny dzień) ===== */
 const KIT_CAP=40, KIT_RISK=0.15;
@@ -339,7 +339,8 @@ LOCS.forEach(l=>{ [l.c,l.r]=PLACES[l.id]; PLACE_AT[l.c+','+l.r]=l.id; });
 function walkable(c,r){return c>=0&&r>=0&&c<COLS&&r<ROWS&&!!TERR[GRID[r][c]].ok}
 function atFor(c,r){return PLACE_AT[c+','+r]||({R:'ulica',G:'trawnik',F:'las'})[GRID[r][c]]}
 function rideT(){return S&&S.ride?RIDES[S.ride].time:1}
-function stepCost(c,r){const T=TERR[GRID[r][c]];return {t:T.t*rideT(), e:T.e*rideT()}}
+function rideE(){return S&&S.ride?RIDES[S.ride].effort||RIDES[S.ride].time:1}
+function stepCost(c,r){const T=TERR[GRID[r][c]];return {t:T.t*rideT(), e:T.e*rideE()}}
 function fE(x){return (Math.round(x*100)/100).toString().replace('.',',')}
 /* najtańsza (pod względem sił) trasa po polach */
 function findPath(c0,r0,c1,r1){
@@ -651,7 +652,7 @@ function updateBar(){
   const info=document.getElementById('mapinfo'), go=document.getElementById('mapgo');
   if(!SEL){
     go.style.display='none';
-    info.innerHTML=`Dotknij pole, potem drugi raz, żeby iść. <span style="color:var(--dim)">Pole: ulica ⚡${fE(TERR.R.e*rideT())} · trawnik ⚡${fE(TERR.G.e*rideT())} · zarośla ⚡${fE(TERR.F.e*rideT())}</span>`;
+    info.innerHTML=`Dotknij pole, potem drugi raz, żeby iść. <span style="color:var(--dim)">Pole: ulica ⚡${fE(TERR.R.e*rideE())} · trawnik ⚡${fE(TERR.G.e*rideE())} · zarośla ⚡${fE(TERR.F.e*rideE())}</span>`;
     return;
   }
   const t=Math.round(SEL.t), drain=(SEL.t/5)*(S.t/60>=21?0.5:0.3), total=SEL.e+drain, after=Math.round(S.hp-total);

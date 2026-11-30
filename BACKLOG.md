@@ -15,7 +15,6 @@ Rozmiar: S = jedna krótka sesja, M = jedna sesja, L = kilka sesji.
 
 ### Doba i rower
 - [ ] Gra trwa 24 h zamiast 7:00–24:00 (M, zmienia „Kierunek” i balans)
-- [ ] Na rowerze energia starcza na dłuższe trasy (S, sprzęt już skaluje siły, do podkręcenia botem)
 
 ### Okolice
 - [ ] Złotniczki, Wronczyn i Stęszewko z szukaniem butelek (M)
@@ -57,6 +56,7 @@ Rozmiar: S = jedna krótka sesja, M = jedna sesja, L = kilka sesji.
 - [x] Kitrunek na ławce
 - [x] Sprzęt zostaje na kolejne dni
 - [x] Gang kukuriniarzy
+- [x] Na rowerze sił starcza na dłuższe trasy
 - [x] Przycisk „Zacznij od zera”
 - [x] Plansza z polami zamiast mapy
 - [x] Balans cen sprzętu (bot `narzedzia/bot.js`)
