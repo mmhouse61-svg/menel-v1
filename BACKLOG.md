@@ -8,13 +8,11 @@ Rozmiar: S = jedna krótka sesja, M = jedna sesja, L = kilka sesji.
 - [ ] Poprawki z tego grania (siły, tempo, czytelność, dźwięk).
 
 ## 1. Następne: powód, żeby wrócić jutro
-- [ ] Cel długoterminowy, np. uzbierać na kawalerkę w 30 dni (M)
 - [ ] Osiągnięcia i statystyki dni (M)
 
 ## Nowe funkcje (dodane 30.11.2026)
 
 ### Doba i rower
-- [ ] Gra trwa 24 h zamiast 7:00–24:00 (M, zmienia „Kierunek” i balans)
 
 ### Pociąg i Poznań
 - [ ] PKP do Poznania, odblokowane po kupieniu wszystkich rzeczy ze sklepu w Pobiedziskach (M)
@@ -42,12 +40,15 @@ Rozmiar: S = jedna krótka sesja, M = jedna sesja, L = kilka sesji.
 - [ ] Natywna apka w sklepie
 
 ## Do sprawdzenia graniem
+- [ ] Czy ceny celów (auto 600, kawalerka 2000 zł) nie są zbyt dużym grindem
 - [ ] Czy siły w ogóle są wyzwaniem (bot nie mdleje, bo je bułki)
 - [ ] Czy nowe ceny sprzętu czuć jako opłacalne
 - [ ] Czy 75 min do Skansenu ma sens
 - [ ] Dźwięki i wibracja na prawdziwym telefonie
 
 ## Zrobione
+- [x] Tryb „Bez końca” (doba 24 h), cele: buty, śpiwór, auto, kawalerka
+- [x] Zapis gry
 - [x] PWA i hosting na GitHub Pages
 - [x] Sprzęt: torba, worek, wózek, rower, rower+wózek
 - [x] Kitrunek na ławce

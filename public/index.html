@@ -81,6 +81,12 @@ button{font:inherit;color:inherit}
 .bubble h3{margin:2px 0 6px;color:var(--sodium2)}
 .bubble .step{color:var(--dim);font-size:12px;margin:0}
 .bubble .btn{margin:10px 4px 0;padding:10px 22px}
+/* cele */
+#goals .box{width:100%;max-width:480px}
+.goal{display:flex;gap:8px;align-items:center;text-align:left;margin-top:6px}
+.goal>div{flex:1} .goal b{color:var(--sodium2);font-size:14px} .goal small{display:block;color:#a39b90;font-size:12px}
+.gbar{display:block;height:5px;background:#000;border:1px solid var(--line);margin-top:3px} .gbar i{display:block;height:100%;background:var(--green)}
+.ov .goal .btn{margin:0;padding:6px 10px;min-height:38px;min-width:110px}
 /* overlays */
 .ov{position:fixed;inset:0;background:#000e;z-index:9;display:none;align-items:center;justify-content:center;text-align:center;padding:20px;overflow-y:auto}
 .ov.on{display:flex}
@@ -90,6 +96,7 @@ button{font:inherit;color:inherit}
 .ov .big{font-size:34px;color:var(--sodium2)}
 .ov .reset{margin-left:8px}
 .ov .reset b{color:var(--dim)}
+#intro.ov .btn{margin-top:6px;padding:8px 18px}
 .ov .btn{display:inline-block;text-align:center;margin-top:12px;padding:12px 26px}
 #rotate{z-index:20}
 /* „Obróć telefon” tylko na telefonie: wąskie okno pionowo. Na komputerze (nawet w wąskim oknie) gra działa zawsze. */
@@ -126,6 +133,7 @@ button{font:inherit;color:inherit}
     <span class="st">Siły <span class="bar"><i id="hp"></i></span></span>
     <span class="sp"></span>
     <span class="st rec" style="color:var(--dim)">rekord: <b id="best">0,00 zł</b></span>
+    <button class="hb" onclick="openMenu()" aria-label="Zapisz i menu">💾</button>
     <button class="hb" id="snd" onclick="toggleSound()" aria-label="Dźwięk">🔊</button>
     <button class="hb" onclick="showTut()" aria-label="Pomoc">?</button>
   </div>
@@ -153,12 +161,14 @@ button{font:inherit;color:inherit}
 
 <div class="ov on" id="intro"><div class="box">
   <h2>MENEL</h2>
-  <p>Budzisz się na ławce w Pobiedziskach. Jest 7:00, zimno, w głowie dudni.</p>
-  <p>Do północy musisz uzbierać jak najwięcej kasy z butelek z kaucją:<br>
+  <p>Budzisz się na ławce w Pobiedziskach. Zbierasz butelki z kaucją:<br>
   <span style="color:var(--plastic)">plastik 0,50 zł</span> · <span style="color:var(--glass)">szkło po piwie 1,00 zł</span>.</p>
-  <p style="color:var(--dim);font-size:12.5px">Miasto to plansza: idziesz po polach, a każde pole kosztuje czas i siły (ulica najmniej, zarośla najwięcej). Każde przeszukanie też zjada czas i siły. Butelki oddajesz w sklepie, zanim go zamkną. Kupiony sprzęt zostaje na kolejne dni. Co zostanie w torbie o północy, przepada, chyba że zdążysz przykitrać butelki na swojej ławce na jutro (15% szans, że ktoś je znajdzie).</p>
-  <button class="btn" onclick="startGame()"><b>Wstań z ławki</b></button>
-  <button class="btn reset" onclick="resetAll(this)"><b>Zacznij od zera</b><small>kasuje sprzęt, kitrunek i rekord</small></button>
+  <p style="color:var(--dim);font-size:12.5px">Ruch po polach kosztuje czas i siły. Butelki oddajesz w sklepie (6–22).</p>
+  <button class="btn" id="contday" onclick="loadGame('day')" style="display:none"><b>▶ Wczytaj dzień</b><small></small></button>
+  <button class="btn" id="continf" onclick="loadGame('inf')" style="display:none"><b>▶ Wczytaj ♾</b><small></small></button>
+  <br><button class="btn" onclick="newGame(this,'day')"><b>☀ Jeden dzień</b><small>do północy, na rekord</small></button>
+  <button class="btn" onclick="newGame(this,'inf')"><b>♾ Bez końca</b><small>zbierasz na auto i kawalerkę</small></button><br>
+  <button class="btn reset" onclick="resetAll(this)"><b>Zacznij od zera</b><small>kasuje zapisy, sprzęt, kitrunek i rekord</small></button>
 </div></div>
 
 <div class="ov" id="tut"><div class="box bubble">
@@ -175,7 +185,15 @@ button{font:inherit;color:inherit}
   <p class="big" id="endcash"></p>
   <p id="endstats" style="color:var(--dim);font-size:13px"></p>
   <button class="btn" onclick="startGame()"><b>Jeszcze jeden dzień</b></button>
-  <button class="btn reset" onclick="resetAll(this)"><b>Zacznij od zera</b><small>kasuje sprzęt, kitrunek i rekord</small></button>
+  <button class="btn" onclick="openMenu()"><b>Menu</b></button>
+  <button class="btn reset" onclick="resetAll(this)"><b>Zacznij od zera</b><small>kasuje zapisy, sprzęt, kitrunek i rekord</small></button>
+</div></div>
+
+<div class="ov" id="goals"><div class="box">
+  <h2>CELE</h2>
+  <p id="goalcash"></p>
+  <div id="goallist"></div>
+  <button class="btn" onclick="closeGoals()"><b>Wróć</b></button>
 </div></div>
 
 <div class="ov" id="rotate"><div class="box"><h2>↻</h2><p>Obróć telefon poziomo.</p></div></div>
@@ -314,12 +332,70 @@ const FOOD={
   corndog:{n:'Corndog',                      ic:'🌭', price:4, hp:40, min:10},
   burger: {n:'Burger z szarpaną wieprzowiną', ic:'🍔', price:7, hp:70, min:20},
 };
+/* ===== CELE (tylko tryb bez końca, kasa się zbiera przez dni) ===== */
+const GOALS={
+  buty:     {n:'Ciepłe buty',      ic:'🥾', price:40,   note:'droga męczy o 15% mniej'},
+  spiwor:   {n:'Śpiwór',           ic:'🛌', price:100,  note:'sen i drzemka dają więcej sił'},
+  auto:     {n:'Auto (stary Golf)',ic:'🚗', price:600,  note:'+40 miejsca, jeździsz dużo szybciej'},
+  kawalerka:{n:'Kawalerka',        ic:'🏢', price:2000, note:'własny kąt: sen daje pełne siły'},
+};
+const own=k=>!!(S&&S.goals&&S.goals[k]);
+function drawGoals(){
+  document.getElementById('goallist').innerHTML=Object.keys(GOALS).map(k=>{const g=GOALS[k], has=own(k), pc=has?100:Math.min(100,S.cash/g.price*100);
+    return `<div class="goal"><div><b>${g.ic} ${g.n}</b><small>${g.note}</small><span class="gbar"><i style="width:${pc}%"></i></span></div>
+      <button class="btn" onclick="buyGoal('${k}')" ${!has&&S.cash>=g.price?'':'disabled'}><b>${has?'✔ Masz':zl(g.price)}</b></button></div>`}).join('');
+  document.getElementById('goalcash').textContent=`Masz ${zl(S.cash)} · dzień ${dayNo()}`;
+}
+function showGoals(){ drawGoals(); document.getElementById('goals').classList.add('on'); }
+function closeGoals(){ document.getElementById('goals').classList.remove('on'); }
+function buyGoal(k){
+  const g=GOALS[k]; if(!S.inf||own(k)||S.cash<g.price)return;
+  S.cash-=g.price; S.goals[k]=dayNo(); recalcCap(); sfx('cash');
+  log(k==='kawalerka'?`KAWALERKA! Klucze w ręku w ${dayNo()}. dniu. Koniec spania na ławce.`:`Kupione: ${g.n.toLowerCase()} (dzień ${dayNo()}).`,'good');
+  render(); drawGoals();
+}
+
+/* ===== ZAPIS GRY (osobno dla każdego trybu) ===== */
+const SAVE={day:'menel_save_day', inf:'menel_save_inf'};
+function saveGame(){
+  if(!S||!S.live||S.over)return false;
+  try{localStorage.setItem(S.inf?SAVE.inf:SAVE.day,JSON.stringify(S));return true}catch(e){return false}
+}
+function readSave(m){ try{const z=JSON.parse(localStorage.getItem(SAVE[m])||'null'); return z&&z.pools&&z.pos&&z.t>=0?z:null}catch(e){return null} }
+function dropSave(m){ try{localStorage.removeItem(SAVE[m])}catch(e){} }
+function loadGame(m){
+  const z=readSave(m); if(!z)return;
+  const fresh=newState(m==='inf');
+  S=Object.assign(fresh,z,{pools:Object.assign(fresh.pools,z.pools), has:fresh.has, ride:fresh.ride, kit:fresh.kit, sleeping:false, live:true, over:false});
+  recalcCap(); closeOverlays(); log('Wczytano zapis.'); render();
+}
+function closeOverlays(){ ['intro','end','goals','tut'].forEach(i=>document.getElementById(i).classList.remove('on')); }
+function drawMenu(){
+  const d=readSave('day'), i=readSave('inf'), c=(id,z,txt)=>{const b=document.getElementById(id); b.style.display=z?'':'none'; if(z)b.querySelector('small').textContent=txt};
+  c('contday',d,d?`${fmtDay(d.t)} · ${zl(d.cash)}`:'');
+  c('continf',i,i?`dzień ${Math.floor(i.t/END)+1} · ${zl(i.cash)}`:'');
+}
+const fmtDay=t=>String(Math.floor(t/60)%24).padStart(2,'0')+':'+String(t%60|0).padStart(2,'0');
+function openMenu(){
+  if(WALKING)return;
+  if(saveGame())log('💾 Gra zapisana.','good');
+  render(); closeOverlays(); drawMenu(); document.getElementById('intro').classList.add('on');
+}
+/* nowa gra nie kasuje zapisu bez drugiego stuknięcia */
+function newGame(b,m){
+  const t=b.querySelector('b');
+  if(readSave(m)&&!b.dataset.sure){ const old=t.textContent; b.dataset.sure='1'; t.textContent='Skasować zapis? Stuknij';
+    setTimeout(()=>{delete b.dataset.sure; t.textContent=old},3000); return; }
+  if(b.dataset.sure){delete b.dataset.sure; t.textContent=m==='inf'?'♾ Bez końca':'☀ Jeden dzień'}
+  dropSave(m); startGame(m==='inf');
+}
+
 /* ===== KITRUNEK (schowek na ławce, przechodzi na następny dzień) ===== */
 const KIT_CAP=40, KIT_RISK=0.15;
 function loadKit(){ try{const k=JSON.parse(localStorage.getItem('menel_kit')||'null'); if(k&&k.p>=0&&k.g>=0)return {p:k.p|0,g:k.g|0}}catch(e){} return {p:0,g:0}; }
 function saveKit(){ try{localStorage.setItem('menel_kit',JSON.stringify(S.kit))}catch(e){} }
 function capFor(has,ride){
-  return BASE_CAP+Object.keys(BAGS).reduce((c,k)=>c+(has[k]?BAGS[k].cap:0),0)+(ride?RIDES[ride].cap:0);
+  return BASE_CAP+Object.keys(BAGS).reduce((c,k)=>c+(has[k]?BAGS[k].cap:0),0)+(ride?RIDES[ride].cap:0)+(own('auto')?40:0);
 }
 function recalcCap(){ S.cap=capFor(S.has,S.ride); }
 /* sprzęt zostaje na kolejne dni */
@@ -360,9 +436,9 @@ const PLACE_AT={};
 LOCS.forEach(l=>{ [l.c,l.r]=PLACES[l.id]; PLACE_AT[l.c+','+l.r]=l.id; });
 function walkable(c,r){return c>=0&&r>=0&&c<COLS&&r<ROWS&&!!TERR[GRID[r][c]].ok}
 function atFor(c,r){return PLACE_AT[c+','+r]||({R:'ulica',G:'trawnik',F:'las'})[GRID[r][c]]}
-function rideT(){return S&&S.ride?RIDES[S.ride].time:1}
-function rideE(){return S&&S.ride?RIDES[S.ride].effort||RIDES[S.ride].time:1}
-function stepCost(c,r){const T=TERR[GRID[r][c]];return {t:T.t*rideT(), e:T.e*rideE()}}
+function rideT(){return own('auto')?0.35:S&&S.ride?RIDES[S.ride].time:1}
+function rideE(){return own('auto')?0.15:S&&S.ride?RIDES[S.ride].effort||RIDES[S.ride].time:1}
+function stepCost(c,r){const T=TERR[GRID[r][c]];return {t:T.t*rideT(), e:T.e*rideE()*(own('buty')?0.85:1)}}
 function fE(x){return (Math.round(x*100)/100).toString().replace('.',',')}
 /* najtańsza (pod względem sił) trasa po polach */
 function findPath(c0,r0,c1,r1){
@@ -382,27 +458,32 @@ function findPath(c0,r0,c1,r1){
   const path=[]; while(k!==key(c0,r0)){path.unshift([k%COLS,(k/COLS)|0]);k=prev[k]}
   return path;
 }
-function newState(){
+function newState(inf){
   const pools={};
   ALL.forEach(l=>pools[l.id]={p:Math.round(l.p+rnd(0,2)), g:Math.round(l.g+rnd(0,2)), searched:0});
   const gear=loadGear();
-  return {t:7*60, at:'lawka', cash:0, hp:80, bagP:0, bagG:0, pos:{c:PLACES.lawka[0],r:PLACES.lawka[1]}, acc:0, faints:0, cap:capFor(gear.has,gear.ride), has:gear.has, ride:gear.ride, kit:loadKit(), kitLost:false, pools,
+  return {inf:!!inf, day:1, goals:{}, live:false, sleeping:false, t:7*60, at:'lawka', cash:0, hp:80, bagP:0, bagG:0, pos:{c:PLACES.lawka[0],r:PLACES.lawka[1]}, acc:0, faints:0, cap:BASE_CAP+Object.keys(BAGS).reduce((c,k)=>c+(gear.has[k]?BAGS[k].cap:0),0)+(gear.ride?RIDES[gear.ride].cap:0), has:gear.has, ride:gear.ride, kit:loadKit(), kitLost:false, pools,
     totalP:0,totalG:0, searches:0, walked:0, over:false, log:[]};
 }
 function rnd(a,b){return a+Math.random()*(b-a)}
 function ri(a,b){return Math.floor(rnd(a,b+1))}
-function fmt(m){m=Math.min(m,END);const h=Math.floor(m/60)%24,mm=m%60;return String(h).padStart(2,'0')+':'+String(mm).padStart(2,'0')}
+const endT=()=>S&&S.inf?Infinity:END;
+const hod=t=>(t/60)%24;                       // godzina doby
+const isNight=t=>hod(t)>=21||hod(t)<6;
+const dayNo=()=>Math.floor(S.t/END)+1;
+function fmt(m){m=Math.min(m,endT());const h=Math.floor(m/60)%24,mm=m%60;return String(h).padStart(2,'0')+':'+String(mm).padStart(2,'0')}
 function zl(v){return v.toFixed(2).replace('.',',')+' zł'}
 function hourMod(l,h){const [a,b]=l.peak; return (h>=a&&h<b)?2.2:1}
-function isOpen(l,t){if(!l.open)return true;const h=t/60;return h>=l.open[0]&&h<l.open[1]}
+function isOpen(l,t){if(!l.open)return true;const h=hod(t);return h>=l.open[0]&&h<l.open[1]}
 
 /* pule rosną z upływem czasu */
 function passTime(min){
   const steps=Math.round(min/5);
   for(let i=0;i<steps;i++){
     S.t+=5;
-    S.hp-= (S.t/60>=21?0.5:0.3);
-    const h=Math.floor(S.t/60);
+    if(!S.sleeping)S.hp-= (isNight(S.t)?0.5:0.3);
+    newDay();
+    const h=Math.floor(hod(S.t));
     ALL.forEach(l=>{
       const pl=S.pools[l.id], m=hourMod(l,h);
       if(Math.random()<0.03*l.p*m) pl.p++;
@@ -411,8 +492,14 @@ function passTime(min){
       pl.p=Math.min(pl.p,14); pl.g=Math.min(pl.g,14);
     });
     if(S.hp<=0){faint();return}
-    if(S.t>=END){endGame();return}
+    if(S.t>=endT()){endGame();return}
   }
+}
+/* tryb bez końca: o północy zaczyna się kolejny dzień i ktoś może znaleźć kitrunek */
+function newDay(){
+  if(!S.inf||dayNo()<=S.day)return;
+  S.day=dayNo(); log(`Północ minęła. Zaczyna się dzień ${S.day}.`);
+  if(S.kit.p+S.kit.g>0&&Math.random()<KIT_RISK){ S.kit.p=Math.floor(S.kit.p/2); S.kit.g=Math.floor(S.kit.g/2); saveKit(); log('Ktoś znalazł twój kitrunek i zabrał połowę.','bad'); }
 }
 
 /* ===== AKCJE ===== */
@@ -484,8 +571,18 @@ function unstash(){
 }
 function rest(){
   passTime(60); if(S.over)return;
-  S.hp=Math.min(100,S.hp+ (L[S.at].sleep?30:15));
-  log(L[S.at].sleep?'Godzina drzemki na swojej ławce. +30 sił':'Siedzisz godzinę na krawężniku. +15 sił');
+  const g=restGain();
+  S.hp=Math.min(100,S.hp+g);
+  log(L[S.at].sleep?`Godzina drzemki ${own('kawalerka')?'w kawalerce':'na swojej ławce'}. +${g} sił`:`Siedzisz godzinę na krawężniku. +${g} sił`);
+  render();
+}
+function restGain(){ return L[S.at].sleep?(own('kawalerka')?60:30)+(own('spiwor')?15:0):15; }
+const canSleep=()=>S.inf&&L[S.at].sleep&&(hod(S.t)>=20||hod(S.t)<5);
+function sleepNight(){
+  if(!canSleep())return;
+  S.sleeping=true; passTime((((7*60-S.t%END)+END)%END)); S.sleeping=false;
+  const hp=own('kawalerka')?100:own('spiwor')?90:70;
+  S.hp=Math.max(S.hp,hp); log(`Dzień dobry. ${own('kawalerka')?'Własne łóżko':'Ławka pod blokiem'}, siły ${Math.round(S.hp)}.`,'good');
   render();
 }
 function faint(){
@@ -495,7 +592,8 @@ function faint(){
   S.hp=35; S.t+=120; S.faints=(S.faints||0)+1;
   let s=stolen; while(s>0&&(S.bagP||S.bagG)){ if(S.bagG){S.bagG--}else{S.bagP--} s--; }
   log(`Budzisz się 2 godziny później. Ktoś podprowadził ${stolen} butelek.`,'bad');
-  if(S.t>=END){endGame();return}
+  newDay();
+  if(S.t>=endT()){endGame();return}
   render();
 }
 
@@ -524,7 +622,7 @@ function log(t,c=''){ if(c==='bad')sfx('bad');S.log.unshift({t:`[${fmt(S.t)}] ${
 
 /* ===== KONIEC ===== */
 function endGame(){
-  S.over=true; S.t=END; sfx('end');
+  S.over=true; S.t=END; sfx('end'); dropSave('day');
   const left=S.bagP*PLASTIC+S.bagG*GLASS;
   if(S.kit.p+S.kit.g>0 && Math.random()<KIT_RISK){ S.kit.p=Math.floor(S.kit.p/2); S.kit.g=Math.floor(S.kit.g/2); S.kitLost=true; saveKit(); }
   let best=0; try{best=+localStorage.getItem('menel_best')||0}catch(e){}
@@ -542,7 +640,7 @@ function endGame(){
 
 /* ===== RENDER ===== */
 function skyFor(t){
-  const h=t/60;
+  const h=hod(t)<5?24:hod(t);
   if(h<8) return 'linear-gradient(#2a2f45,#6b5a5a 70%,#a5735a)';
   if(h<15) return 'linear-gradient(#4a5563,#7d8188 70%,#9a958c)';
   if(h<17) return 'linear-gradient(#3b3a4f,#7a5a4f 65%,#c07a45)';
@@ -550,7 +648,7 @@ function skyFor(t){
   return 'linear-gradient(#030305,#0b0a12 70%,#1a1210)';
 }
 function cityFor(id,t){
-  const night=t/60>=17||t/60<7.5;
+  const night=hod(t)>=17||hod(t)<7.5;
   const lamp=night?'#ffcf7a':'#55504a';
   const glow=night?`<radialGradient id="lg"><stop offset="0" stop-color="#e8a33d" stop-opacity=".55"/><stop offset="1" stop-color="#e8a33d" stop-opacity="0"/></radialGradient>`:'';
   const g=night?`<ellipse cx="470" cy="215" rx="120" ry="60" fill="url(#lg)"/>`:'';
@@ -587,7 +685,7 @@ function cityFor(id,t){
 function render(){
   const l=L[S.at];
   document.getElementById('clock').textContent=fmt(S.t);
-  document.getElementById('day').textContent=new Date().toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long'});
+  document.getElementById('day').textContent=S.inf?`♾ dzień ${dayNo()}`:new Date().toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long'});
   document.getElementById('cash').textContent=zl(S.cash);
   const hp=Math.max(0,S.hp);
   const hpEl=document.getElementById('hp'); hpEl.style.width=hp+'%'; hpEl.style.background=hp<25?'var(--blood)':hp<50?'var(--sodium)':'var(--green)';
@@ -595,8 +693,9 @@ function render(){
   document.getElementById('best').textContent=zl(best);
   document.getElementById('sky').style.background=skyFor(S.t);
   document.getElementById('city').innerHTML=cityFor(l.id,S.t);
-  document.getElementById('lname').textContent=l.name;
-  document.getElementById('ldesc').textContent=l.desc;
+  const home=l.id==='lawka'&&own('kawalerka');
+  document.getElementById('lname').textContent=home?'Twoja kawalerka':l.name;
+  document.getElementById('ldesc').textContent=home?'18 metrów, kaloryfer, drzwi na klucz. Butelki zbierasz już z przyzwyczajenia.':l.desc;
   document.getElementById('tag').textContent=l.tile?'po drodze':l.real?'miejsce prawdziwe':'miejsce wymyślone';
   document.getElementById('log').innerHTML=S.log.map(x=>`<div class="${x.c}">${x.t}</div>`).join('');
   const pl=S.pools[l.id];
@@ -617,18 +716,23 @@ function render(){
     a+=`<button class="btn" onclick="stash()" ${(S.bagP+S.bagG)&&kn<KIT_CAP?'':'disabled'}><b>📦 Przykitraj butelki</b><small>5 min · kitrunek ${kn}/${KIT_CAP}</small></button>
         <button class="btn" onclick="unstash()" ${kn&&S.bagP+S.bagG<S.cap?'':'disabled'}><b>🎒 Weź z kitrunku</b><small>${kn?S.kit.p+' plastik · '+S.kit.g+' szkło':'pusto'}</small></button>`;
   }
-  a+=`<button class="btn" onclick="rest()"><b>💤 Odpocznij</b><small>60 min · ${l.sleep?'+30':'+15'} sił</small></button>`;
+  a+=`<button class="btn" onclick="rest()"><b>💤 Odpocznij</b><small>60 min · +${restGain()} sił</small></button>`;
+  if(canSleep()) a+=`<button class="btn" onclick="sleepNight()"><b>🌙 Śpij do rana</b><small>pobudka 7:00</small></button>`;
+  if(S.inf){const nx=Object.keys(GOALS).find(k=>!own(k));
+    a+=`<button class="btn wide" onclick="showGoals()"><b>🎯 Cele</b><small>${nx?`${GOALS[nx].ic} ${GOALS[nx].n}: ${zl(S.cash)} / ${zl(GOALS[nx].price)}`:'wszystko zdobyte'}</small></button>`;}
   if(l.id==='skansen'&&!isOpen(l,S.t)) a+=`<button class="btn wide" disabled><b>Skansen zamknięty</b><small>czynny 8:00–20:00</small></button>`;
   document.getElementById('actions').innerHTML=a;
   const n=S.bagP+S.bagG;
   document.getElementById('bag').innerHTML=`<div class="row"><span>${gearLabel()}</span><span>${n}/${S.cap}</span></div>
     ${L[S.at].sleep&&(S.kit.p+S.kit.g)?`<div class="row" style="color:var(--sodium)"><span>📦 kitrunek</span><span>${S.kit.p} plastik · ${S.kit.g} szkło</span></div>`:''}
     <div class="row"><span class="p">plastik × ${S.bagP}</span><span class="g">szkło × ${S.bagG}</span><span>= ${zl(S.bagP*PLASTIC+S.bagG*GLASS)}</span></div>`;
+  saveGame();
 }
 function gearLabel(){
   const p=['Reklamówka'];
   Object.keys(BAGS).forEach(k=>{if(S.has[k])p.push(BAGS[k].ic+' '+BAGS[k].n.toLowerCase())});
-  if(S.ride)p.push(RIDES[S.ride].ic+' '+RIDES[S.ride].n.toLowerCase());
+  if(own('auto'))p.push('🚗 auto');
+  else if(S.ride)p.push(RIDES[S.ride].ic+' '+RIDES[S.ride].n.toLowerCase());
   return p.join(' + ');
 }
 /* ===== PLANSZA: rysowanie i ruch ===== */
@@ -685,7 +789,7 @@ function updateBar(){
     info.innerHTML=`Dotknij pole, potem drugi raz, żeby iść. <span style="color:var(--dim)">Pole: ulica ⚡${fE(TERR.R.e*rideE())} · trawnik ⚡${fE(TERR.G.e*rideE())} · zarośla ⚡${fE(TERR.F.e*rideE())}</span>`;
     return;
   }
-  const t=Math.round(SEL.t), drain=(SEL.t/5)*(S.t/60>=21?0.5:0.3), total=SEL.e+drain, after=Math.round(S.hp-total);
+  const t=Math.round(SEL.t), drain=(SEL.t/5)*(isNight(S.t)?0.5:0.3), total=SEL.e+drain, after=Math.round(S.hp-total);
   const id=PLACE_AT[SEL.c+','+SEL.r], l=id?L[id]:null, arr=S.t+SEL.t;
   let warn='';
   if(total>=S.hp) warn+=' <span style="color:var(--blood)">⚠ zemdlejesz po drodze</span>';
@@ -734,21 +838,21 @@ function resetAll(b){
   if(!b.dataset.sure){ b.dataset.sure='1'; t.textContent='Na pewno? Stuknij jeszcze raz';
     setTimeout(()=>{delete b.dataset.sure; t.textContent='Zacznij od zera'},3000); return; }
   delete b.dataset.sure; t.textContent='Zacznij od zera';
-  try{['menel_gear','menel_kit','menel_best'].forEach(k=>localStorage.removeItem(k))}catch(e){}
-  startGame();
+  try{['menel_gear','menel_kit','menel_best',SAVE.day,SAVE.inf].forEach(k=>localStorage.removeItem(k))}catch(e){}
+  S=newState(); render(); drawMenu(); closeOverlays(); document.getElementById('intro').classList.add('on');
 }
-function startGame(){
-  S=newState();
-  document.getElementById('intro').classList.remove('on');
-  document.getElementById('end').classList.remove('on');
+function startGame(inf){
+  S=newState(inf); S.live=true;
+  closeOverlays();
   log('Budzisz się. Zimno. Trzeba ruszać.');
   render(); sfx('buy');
   let seen=false; try{seen=localStorage.getItem('menel_tut')==='1'}catch(e){}
   if(!seen)showTut();
 }
 /* ten sam numer co WERSJA w sw.js */
-document.getElementById('ver').textContent='v16';
-S=newState(); render(); soundIcon();
+document.getElementById('ver').textContent='v17';
+S=newState(); render(); soundIcon(); drawMenu();
+addEventListener('pagehide',saveGame);
 </script>
 <script>if ('serviceWorker' in navigator) {   // PWA: działa offline po pierwszym wejściu
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));

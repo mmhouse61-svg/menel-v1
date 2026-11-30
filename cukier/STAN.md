@@ -2,11 +2,12 @@
 Zaktualizowano: 2026-11-30 16:11
 
 ## Kierunek
-Przeglądarkowa gra na telefon (poziomo) o zbieraniu butelek z kaucją w Pobiedziskach, jeden dzień 7:00–24:00. Prototyp dla siebie, hostowany jak gry Łucji i Róży. Bez planu biznesowego, cel: grywalna, zbalansowana wersja.
+Przeglądarkowa gra na telefon (poziomo) o zbieraniu butelek z kaucją w Pobiedziskach; tryby „Jeden dzień” (7:00–24:00) i „Bez końca” z celami. Prototyp dla siebie, hostowany jak gry Łucji i Róży. Bez planu biznesowego, cel: grywalna, zbalansowana wersja.
 
 ## Gdzie jesteśmy
 - Online **v15** (GitHub Pages): https://mmhouse61-svg.github.io/menel-v1/, repo mmhouse61-svg/menel-v1 (publiczne). Push do `main` = wdrożenie (~30 s), po „wrzuć” od Marcina.
-- **v16 w commicie, nieopublikowana:** jedzenie w food trucku Czapka (corndog 4 zł/+40, burger z szarpaną wieprzowiną 7 zł/+70).
+- **v17 w commicie, nieopublikowana:** „Bez końca”, cele (buty, śpiwór, auto, kawalerka), zapis gry. Test w Node i zrzuty; ceny celów na oko.
+- W v17 jest też (z v16): jedzenie w food trucku Czapka (corndog 4 zł/+40, burger z szarpaną wieprzowiną 7 zł/+70).
 - Od v10: sprzęt zostaje na kolejne dni, „Zacznij od zera”, gang kukuriniarzy, rower zużywa 30% sił.
 - Plansza 24×8; nowe: Złotniczki, Wronczyn, Stęszewko, Kajaki Szuwarek (wypożyczalnia), Czapka by Mcwik (food truck).
 - Kod: `public/index.html` + `public/sw.js`. Przy zmianie gry podbij WERSJĘ w obu (numer widać w pasku u góry).
@@ -16,10 +17,11 @@ Przeglądarkowa gra na telefon (poziomo) o zbieraniu butelek z kaucją w Pobiedz
 
 ## Następny krok
 1. Zagrać cały dzień na telefonie i spisać 3 rzeczy, które wkurzają (siły, tempo, czytelność nowej planszy, dźwięk).
-2. „wrzuć” → publikacja v16, potem poprawki z grania.
+2. „wrzuć” → publikacja v17, potem poprawki z grania.
 3. Potem: pociąg do Poznania (M), następnie Poznań (L).
 
 ## Decyzje
+- 2026-11-30 — Gra trwa dłużej niż dobę: obok „Jednego dnia” tryb „Bez końca” z celami i zapisem (prośba Marcina, świadoma zmiana Kierunku).
 - 2026-11-24 — Hosting GitHub Pages, nie Cloudflare — jak gry dziewczynek, zero konfiguracji; wrangler.jsonc zostaje nieużywany.
 - 2026-11-24 — PWA wzorowane na grze Róży (sw: najpierw sieć) — sprawdzony wzór.
 - 2026-11-24 — Mapa zastąpiona planszą z polami — nie wszystko przez centrum, widać koszt sił.
@@ -38,5 +40,4 @@ Wszystkie pomysły są w [BACKLOG.md](../BACKLOG.md).
 
 ## Blokery / pytania do użytkownika
 - Strażnik: w tej sesji doszło dużo nowych funkcji i miejsc, a cały dzień nadal nie został zagrany (mimo ustalenia z 26.11); przed pociągiem i Poznaniem trzeba zagrać.
-- Doba 24 h z backlogu zmienia „Kierunek”: zdecydować świadomie przy wdrażaniu.
 - Pociąg „po kupieniu wszystkich rzeczy ze sklepu”: dalsza podróż za Poznań jeszcze bez ustalonego kierunku.
