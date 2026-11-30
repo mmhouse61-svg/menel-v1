@@ -66,3 +66,4 @@ Wymyślone: „Ławka pod blokiem” (start), „Sklep z punktem zwrotu” (godz
 
 - v31 (30.11): styl 1 (niebiesko-żółty, wzór design/propozycje/wariant-1.png), czcionka Baloo 2 w public/fonts (OFL), pasek przy „Cele”. Tła i postać: osobny krok.
 - v32 (30.11): styl 3 (komiks), tła i bohater w public/img (źródła w design/styl3, generował Codex); autorzy zdjęć w menu.
+- v33 (30.11): bez plakietki miejsca, rekord tylko w „Jednym dniu”; tła: skansen, Biezdruchowo, Kazimierz, Maciejowa, Letnisko (wzór: podglądy z Google Grafiki w design/zdjecia/web).

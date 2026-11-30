@@ -1,7 +1,7 @@
 // Service worker: najpierw sieć (świeże wersje gry), a offline bierze z pamięci podręcznej.
-const WERSJA = 'menel-v32';
+const WERSJA = 'menel-v33';
 const PLIKI = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
-  'img/lawka.jpg', 'img/sklep.jpg', 'img/ulica.jpg', 'img/rynek.jpg', 'img/dworzec.jpg', 'img/kosciol.jpg', 'img/czapka.jpg', 'img/szuwarek.jpg', 'img/bohater-stoi.webp', 'img/bohater-szuka.webp', 'fonts/b600.woff2', 'fonts/b600x.woff2', 'fonts/b800.woff2', 'fonts/b800x.woff2',
+  'img/lawka.jpg', 'img/sklep.jpg', 'img/ulica.jpg', 'img/skansen.jpg', 'img/biezdruchowo.jpg', 'img/kazimierz.jpg', 'img/maciejowa.jpg', 'img/letnisko.jpg', 'img/rynek.jpg', 'img/dworzec.jpg', 'img/kosciol.jpg', 'img/czapka.jpg', 'img/szuwarek.jpg', 'img/bohater-stoi.webp', 'img/bohater-szuka.webp', 'fonts/b600.woff2', 'fonts/b600x.woff2', 'fonts/b800.woff2', 'fonts/b800x.woff2',
   ...'step ride rummage find empty bottles cash eat drink stash rest wake faint bike bad luck'.split(' ').map(n => `sfx/${n}.mp3`)];
 
 self.addEventListener('install', e => {

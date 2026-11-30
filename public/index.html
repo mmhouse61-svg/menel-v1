@@ -175,6 +175,7 @@ html,body{font-family:'Baloo',system-ui,sans-serif;font-weight:600}
 #scene.art #sky,#scene.art svg.city,#scene.art #vign,#scene.art #grain{display:none}
 #scene.art #tag,#scene.art #locname p{display:table}
 #scene.art #locname p{max-width:75%;background:#2a0d4dd9;border-radius:8px;padding:3px 8px}
+#tag,#scene.art #tag{display:none}
 </style>
 </head>
 <body>
@@ -1071,7 +1072,7 @@ function cityFor(id,t){
    <rect x="468" y="120" width="4" height="140" fill="#1a181e"/><rect x="460" y="116" width="22" height="6" fill="#1a181e"/><circle cx="476" cy="124" r="4" fill="${lamp}"/>
    <rect x="0" y="257" width="600" height="3" fill="#000"/>`;
 }
-const ART={lawka:'lawka',sklep:'sklep',rynek:'rynek',pkp:'dworzec',michal:'kosciol',czapka:'czapka',szuwarek:'szuwarek'};
+const ART={lawka:'lawka',sklep:'sklep',rynek:'rynek',pkp:'dworzec',michal:'kosciol',czapka:'czapka',szuwarek:'szuwarek',skansen:'skansen',biezdruchowo:'biezdruchowo',kazimierz:'kazimierz',maciejowa:'maciejowa',letnisko:'letnisko'};
 let heroUntil=0;
 function heroPose(){ const h=document.getElementById('hero'), p=Date.now()<heroUntil?'szuka':'stoi';
   h.className=p==='szuka'?'szuka':''; if(h.dataset.p!==p){h.dataset.p=p; h.src=`img/bohater-${p}.webp`;} }
@@ -1087,6 +1088,7 @@ function render(){
   const hpEl=document.getElementById('hp'); hpEl.style.width=hp+'%'; hpEl.style.background=hp<25?'var(--blood)':hp<50?'var(--sodium)':'var(--green)';
   let best=0; try{best=+localStorage.getItem('menel_best')||0}catch(e){}
   document.getElementById('best').textContent=zl(best);
+  document.querySelector('#hud .rec').style.display=S.inf?'none':'';
   document.getElementById('sky').style.background=skyFor(S.t);
   document.getElementById('city').innerHTML=cityFor(l.id,S.t);
   const art=l.tile?'ulica':ART[l.id], sc=document.getElementById('scene');
@@ -1385,7 +1387,7 @@ function startGame(inf){
   if(!seen)showTut();
 }
 /* ten sam numer co WERSJA w sw.js */
-document.getElementById('ver').textContent='v32';
+document.getElementById('ver').textContent='v33';
 S=newState(); render(); soundIcon(); drawMenu();
 addEventListener('pagehide',saveGame);
 </script>
