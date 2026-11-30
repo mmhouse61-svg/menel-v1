@@ -261,6 +261,18 @@ const LOCS = [
  {id:'wronczyn', name:'Wronczyn', real:true,
   desc:'Kościół św. Stanisława, szkoła, sklep spożywczy i dwa Jeziora Wronczyńskie na skraju Puszczy Zielonki.',
   p:3.5, g:3, peak:[15,21]},
+ {id:'kosciolw', name:'Kościół we Wronczynie', real:true,
+  desc:'Kościół św. Stanisława. Cisza, chłodna ławka i chwila na modlitwę.',
+  p:.8, g:.5, peak:[9,13]},
+ {id:'sklepw', name:'Sklep we Wronczynie', real:true,
+  desc:'Sklep spożywczy z automatem na butelki. Bułka, piwo i plotki.',
+  p:1, g:1.5, peak:[15,21], shop:true, nogear:true, open:[6,22]},
+ {id:'eco', name:'Eco Plaża', real:true,
+  desc:'Plaża w Stęszewku. Po plażowiczach zostają puszki i butelki.',
+  p:4, g:2, peak:[12,19]},
+ {id:'ryj', name:'Zajazd pod Świńskim Ryjem', real:false,
+  desc:'Zajazd nad wodą między Wronczynem a Stęszewkiem. Wieczorami bywa głośno.',
+  p:2, g:3.5, peak:[17,24]},
  {id:'steszewko', name:'Stęszewko', real:true,
   desc:'Ośrodek wypoczynkowy Wrzos w Puszczy Zielonce. Daleko, ale po letnikach jest co zbierać.',
   p:5, g:5, peak:[11,19]},
@@ -371,7 +383,12 @@ const CHATA={
   rosol:    {n:'Rosół',                   ic:'🍲', price:10, hp:60,  min:20},
   schabowy: {n:'Schabowy z ziemniaczkami', ic:'🍽', price:25, hp:100, min:30},
 };
-const MENU={czapka:FOOD, maciejowa:CHATA};
+const ZAJAZD={
+  zurek:    {n:'Żurek w chlebie', ic:'🥣', price:8,  hp:45,  min:15},
+  golonka:  {n:'Golonka',         ic:'🍖', price:20, hp:90,  min:30},
+};
+const MENU={czapka:FOOD, maciejowa:CHATA, ryj:ZAJAZD};
+const WHERE={czapka:'z Czapki', maciejowa:'w Maciejowej Chacie', ryj:'w Zajeździe'};
 /* ===== CELE (tylko tryb bez końca, kasa się zbiera przez dni) ===== */
 const GOALS={
   buty:     {n:'Ciepłe buty',      ic:'🥾', price:40,   note:'droga męczy o 15% mniej'},
@@ -463,7 +480,7 @@ const GRID=[
  "FRRFFFFFFFFFFFFGGGWWWGFFGGGFWWWFFFFF",
  "FFRRRFFFFFFGGGGGGGWWGGRRRRRGGWWGFFFF",
  "FFFFRRRGGGGGGGGGGGWGRRHRHRHRGWWGFFFF",
- "FWWWWFRRRHGGGGGGGGRRRRRRRRRRRRRRRRRR",
+ "FWWWWFRRRGGGGGGGGGRRRRRRRRRRRRRRRRRR",
  "FFWWWWFGRRRRGGGGGGGRHRHRHRHRHGGGFFFF",
  "FFFFFFFGWWWRRRRRGGRRRRRRRRRRRFFGFFFF",
  "FFFFFFFFWWWGGRGHGGRGRGGGRGGGRGGFFFFF",
@@ -476,9 +493,9 @@ const TERR={
  W:{n:'woda',    fill:'#10202e', ok:0},
  H:{n:'budynki', fill:'#0f0e12', ok:0},
 };
-const PLACES={lawka:[24,7],sklep:[24,6],rynek:[23,3],michal:[23,2],duch:[21,2],kazimierz:[25,2],pkp:[18,5],letnisko:[18,7],okis:[27,4],dobre:[28,2],biezdruchowo:[20,1],skansen:[35,3],zlotniczki:[14,5],wronczyn:[8,3],steszewko:[1,0],szuwarek:[13,6],czapka:[15,5],maciejowa:[15,4]};
-const SHORT={lawka:'Ławka',sklep:'Sklep',rynek:'Rynek',michal:'Michał',duch:'Duch',kazimierz:'Pomnik',pkp:'PKP',letnisko:'Letn.',okis:'OKiS',dobre:'Dobre',biezdruchowo:'Biezdr.',skansen:'Skansen',zlotniczki:'Złotn.',wronczyn:'Wron.',steszewko:'Stęsz.',szuwarek:'Kajaki',czapka:'Czapka',maciejowa:'Chata'};
-const ICON={lawka:'🏠',sklep:'🏪',rynek:'⛲',michal:'⛪',duch:'⛪',kazimierz:'🗿',pkp:'🚉',letnisko:'🚏',okis:'🏟',dobre:'🎣',biezdruchowo:'🏖',skansen:'🏰',zlotniczki:'⛺',wronczyn:'🏫',steszewko:'🌲',szuwarek:'🛶',czapka:'🧢',maciejowa:'🛖'};
+const PLACES={lawka:[24,7],sklep:[24,6],rynek:[23,3],michal:[23,2],duch:[21,2],kazimierz:[25,2],pkp:[18,5],letnisko:[18,7],okis:[27,4],dobre:[28,2],biezdruchowo:[20,1],skansen:[35,3],zlotniczki:[14,5],wronczyn:[8,3],steszewko:[1,0],szuwarek:[13,6],czapka:[14,6],maciejowa:[15,4],kosciolw:[9,3],sklepw:[7,3],eco:[2,0],ryj:[4,2]};
+const SHORT={lawka:'Ławka',sklep:'Sklep',rynek:'Rynek',michal:'Michał',duch:'Duch',kazimierz:'Pomnik',pkp:'PKP',letnisko:'Letn.',okis:'OKiS',dobre:'Dobre',biezdruchowo:'Biezdr.',skansen:'Skansen',zlotniczki:'Złotn.',wronczyn:'Wron.',steszewko:'Stęsz.',szuwarek:'Kajaki',czapka:'Czapka',maciejowa:'Chata',kosciolw:'Kościół',sklepw:'Sklep',eco:'Eco',ryj:'Ryj'};
+const ICON={lawka:'🏠',sklep:'🏪',rynek:'⛲',michal:'⛪',duch:'⛪',kazimierz:'🗿',pkp:'🚉',letnisko:'🚏',okis:'🏟',dobre:'🎣',biezdruchowo:'🏖',skansen:'🏰',zlotniczki:'⛺',wronczyn:'🏫',steszewko:'🌲',szuwarek:'🛶',czapka:'🧢',maciejowa:'🛖',kosciolw:'⛪',sklepw:'🏪',eco:'🏖',ryj:'🐷'};
 const PLACE_AT={};
 LOCS.forEach(l=>{ [l.c,l.r]=PLACES[l.id]; PLACE_AT[l.c+','+l.r]=l.id; });
 function walkable(c,r){return c>=0&&r>=0&&c<COLS&&r<ROWS&&!!TERR[GRID[r][c]].ok}
@@ -592,8 +609,8 @@ function buy(item){
     S.cash-=pr; S.ride=item; saveGear(); recalcCap(); passTime(10);
     sfx('buy'); log(`Kupujesz: ${r.n.toLowerCase()}. Pojemność ${S.cap}.`,'good'); }
   if(MENU[S.at]&&MENU[S.at][item]){ const j=MENU[S.at][item]; if(S.cash<j.price)return log(`Brakuje na: ${j.n.toLowerCase()}.`,'bad');
-    S.cash-=j.price; S.hp=Math.min(100,S.hp+j.hp); passTime(j.min); sfx('eat'); log(`${j.n}${S.at==='czapka'?' z Czapki':' w Maciejowej Chacie'}. +${j.hp} sił`,'good'); }
-  if(item==='piwo'){ if(S.cash<4)return log('Brakuje.','bad'); S.cash-=4; S.hp=Math.min(100,S.hp+35); S.bagG++; passTime(15); sfx('drink'); log('Piwo na ławce przed sklepem. +35 sił i jedna butelka więcej do zwrotu.','good'); }
+    S.cash-=j.price; S.hp=Math.min(100,S.hp+j.hp); passTime(j.min); sfx('eat'); log(`${j.n} ${WHERE[S.at]}. +${j.hp} sił`,'good'); }
+  if(item==='piwo'){ if(S.cash<4)return log('Brakuje.','bad'); S.cash-=4; S.hp=Math.min(100,S.hp+35); S.bagG++; passTime(15); sfx('drink'); log(`${S.at==='ryj'?'Piwo w zajeździe.':'Piwo na ławce przed sklepem.'} +35 sił i jedna butelka więcej do zwrotu.`,'good'); }
   render();
 }
 function stash(){
@@ -616,6 +633,13 @@ function unstash(){
   sfx('bottles');
   log(`Bierzesz z kitrunku: ${p} plastik, ${g} szkło.`,'good');
   render();
+}
+/* modlitwa w kościele we Wronczynie: raz dziennie, żeby nie zastąpiła jedzenia i snu */
+const PRAY_HP=25;
+function pray(){
+  if(S.at!=='kosciolw'||S.prayed===dayNo())return;
+  S.prayed=dayNo(); passTime(15); if(S.over)return;
+  S.hp=Math.min(100,S.hp+PRAY_HP); sfx('luck'); log(`Chwila ciszy w ławce. Lżej na duszy. +${PRAY_HP} sił`,'good'); render();
 }
 function rest(){
   passTime(60); if(S.over)return;
@@ -750,7 +774,7 @@ function cityFor(id,t){
     maciejowa:()=>`<path d="M160 260v-80h280v80zM140 185l160-80 160 80z" fill="#0d0c10"/>${win(200,200)}${win(270,200)}${win(370,200)}<rect x="385" y="115" width="18" height="40" fill="#0d0c10"/>`,
     skansen:()=>`${[...Array(8)].map((_,i)=>`<path d="M${40+i*70} 260v-${30+(i%3)*12}l20 -15 20 15v${30+(i%3)*12}z" fill="#0d0c10"/>`).join('')}<path d="M0 230c150-40 400-40 600 0v30H0z" fill="#0d0c10"/>`,
   };
-  b=(sil[id]||sil.lawka)();
+  b=(sil[{kosciolw:'michal',sklepw:'sklep',eco:'biezdruchowo',ryj:'maciejowa'}[id]||id]||sil.lawka)();
   return `<defs>${glow}</defs>${g}<path d="M0 260V200c80-20 160 10 260-5s220 10 340-10v75z" fill="#08070a"/>${b}
    <rect x="468" y="120" width="4" height="140" fill="#1a181e"/><rect x="460" y="116" width="22" height="6" fill="#1a181e"/><circle cx="476" cy="124" r="4" fill="${lamp}"/>
    <rect x="0" y="257" width="600" height="3" fill="#000"/>`;
@@ -780,8 +804,8 @@ function render(){
     a+=`<button class="btn wide" onclick="cashIn()" ${o?'':'disabled'}><b>♻ Oddaj butelki</b><small>${o?'+'+zl(S.bagP*PLASTIC+S.bagG*GLASS):'zamknięte, czynne 6:00–22:00'}</small></button>
         <button class="btn" onclick="buy('bulka')" ${o?'':'disabled'}><b>🥖 Bułka</b><small>2 zł · +20 sił</small></button>
         <button class="btn" onclick="buy('piwo')" ${o?'':'disabled'}><b>🍺 Piwo</b><small>4 zł · +35 sił</small></button>
-        ${Object.keys(BAGS).filter(k=>!S.has[k]).map(k=>`<button class="btn" onclick="buy('${k}')" ${o&&S.cash>=BAGS[k].price?'':'disabled'}><b>${BAGS[k].ic} ${BAGS[k].n}</b><small>${zl(BAGS[k].price)} · +${BAGS[k].cap} miejsca</small></button>`).join('')}
-        ${ridesOffered().map(k=>`<button class="btn" onclick="buy('${k}')" ${o&&S.cash>=ridePrice(k)?'':'disabled'}><b>${RIDES[k].ic} ${RIDES[k].n}</b><small>${zl(ridePrice(k))}${S.ride&&k==='rowerwozek'?' (dopłata)':''} · +${RIDES[k].cap} miejsca · ${RIDES[k].note}</small></button>`).join('')}`;
+        ${(l.nogear?[]:Object.keys(BAGS)).filter(k=>!S.has[k]).map(k=>`<button class="btn" onclick="buy('${k}')" ${o&&S.cash>=BAGS[k].price?'':'disabled'}><b>${BAGS[k].ic} ${BAGS[k].n}</b><small>${zl(BAGS[k].price)} · +${BAGS[k].cap} miejsca</small></button>`).join('')}
+        ${(l.nogear?[]:ridesOffered()).map(k=>`<button class="btn" onclick="buy('${k}')" ${o&&S.cash>=ridePrice(k)?'':'disabled'}><b>${RIDES[k].ic} ${RIDES[k].n}</b><small>${zl(ridePrice(k))}${S.ride&&k==='rowerwozek'?' (dopłata)':''} · +${RIDES[k].cap} miejsca · ${RIDES[k].note}</small></button>`).join('')}`;
   }
   const m=MENU[l.id]; if(m) a+=Object.keys(m).map(k=>`<button class="btn" onclick="buy('${k}')" ${S.cash>=m[k].price?'':'disabled'}><b>${m[k].ic} ${m[k].n}</b><small>${zl(m[k].price)} · +${m[k].hp} sił</small></button>`).join('');
   if(l.sleep){
@@ -789,6 +813,8 @@ function render(){
     a+=`<button class="btn" onclick="stash()" ${(S.bagP+S.bagG)&&kn<KIT_CAP?'':'disabled'}><b>📦 Przykitraj butelki</b><small>5 min · kitrunek ${kn}/${KIT_CAP}</small></button>
         <button class="btn" onclick="unstash()" ${kn&&S.bagP+S.bagG<S.cap?'':'disabled'}><b>🎒 Weź z kitrunku</b><small>${kn?S.kit.p+' plastik · '+S.kit.g+' szkło':'pusto'}</small></button>`;
   }
+  if(l.id==='ryj') a+=`<button class="btn" onclick="buy('piwo')" ${S.cash>=4?'':'disabled'}><b>🍺 Piwo</b><small>4 zł · +35 sił</small></button>`;
+  if(l.id==='kosciolw') a+=`<button class="btn" onclick="pray()" ${S.prayed===dayNo()?'disabled':''}><b>🙏 Pomódl się</b><small>${S.prayed===dayNo()?'dziś już byłeś':`15 min · +${PRAY_HP} sił`}</small></button>`;
   a+=`<button class="btn" onclick="rest()"><b>💤 Odpocznij</b><small>60 min · +${restGain()} sił</small></button>`;
   if(canSleep()) a+=`<button class="btn" onclick="sleepNight()"><b>🌙 Śpij do rana</b><small>pobudka 7:00</small></button>`;
   if(S.inf){const nx=Object.keys(GOALS).find(k=>!own(k));
@@ -963,7 +989,7 @@ function startGame(inf){
   if(!seen)showTut();
 }
 /* ten sam numer co WERSJA w sw.js */
-document.getElementById('ver').textContent='v23';
+document.getElementById('ver').textContent='v24';
 S=newState(); render(); soundIcon(); drawMenu();
 addEventListener('pagehide',saveGame);
 </script>
