@@ -168,7 +168,7 @@ html,body{font-family:'Baloo',system-ui,sans-serif;font-weight:600}
 #locname h1{text-shadow:0 2px 0 #2a0d4d,2px 0 0 #2a0d4d,-2px 0 0 #2a0d4d,0 -2px 0 #2a0d4d,0 4px 0 #2a0d4d}
 #tag{background:#35135ecc} #log div{background:#2a0d4de0}
 #map{background:#1d0b36} #mapbar{background:#2e0f55} .ov{background:#1d0b36f2}
-#hero{display:none;position:absolute;left:4%;bottom:5%;height:66%;pointer-events:none;filter:drop-shadow(0 6px 4px #0008)}
+#hero{display:none;position:absolute;left:4%;bottom:5%;height:66%;max-width:70%;object-fit:contain;object-position:left bottom;pointer-events:none;filter:drop-shadow(0 6px 4px #0008)}
 #hero.szuka{height:55%}
 #scene.art{background-size:cover;background-position:60% 100%}
 #scene.art #hero{display:block}
@@ -1075,7 +1075,9 @@ function cityFor(id,t){
 const ART={lawka:'lawka',sklep:'sklep',rynek:'rynek',pkp:'dworzec',michal:'kosciol',czapka:'czapka',szuwarek:'szuwarek',skansen:'skansen',biezdruchowo:'biezdruchowo',kazimierz:'kazimierz',maciejowa:'maciejowa',letnisko:'letnisko',duch:'duch',okis:'okis',dobre:'dobre',zlotniczki:'zlotniczki',wronczyn:'wronczyn',kosciolw:'kosciolw',eco:'eco',steszewko:'steszewko',ryj:'zajazd'};
 let heroUntil=0;
 function heroPose(){ const h=document.getElementById('hero'), p=Date.now()<heroUntil?'szuka':'stoi';
-  h.className=p==='szuka'?'szuka':''; if(h.dataset.p!==p){h.dataset.p=p; h.src=`img/bohater-${p}.webp`;} }
+  h.className=p==='szuka'?'szuka':''; 
+  const g=S.ride||(S.has.worek?'worek':S.has.torba?'torba':''), f=p+(g?'-'+g:''); // pojazd przed workiem i torbą
+  if(h.dataset.p!==f){h.dataset.p=f; h.src=`img/bohater-${f}.webp`;} }
 function render(){
   questExpire();
   const l=L[S.at];
@@ -1387,7 +1389,7 @@ function startGame(inf){
   if(!seen)showTut();
 }
 /* ten sam numer co WERSJA w sw.js */
-document.getElementById('ver').textContent='v34';
+document.getElementById('ver').textContent='v35';
 S=newState(); render(); soundIcon(); drawMenu();
 addEventListener('pagehide',saveGame);
 </script>
