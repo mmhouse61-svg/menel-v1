@@ -215,6 +215,10 @@ html,body{font-family:'Baloo',system-ui,sans-serif;font-weight:600}
  #hud{font-size:22px} #hud .clock{font-size:34px} #hud .day{font-size:19px} #ver{font-size:14px} .hb{min-width:48px;height:42px;font-size:22px}
  #log{font-size:20px}
 }
+/* komputer: pełny ekran i skalowanie do okna */
+#fs{display:none}
+@media (min-width:900px) and (min-height:560px){ #app{max-width:none;border:0} }
+@media (pointer:fine){ #fs.ok{display:inline-block} }
 </style>
 </head>
 <body>
@@ -1425,12 +1429,24 @@ function startGame(inf){
   if(!seen)showTut();
 }
 /* ten sam numer co WERSJA w sw.js */
-document.getElementById('ver').textContent='v42';
+document.getElementById('ver').textContent='v43';
 S=newState(); render(); soundIcon(); drawMenu();
 addEventListener('pagehide',saveGame);
 </script>
 <script>if ('serviceWorker' in navigator) {   // PWA: działa offline po pierwszym wejściu
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 }</script>
+<script>
+/* pełny ekran (tylko komputer) i powiększenie na dużych monitorach */
+(()=>{ if(!matchMedia('(pointer:fine)').matches)return;
+  const fit=()=>{document.body.style.zoom=Math.max(1,Math.min(innerWidth/1440,innerHeight/810))};
+  addEventListener('resize',fit); fit();
+  const menu=document.querySelector('#hud .hb');
+  if(!menu||!document.documentElement.requestFullscreen)return;
+  const b=document.createElement('button'); b.id='fs'; b.className='hb ok'; b.textContent='⛶'; b.title='Pełny ekran'; b.setAttribute('aria-label','Pełny ekran');
+  b.onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+  menu.before(b);
+})();
+</script>
 </body>
 </html>

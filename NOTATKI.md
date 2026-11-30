@@ -76,3 +76,4 @@ Wymyślone: „Ławka pod blokiem” (start), „Sklep z punktem zwrotu” (godz
 - v40 (30.11): prawy panel w jednej kolumnie i węższy (29%), Lilita One w przyciskach i nazwie miejsca, godzina bez ułamków.
 - v41 (30.11): Titan One zamiast Lilita One (Lilita nie miała Ą, Ę, Ś, Ź i in.).
 - v42 (30.11): dolny pasek jak w wariancie 1 (pod obrazem); większy układ na komputerze.
+- v43 (30.11): na komputerze przycisk pełnego ekranu i skalowanie do okna.
