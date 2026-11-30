@@ -1,20 +1,20 @@
 # Stan projektu: Menel: Pobiedziska
-Zaktualizowano: 2026-11-30 21:01
+Zaktualizowano: 2026-11-30 23:51
 
 ## Kierunek
 Przeglądarkowa gra na telefon (poziomo) o zbieraniu butelek z kaucją w Pobiedziskach; tryby „Jeden dzień” (7:00–24:00) i „Bez końca” z celami. Prototyp dla siebie, hostowany jak gry Łucji i Róży. Bez planu biznesowego, cel: grywalna, zbalansowana wersja.
 
 ## Gdzie jesteśmy
-- Online **v49** (kajak, deszcz z dźwiękiem, muzyka, hulajnoga KuKirin, bohater z Golfem) (wersja i tryb w menu) (telefon: bez pasków przy krawędziach) (ikony w górnym pasku) (pełny ekran na komputerze) (dolny pasek jak wariant 1, większy układ na komputer) (panel w jednej kolumnie, 29%, Titan One): https://mmhouse61-svg.github.io/menel-v1/ (repo mmhouse61-svg/menel-v1; push do `main` = wdrożenie, po „wrzuć” od Marcina).
-- Styl 3 (komiks, fiolet i żółć). Tła: komplet Pobiedzisk i okolic + pola po drodze (ulica/szosa, trawnik, zarośla; wersje miejskie i wiejskie). Mapa: `ART` w index.html.
-- Bohater: stoi i szuka, z reklamówką, torbą, workiem, wózkiem, rowerem, rowerem z wózkiem. Marcin potwierdził na telefonie, że się zmienia.
-- Ikony rysowane (32, `public/img/i/`, mapa `ICONS`) w prawym panelu; emotki zostały w górnym pasku, na planszy i w okienkach.
-- Bez teł: cały Poznań (ok. 40 miejsc).
-- Grafiki: `codex exec` (wbudowane generowanie); źródła w `design/` poza gitem.
+- Online **v49**: https://mmhouse61-svg.github.io/menel-v1/ (repo mmhouse61-svg/menel-v1; push do `main` = wdrożenie, po „wrzuć” od Marcina). Wersja i tryb w menu ☰.
+- Układ jak wariant 1 w kolorach stylu 3: panel w 1 kolumnie (29%), dolny pasek pod obrazem, Titan One, ikony w górnym pasku; telefon do krawędzi, na PC pełny ekran.
+- Nowe: kajak w Szuwarku, animowany deszcz z dźwiękiem, muzyka w tle, cel „Hulajnoga KuKirin”.
+- Bohater: stoi i szuka, ze sprzętem, hulajnogą i Golfem 1.
+- Bez teł: cały Poznań (ok. 40 miejsc). Emotki zostały na planszy i w okienkach.
+- Grafiki: `codex exec`; dźwięki: ElevenLabs; źródła w `design/` poza gitem. Podgląd przed wdrożeniem: kopia `public/` w scratchpadzie + headless Chrome.
 - Kod: `public/index.html` + `public/sw.js` (podbij wersję w obu, nowe pliki do PLIKI). [NOTATKI.md](../NOTATKI.md), [BACKLOG.md](../BACKLOG.md).
 
 ## Następny krok
-1. Pograć w v49 na telefonie (czytelność ikon, rower z wózkiem, szybkość ładowania, ok. 11 MB grafik) i spisać 3 rzeczy, które wkurzają.
+1. Pograć w v49 na telefonie i spisać 3 rzeczy, które wkurzają (zwłaszcza: przewijanie akcji w sklepie, głośność muzyki i deszczu, płynność deszczu, dziennik zasłaniający pojazdy).
 2. Poprawki z tej listy.
 3. Bohater: idzie, śpi, je, pije.
 4. Potem etap 3: misje w Poznaniu.
@@ -59,12 +59,12 @@ Przeglądarkowa gra na telefon (poziomo) o zbieraniu butelek z kaucją w Pobiedz
 
 ## Parking pomysłów
 - Nowy wygląd planszy (30.11, odłożone): A czytelna (rekomendacja), B kamera, C obok akcji; podglądy `design/propozycje/plansza-*.png`. Przy A: zmniejszyć bohatera (zasłania Ławkę).
-- Tła Poznania (po sprawdzeniu stylu na telefonie); wariant nocny i deszczowy teł.
+- Tła Poznania (po sprawdzeniu stylu na telefonie); wariant nocny teł (deszcz załatwiony nakładką).
 Wszystkie pomysły są w [BACKLOG.md](../BACKLOG.md).
 - Prawdziwa pogoda z Open-Meteo z wpływem na butelki (część punktu „Pogoda”).
 
 ## Blokery / pytania do użytkownika
-- Strażnik: cała sesja to znów nowe grafiki (v34–v39) zamiast grania i spisania uwag; przed tełami Poznania i kolejnymi pozami najpierw pograć.
+- Strażnik: znów cała sesja to wygląd i dodatki (v40–v49) zamiast spisania uwag z grania, choć to był zapisany następny krok; kolejne grafiki i funkcje dopiero po liście 3 uwag.
 - Do oceny Marcina: rozpoznawalność teł (OKiS zwłaszcza; Maciejowa, Letnisko, Rynek).
 - Prawdziwy sklep w Pobiedziskach i jego godziny: czeka na zrzut.
 - Podróż dalej niż Poznań: kierunek nieustalony.

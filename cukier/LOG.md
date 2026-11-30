@@ -60,3 +60,10 @@
 - Decyzje: Zajazd to prawdziwe miejsce (zdjęcie Marcina); baner sklepu we Wronczynie z reklamą Maciejowej Chaty, bez numeru telefonu.
 - Niedokończone / ryzyka: Poznań bez teł; bohater tylko stoi/szuka; ikony nie w górnym pasku, planszy i okienkach; po publikacji telefon potrafi chwilę pokazywać starą wersję.
 - Następny krok: pograć w v39 na telefonie i spisać 3 rzeczy, które wkurzają.
+
+## 2026-11-30 23:51 — Menel: układ ekranu jak wariant 1, deszcz, muzyka, kajak, hulajnoga (v40–v49)
+- Zrobione: panel w 1 kolumnie, Titan One, dolny pasek, ikony górne, pełny ekran na PC, telefon do krawędzi, wersja w menu, świeże pliki w SW, kajak, animowany deszcz z dźwiękiem, muzyka, cel KuKirin, bohater z Golfem i na hulajnodze. Online v49.
+- Zmienione pliki: public/index.html, public/sw.js, public/img/, public/fonts/, public/sfx/, NOTATKI.md, cukier/; design/ lokalnie.
+- Decyzje: Titan One (Lilita bez polskich znaków); kajak cały rok 9–19 (sezon odrzucony); nowy wygląd planszy na parking.
+- Niedokończone / ryzyka: na prawdziwym telefonie nietestowane przez Claude; nagrania deszczu i muzyki niesłyszane przez Claude; dziennik na obrazie zasłania koła pojazdów; ElevenLabs ok. 917 kredytów.
+- Następny krok: pograć w v49 i spisać 3 rzeczy, które wkurzają.
