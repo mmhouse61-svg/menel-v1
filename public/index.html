@@ -154,6 +154,27 @@ html,body{font-family:'Baloo',system-ui,sans-serif;font-weight:600}
 #map{background:#0c1f4d} #mapbar{background:#0f2558}
 .ov{background:#08163af2}
 .hb{border-radius:8px}
+/* styl 3: komiks, fiolet i żółć; tła i bohater z design/styl3 */
+:root{--bg:#1d0b36;--panel:#35135e;--panel2:#4a1c80;--line:#8a4fc4;--dim:#d3b8f0}
+#hud{background:linear-gradient(#4a1c80,#2e0f55)}
+#hud .clock{color:#2a0d4d}
+#bag{background:#2e0f55}
+.bar{background:#1d0b36}
+#actions .btn,#intro .btn,#mapgo,#tutnext{border-color:#2a0d4d}
+#actions .btn b,#actions .btn small,#intro .btn b,#intro .btn small,#mapgo b,.btn #tutnext{color:#2a0d4d}
+#actions .btn.wide{background:var(--panel2);border-color:var(--line);box-shadow:0 3px 0 #1d0b36}
+#actions .btn.wide b{color:var(--sodium2)} #actions .btn.wide small{color:var(--txt)}
+#actions .btn[disabled] b,#actions .btn[disabled] small{color:var(--txt)}
+#locname h1{text-shadow:0 2px 0 #2a0d4d,2px 0 0 #2a0d4d,-2px 0 0 #2a0d4d,0 -2px 0 #2a0d4d,0 4px 0 #2a0d4d}
+#tag{background:#35135ecc} #log div{background:#2a0d4de0}
+#map{background:#1d0b36} #mapbar{background:#2e0f55} .ov{background:#1d0b36f2}
+#hero{display:none;position:absolute;left:4%;bottom:5%;height:66%;pointer-events:none;filter:drop-shadow(0 6px 4px #0008)}
+#hero.szuka{height:55%}
+#scene.art{background-size:cover;background-position:60% 100%}
+#scene.art #hero{display:block}
+#scene.art #sky,#scene.art svg.city,#scene.art #vign,#scene.art #grain{display:none}
+#scene.art #tag,#scene.art #locname p{display:table}
+#scene.art #locname p{max-width:75%;background:#2a0d4dd9;border-radius:8px;padding:3px 8px}
 </style>
 </head>
 <body>
@@ -173,6 +194,7 @@ html,body{font-family:'Baloo',system-ui,sans-serif;font-weight:600}
       <div id="sky"></div>
       <svg class="city" id="city" viewBox="0 0 600 260" preserveAspectRatio="xMidYMax slice"></svg>
       <div id="vign"></div><div id="grain"></div>
+      <img id="hero" alt="">
       <div id="locname"><h1 id="lname"></h1><p id="ldesc"></p><span id="tag"></span></div>
       <div id="log"></div>
     </div>
@@ -239,6 +261,7 @@ html,body{font-family:'Baloo',system-ui,sans-serif;font-weight:600}
   <button class="btn" onclick="toggleSound()"><b id="snd">🔊 Dźwięk</b><small>włącz / wyłącz</small></button>
   <button class="btn" onclick="closeBurger();showTut()"><b>? Pomoc</b><small>jak grać</small></button>
   <button class="btn reset" onclick="resetAll(this)"><b>Zacznij od zera</b><small>kasuje zapisy, sprzęt, kitrunek i rekord</small></button>
+  <p style="font-size:11px;opacity:.75">Grafiki: tła rynku, dworca i kościoła to przerobione (AI) zdjęcia z Wikimedia Commons: Gorofil, Koefbac, Dariusz Sieczkowski (CC BY-SA 4.0), Wojciech Czombik (CC BY-SA 3.0). Te trzy przeróbki udostępniamy na CC BY-SA 4.0.</p>
   <br><button class="btn" onclick="closeBurger()"><b>Wróć do gry</b></button>
 </div></div>
 
@@ -778,6 +801,7 @@ function newDay(){
 
 /* ===== AKCJE ===== */
 function search(){
+  heroUntil=Date.now()+1500; setTimeout(heroPose,1550);
   const l=L[S.at], pl=S.pools[l.id];
   passTime(SEARCH_MIN); if(S.over)return;
   S.searches++; S.hp-=2;
@@ -1047,6 +1071,10 @@ function cityFor(id,t){
    <rect x="468" y="120" width="4" height="140" fill="#1a181e"/><rect x="460" y="116" width="22" height="6" fill="#1a181e"/><circle cx="476" cy="124" r="4" fill="${lamp}"/>
    <rect x="0" y="257" width="600" height="3" fill="#000"/>`;
 }
+const ART={lawka:'lawka',sklep:'sklep',rynek:'rynek',pkp:'dworzec',michal:'kosciol',czapka:'czapka',szuwarek:'szuwarek'};
+let heroUntil=0;
+function heroPose(){ const h=document.getElementById('hero'), p=Date.now()<heroUntil?'szuka':'stoi';
+  h.className=p==='szuka'?'szuka':''; if(h.dataset.p!==p){h.dataset.p=p; h.src=`img/bohater-${p}.webp`;} }
 function render(){
   questExpire();
   const l=L[S.at];
@@ -1061,6 +1089,9 @@ function render(){
   document.getElementById('best').textContent=zl(best);
   document.getElementById('sky').style.background=skyFor(S.t);
   document.getElementById('city').innerHTML=cityFor(l.id,S.t);
+  const art=l.tile?'ulica':ART[l.id], sc=document.getElementById('scene');
+  sc.classList.toggle('art',!!art); sc.style.backgroundImage=art?`url(img/${art}.jpg)`:'';
+  heroPose();
   const home=l.id==='lawka'&&own('kawalerka');
   document.getElementById('lname').textContent=home?'Twoja kawalerka':l.name;
   document.getElementById('ldesc').textContent=home?'18 metrów, kaloryfer, drzwi na klucz. Butelki zbierasz już z przyzwyczajenia.':l.desc+(LAKES.includes(l.id)&&season().txt?' '+season().txt:'');
@@ -1354,7 +1385,7 @@ function startGame(inf){
   if(!seen)showTut();
 }
 /* ten sam numer co WERSJA w sw.js */
-document.getElementById('ver').textContent='v31';
+document.getElementById('ver').textContent='v32';
 S=newState(); render(); soundIcon(); drawMenu();
 addEventListener('pagehide',saveGame);
 </script>

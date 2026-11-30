@@ -65,3 +65,4 @@ Wymyślone: „Ławka pod blokiem” (start), „Sklep z punktem zwrotu” (godz
 - v30: dzielnice (ekrany 3-6): Wilda, Piątkowo, Jeżyce, Rataje, po 8 miejsc i Żabka (na Dworcu też 8 i Żabka) 6–23; przejście strzałką 30 min pieszo / 15 rower. Układ ulic i liczby butelek na oko.
 
 - v31 (30.11): styl 1 (niebiesko-żółty, wzór design/propozycje/wariant-1.png), czcionka Baloo 2 w public/fonts (OFL), pasek przy „Cele”. Tła i postać: osobny krok.
+- v32 (30.11): styl 3 (komiks), tła i bohater w public/img (źródła w design/styl3, generował Codex); autorzy zdjęć w menu.
