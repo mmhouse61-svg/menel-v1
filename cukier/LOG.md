@@ -53,3 +53,10 @@
 - Decyzje: styl 3 zamiast 1; tła ze zdjęć (Twoje, Wikimedia, podglądy Google); układ bez zmian.
 - Niedokończone / ryzyka: 9 miejsc Pobiedzisk i Poznań bez teł; bohater tylko z reklamówką; prawa do wzorów z Google; tła zawsze o zachodzie, bez nocy i deszczu.
 - Następny krok: pograć w v33 na telefonie i spisać 3 uwagi.
+
+## 2026-11-30 22:11 — Menel: reszta teł, bohater ze sprzętem, ikony (v34–v39)
+- Zrobione: tła wszystkich miejsc Pobiedzisk i okolic, sklep we Wronczynie, Zajazd, pola po drodze (miasto i wieś); bohater ze sprzętem; 5 kajaków i napis „Wronczyn”; 32 ikony w prawym panelu. Wszystko online (v39).
+- Zmienione pliki: public/index.html, public/sw.js, public/img/ (w tym img/i/), NOTATKI.md, cukier/; design/ lokalnie.
+- Decyzje: Zajazd to prawdziwe miejsce (zdjęcie Marcina); baner sklepu we Wronczynie z reklamą Maciejowej Chaty, bez numeru telefonu.
+- Niedokończone / ryzyka: Poznań bez teł; bohater tylko stoi/szuka; ikony nie w górnym pasku, planszy i okienkach; po publikacji telefon potrafi chwilę pokazywać starą wersję.
+- Następny krok: pograć w v39 na telefonie i spisać 3 rzeczy, które wkurzają.

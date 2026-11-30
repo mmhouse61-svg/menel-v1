@@ -5,22 +5,22 @@ Zaktualizowano: 2026-11-30 21:01
 Przeglądarkowa gra na telefon (poziomo) o zbieraniu butelek z kaucją w Pobiedziskach; tryby „Jeden dzień” (7:00–24:00) i „Bez końca” z celami. Prototyp dla siebie, hostowany jak gry Łucji i Róży. Bez planu biznesowego, cel: grywalna, zbalansowana wersja.
 
 ## Gdzie jesteśmy
-- Online **v33**: https://mmhouse61-svg.github.io/menel-v1/ (repo mmhouse61-svg/menel-v1; push do `main` = wdrożenie, po „wrzuć” od Marcina).
-- Wygląd: styl 3 (komiks, fiolet i żółć), czcionka Baloo 2. 13 teł w `public/img/` (mapa miejsc: `ART` w index.html): ławka, sklep, ulica, rynek, dworzec PKP, kościół św. Michała, Czapka, Szuwarek, skansen, Biezdruchowo, Kazimierz, Maciejowa, Letnisko.
-- Bohater: 2 pozy (stoi, szuka), zawsze z reklamówką.
-- Bez tła (stare sylwetki): kościół Ducha, OKiS, jezioro Dobre, Złotniczki, Wronczyn (wieś, kościół, sklep), Eco Plaża, Stęszewko, Zajazd; cały Poznań (ok. 40 miejsc).
-- Źródła grafik: `design/` (poza gitem); generuje Codex (`codex exec`, wbudowane generowanie obrazów, paczki po 5). Linki do zdjęć: `design/zdjecia/szukaj.html`.
-- Marcin o stylu 3: „wygląda zajebiście”.
-- Gra jak w v30 (tryby, Poznań, zlecenia, pogoda). Niesprawdzone przez Claude na telefonie; ceny na oko.
-- Kod: `public/index.html` + `public/sw.js` (podbij wersję w obu, nowe pliki dopisz do PLIKI). [NOTATKI.md](../NOTATKI.md), [BACKLOG.md](../BACKLOG.md).
+- Online **v40** (panel w jednej kolumnie, 29%, Lilita One): https://mmhouse61-svg.github.io/menel-v1/ (repo mmhouse61-svg/menel-v1; push do `main` = wdrożenie, po „wrzuć” od Marcina).
+- Styl 3 (komiks, fiolet i żółć). Tła: komplet Pobiedzisk i okolic + pola po drodze (ulica/szosa, trawnik, zarośla; wersje miejskie i wiejskie). Mapa: `ART` w index.html.
+- Bohater: stoi i szuka, z reklamówką, torbą, workiem, wózkiem, rowerem, rowerem z wózkiem. Marcin potwierdził na telefonie, że się zmienia.
+- Ikony rysowane (32, `public/img/i/`, mapa `ICONS`) w prawym panelu; emotki zostały w górnym pasku, na planszy i w okienkach.
+- Bez teł: cały Poznań (ok. 40 miejsc).
+- Grafiki: `codex exec` (wbudowane generowanie); źródła w `design/` poza gitem.
+- Kod: `public/index.html` + `public/sw.js` (podbij wersję w obu, nowe pliki do PLIKI). [NOTATKI.md](../NOTATKI.md), [BACKLOG.md](../BACKLOG.md).
 
 ## Następny krok
-1. Pograć w v33 na telefonie (czytelność, bohater, szybkość ładowania) i spisać 3 rzeczy, które wkurzają.
-2. Tła pozostałych miejsc Pobiedzisk i okolic (9 + Zajazd).
-3. Bohater: idzie, śpi, je, pije oraz warianty ze sprzętem (torba, worek, wózek, rower).
+1. Pograć w v40 na telefonie (czytelność ikon, rower z wózkiem, szybkość ładowania, ok. 11 MB grafik) i spisać 3 rzeczy, które wkurzają.
+2. Poprawki z tej listy.
+3. Bohater: idzie, śpi, je, pije.
 4. Potem etap 3: misje w Poznaniu.
 
 ## Decyzje
+- 2026-11-30 — Prawy panel jak w wariancie 1: jedna kolumna, węższy, Lilita One; kolory stylu 3 bez zmian.
 - 2026-11-30 — W pasku tylko ☰; reset w menu, nie na ekranie startowym — robiło się za dużo opcji.
 - 2026-11-30 — Z „Więcej życia” zrobione tylko kradzież roweru i zdarzenia; sezony, pogoda, wydarzenia, konkurent, zlecenia czekają na wnioski z grania (sezony zrobione później tego dnia, reszta nadal czeka).
 - 2026-11-30 — Sezony zrobione na prośbę Marcina, w najmniejszej wersji (jeziora) — świadomy wyjątek.
@@ -50,14 +50,18 @@ Przeglądarkowa gra na telefon (poziomo) o zbieraniu butelek z kaucją w Pobiedz
 - 2026-11-30 — Zdjęcia z Google jako wzór do nowych kompozycji (prośba Marcina, ostrzeżony o prawach); autorzy z Wikimedii w menu ☰.
 - 2026-11-30 — Bez plakietki „miejsce prawdziwe”; rekord tylko w „Jednym dniu”.
 
+- 2026-11-30 — Zajazd pod Świńskim Ryjem to prawdziwe miejsce (zdjęcie Marcina).
+- 2026-11-30 — Baner sklepu we Wronczynie jak w rzeczywistości, z reklamą Maciejowej Chaty, bez numeru telefonu.
+- 2026-11-30 — Pola po drodze na wsi bez zabudowań; w mieście osobne wersje.
+
 ## Parking pomysłów
+- Nowy wygląd planszy (30.11, odłożone): A czytelna (rekomendacja), B kamera, C obok akcji; podglądy `design/propozycje/plansza-*.png`. Przy A: zmniejszyć bohatera (zasłania Ławkę).
 - Tła Poznania (po sprawdzeniu stylu na telefonie); wariant nocny i deszczowy teł.
 Wszystkie pomysły są w [BACKLOG.md](../BACKLOG.md).
 - Prawdziwa pogoda z Open-Meteo z wpływem na butelki (część punktu „Pogoda”).
 
 ## Blokery / pytania do użytkownika
-- Strażnik: znów zamiast grania powstała duża nowa warstwa (grafiki, 3 style w jeden wieczór); przed kolejnymi paczkami pograć.
-- Wierność teł (zwłaszcza Maciejowa, Letnisko, Rynek vs opis z fontanną) do oceny Marcina.
-- Strażnik: w tej sesji doszły pogoda, zlecenia i cały Poznań, mimo że następnym krokiem było granie; przed etapem 3 najpierw pograć.
-- Prawdziwy sklep w Pobiedziskach i jego godziny: czeka na zrzut od Marcina.
+- Strażnik: cała sesja to znów nowe grafiki (v34–v39) zamiast grania i spisania uwag; przed tełami Poznania i kolejnymi pozami najpierw pograć.
+- Do oceny Marcina: rozpoznawalność teł (OKiS zwłaszcza; Maciejowa, Letnisko, Rynek).
+- Prawdziwy sklep w Pobiedziskach i jego godziny: czeka na zrzut.
 - Podróż dalej niż Poznań: kierunek nieustalony.

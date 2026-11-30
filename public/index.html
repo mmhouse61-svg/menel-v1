@@ -178,6 +178,18 @@ html,body{font-family:'Baloo',system-ui,sans-serif;font-weight:600}
 #tag,#scene.art #tag{display:none}
 .ic{height:1.7em;width:1.7em;vertical-align:middle;margin:-.35em .1em -.3em 0}
 .btn b .ic{height:2em;width:2em;margin:-.3em .2em 0 -.1em}
+/* panel jak w wariancie 1: akcje jedna pod drugą, duża ikona z lewej */
+#actions{grid-template-columns:1fr}
+#actions .btn.wide{grid-column:auto}
+#actions .btn{position:relative;padding:5px 8px 5px 56px;min-height:50px;display:flex;flex-direction:column;justify-content:center}
+#actions .btn b{font-size:16px;text-transform:uppercase}
+#actions .btn b .ic{position:absolute;left:9px;top:50%;height:40px;width:40px;margin:-20px 0 0}
+#main{grid-template-columns:1fr minmax(230px,29%)}
+#bag{padding-left:8px;padding-right:8px}
+#bag .row{gap:4px} #bag .row span{white-space:nowrap} #bag .p,#bag .g,#bag .row span:last-child{font-size:12px}
+@font-face{font-family:'Lil';src:url(fonts/lil1.woff2) format('woff2');  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Lil';src:url(fonts/lil2.woff2) format('woff2');  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+#actions .btn b,#locname h1{font-family:Lil,Baloo,sans-serif;font-weight:400;letter-spacing:.3px}
 </style>
 </head>
 <body>
@@ -748,7 +760,7 @@ const endT=()=>S&&S.inf?Infinity:END;
 const hod=t=>(t/60)%24;                       // godzina doby
 const isNight=t=>hod(t)>=21||hod(t)<6;
 const dayNo=()=>Math.floor(S.t/END)+1;
-function fmt(m){m=Math.min(m,endT());const h=Math.floor(m/60)%24,mm=m%60;return String(h).padStart(2,'0')+':'+String(mm).padStart(2,'0')}
+function fmt(m){m=Math.floor(Math.min(m,endT()));const h=Math.floor(m/60)%24,mm=m%60;return String(h).padStart(2,'0')+':'+String(mm).padStart(2,'0')}
 function zl(v){return v.toFixed(2).replace('.',',')+' zł'}
 function hourMod(l,h){const [a,b]=l.peak; return (h>=a&&h<b)?2.2:1}
 /* dzień tygodnia: gra zaczyna się dziś, 0 = niedziela */
@@ -1396,7 +1408,7 @@ function startGame(inf){
   if(!seen)showTut();
 }
 /* ten sam numer co WERSJA w sw.js */
-document.getElementById('ver').textContent='v39';
+document.getElementById('ver').textContent='v40';
 S=newState(); render(); soundIcon(); drawMenu();
 addEventListener('pagehide',saveGame);
 </script>

@@ -73,3 +73,4 @@ Wymyślone: „Ławka pod blokiem” (start), „Sklep z punktem zwrotu” (godz
 - v37 (30.11): tła pól po drodze: trawnik i zarośla; na ekranie wsi ulica to szosa wśród pól i lasu.
 - v38 (30.11): wiejskie wersje trawnika i zarośli (ekran wsi), bez zabudowań.
 - v39 (30.11): rysowane ikony (public/img/i, 32 szt.) zamiast emotek w prawym panelu; mapowanie w ICONS.
+- v40 (30.11): prawy panel w jednej kolumnie i węższy (29%), Lilita One w przyciskach i nazwie miejsca, godzina bez ułamków.
