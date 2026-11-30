@@ -236,7 +236,6 @@ html,body{font-family:'Baloo',system-ui,sans-serif;font-weight:600}
 <div id="app">
   <div id="hud">
     <span class="clock" id="clock">07:00</span>
-    <span id="ver"></span>
     <span class="day" id="day"></span>
     <span class="st"><img class="hi" src="img/i/monety.png" alt=""> <b id="cash">0,00 zł</b></span>
     <span class="st">Siły <span class="bar"><i id="hp"></i></span></span>
@@ -311,6 +310,7 @@ html,body{font-family:'Baloo',system-ui,sans-serif;font-weight:600}
 
 <div class="ov" id="burger"><div class="box">
   <h2>MENU</h2>
+  <p style="color:var(--dim)"><span id="mode"></span> · wersja <span id="ver"></span></p>
   <p id="qnow"></p>
   <button class="btn" onclick="openMenu()"><b>💾 Zapisz i wyjdź</b><small>do ekranu startowego</small></button>
   <button class="btn" onclick="toggleSound()"><b id="snd">🔊 Dźwięk</b><small>włącz / wyłącz</small></button>
@@ -700,6 +700,7 @@ function showBurger(){
   if(WALKING)return;
   const st=S&&questStep();
   document.getElementById('qnow').textContent=st?`❗ Zlecenie: ${st.txt} (do ${S.q.due%END?fmtDay(S.q.due):'północy'})`:'';
+  document.getElementById('mode').textContent=S&&S.inf?'♾ Bez końca':'☀ Jeden dzień';
   document.getElementById('burger').classList.add('on');
 }
 function closeBurger(){ document.getElementById('burger').classList.remove('on'); }
@@ -1136,7 +1137,7 @@ function render(){
   questExpire();
   const l=L[S.at];
   document.getElementById('clock').textContent=fmt(S.t);
-  const dzien=S.inf?`♾ dzień ${dayNo()} · ${['niedz.','pon.','wt.','śr.','czw.','pt.','sob.'][dow(S.t)]}`:new Date().toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long'});
+  const dzien=S.inf?`dzień ${dayNo()} · ${['niedz.','pon.','wt.','śr.','czw.','pt.','sob.'][dow(S.t)]}`:new Date().toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long'});
   const wx=weather();
   document.getElementById('day').innerHTML=`<img class="hi" src="img/i/kalendarz.png" alt=""> ${dzien} <img class="hi" src="img/i/${S.wx.w}.png" alt=""> ${wx.n}`;
   document.getElementById('cash').textContent=zl(S.cash);
@@ -1440,7 +1441,7 @@ function startGame(inf){
   if(!seen)showTut();
 }
 /* ten sam numer co WERSJA w sw.js */
-document.getElementById('ver').textContent='v45';
+document.getElementById('ver').textContent='v46';
 S=newState(); render(); soundIcon(); drawMenu();
 addEventListener('pagehide',saveGame);
 </script>
