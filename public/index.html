@@ -283,6 +283,12 @@ const LOCS = [
  {id:'steszewko', name:'Stęszewko', real:true,
   desc:'Ośrodek wypoczynkowy Wrzos w Puszczy Zielonce. Daleko, ale po letnikach jest co zbierać.',
   p:5, g:5, peak:[11,19]},
+ {id:'dworzecp', name:'Poznań Główny', real:true,
+  desc:'Tłum, perony i kosze pełne po brzegi. Stąd pociąg wraca do Pobiedzisk.',
+  p:6, g:3, peak:[6,20]},
+ {id:'zabkap', name:'Żabka na Dworcu', real:true,
+  desc:'Całodobowa Żabka. Zwrot butelek, bułka, hot dog i kawa o każdej porze.',
+  p:2, g:1, peak:[18,24], shop:true, nogear:true, open:[0,24]},
 ];
 /* pola między miejscami: przeszukiwalne, ale ubogie */
 const TLOCS = [
@@ -394,8 +400,12 @@ const ZAJAZD={
   zurek:    {n:'Żurek w chlebie', ic:'🥣', price:8,  hp:45,  min:15},
   golonka:  {n:'Golonka',         ic:'🍖', price:20, hp:90,  min:30},
 };
-const MENU={czapka:FOOD, maciejowa:CHATA, ryj:ZAJAZD};
-const WHERE={czapka:'z Czapki', maciejowa:'w Maciejowej Chacie', ryj:'w Zajeździe'};
+const ZABKA={
+  hotdog:{n:'Hot dog', ic:'🌭', price:6, hp:35, min:5},
+  kawa:  {n:'Kawa',    ic:'☕', price:5, hp:20, min:5},
+};
+const MENU={czapka:FOOD, maciejowa:CHATA, ryj:ZAJAZD, zabkap:ZABKA};
+const WHERE={czapka:'z Czapki', maciejowa:'w Maciejowej Chacie', ryj:'w Zajeździe', zabkap:'z Żabki'};
 /* ===== CELE (tylko tryb bez końca, kasa się zbiera przez dni) ===== */
 const GOALS={
   buty:     {n:'Ciepłe buty',      ic:'🥾', price:40,   note:'droga męczy o 15% mniej'},
@@ -489,17 +499,17 @@ function ridePrice(id){ return RIDES[id].price-(S.ride&&id==='rowerwozek'?RIDES[
 function ridesOffered(){ return S.ride==='rowerwozek'?[]:S.ride?['rowerwozek']:Object.keys(RIDES); }
 /* ===== PLANSZA ===== */
 /* dwa ekrany po SW kolumn obok siebie: 0 = wsie (kolumny 0-17), 1 = Pobiedziska (18-35); między nimi tylko strzałka */
-const SW=18, COLS=36, ROWS=8;
-const screenOf=c=>c<SW?0:1;
+const SW=18, COLS=54, ROWS=8;
+const screenOf=c=>c<SW?0:c<2*SW?1:2;   // 2 = Poznań, dojazd tylko pociągiem
 const GRID=[
-"FRRFFFFFFFFFFFFGGGFFFFRGGWWWGRGRGGGG",
-"FFRRRFFFFFFGGGGGGGFGGGGRGWWWRRGRGRRR",
-"FFFFRRRGGGGGGGGGGGFFGGGGRRGWRHRRRRGG",
-"FWWWWFRRRGGGGGGGGGRRRRGGGRRRRRRRHGFF",
-"FFWWWWFGRRRRGGGGGGGWWRGGRRRHRHRRGGGF",
-"FFFFFFFGWWWRRRRRGGRRRRRRRHRRRRWRRRRR",
-"FFFFFFFFWWWGGRGHGGGRGGGGRRHRHRGWRGGF",
-"FFFFFFFFFFFFWWGGGGFRRRRRRGGGRRGWRFFF"];
+"FRRFFFFFFFFFFFFGGGFFFFRGGWWWGRGRGGGGHHRHHHHHRHHHHHRHHH",
+"FFRRRFFFFFFGGGGGGGFGGGGRGWWWRRGRGRRRRRRRRRRRRRRRRRRRRR",
+"FFFFRRRGGGGGGGGGGGFFGGGGRRGWRHRRRRGGHHRHHGGGRHHHHHRHGG",
+"FWWWWFRRRGGGGGGGGGRRRRGGGRRRRRRRHGFFRRRRRRRRRRRRRRRRRR",
+"FFWWWWFGRRRRGGGGGGGWWRGGRRRHRHRRGGGFHHRHHHHHRHHHHHRHHH",
+"FFFFFFFGWWWRRRRRGGRRRRRRRHRRRRWRRRRRRRRRRRRRRRRRRRRRRR",
+"FFFFFFFFWWWGGRGHGGGRGGGGRRHRHRGWRGGFGGRHHHRHHHRHHHRGGF",
+"FFFFFFFFFFFFWWGGGGFRRRRRRGGGRRGWRFFFGGRRRRRRRRRRRRRGFF"];
 /* t = minut na pole, e = siły na pole (pieszo); ok = można wejść */
 const TERR={
  R:{n:'ulica',   t:5,  e:.5, fill:'#2b2831', ok:1},
@@ -508,9 +518,9 @@ const TERR={
  W:{n:'woda',    fill:'#10202e', ok:0},
  H:{n:'budynki', fill:'#0f0e12', ok:0},
 };
-const PLACES={lawka:[28,5],sklep:[27,5],rynek:[30,4],michal:[31,3],duch:[31,2],kazimierz:[29,3],pkp:[27,3],letnisko:[18,5],okis:[29,6],dobre:[32,6],biezdruchowo:[28,1],skansen:[21,4],zlotniczki:[14,5],wronczyn:[8,3],steszewko:[1,0],szuwarek:[13,6],czapka:[14,6],maciejowa:[15,4],kosciolw:[9,3],sklepw:[7,3],eco:[2,0],ryj:[4,2]};
-const SHORT={lawka:'Ławka',sklep:'Sklep',rynek:'Rynek',michal:'Michał',duch:'Duch',kazimierz:'Pomnik',pkp:'PKP',letnisko:'Letn.',okis:'OKiS',dobre:'Dobre',biezdruchowo:'Biezdr.',skansen:'Skansen',zlotniczki:'Złotn.',wronczyn:'Wron.',steszewko:'Stęsz.',szuwarek:'Kajaki',czapka:'Czapka',maciejowa:'Chata',kosciolw:'Kościół',sklepw:'Sklep',eco:'Eco',ryj:'Ryj'};
-const ICON={lawka:'🏠',sklep:'🏪',rynek:'⛲',michal:'⛪',duch:'⛪',kazimierz:'🗿',pkp:'🚉',letnisko:'🚏',okis:'🏟',dobre:'🎣',biezdruchowo:'🏖',skansen:'🏰',zlotniczki:'⛺',wronczyn:'🏫',steszewko:'🌲',szuwarek:'🛶',czapka:'🧢',maciejowa:'🛖',kosciolw:'⛪',sklepw:'🏪',eco:'🏖',ryj:'🐷'};
+const PLACES={lawka:[28,5],sklep:[27,5],rynek:[30,4],michal:[31,3],duch:[31,2],kazimierz:[29,3],pkp:[27,3],letnisko:[18,5],okis:[29,6],dobre:[32,6],biezdruchowo:[28,1],skansen:[21,4],zlotniczki:[14,5],wronczyn:[8,3],steszewko:[1,0],szuwarek:[13,6],czapka:[14,6],maciejowa:[15,4],kosciolw:[9,3],sklepw:[7,3],eco:[2,0],ryj:[4,2],dworzecp:[44,3],zabkap:[46,3]};
+const SHORT={lawka:'Ławka',sklep:'Sklep',rynek:'Rynek',michal:'Michał',duch:'Duch',kazimierz:'Pomnik',pkp:'PKP',letnisko:'Letn.',okis:'OKiS',dobre:'Dobre',biezdruchowo:'Biezdr.',skansen:'Skansen',zlotniczki:'Złotn.',wronczyn:'Wron.',steszewko:'Stęsz.',szuwarek:'Kajaki',czapka:'Czapka',maciejowa:'Chata',kosciolw:'Kościół',sklepw:'Sklep',eco:'Eco',ryj:'Ryj',dworzecp:'Dworzec',zabkap:'Żabka'};
+const ICON={lawka:'🏠',sklep:'🏪',rynek:'⛲',michal:'⛪',duch:'⛪',kazimierz:'🗿',pkp:'🚉',letnisko:'🚏',okis:'🏟',dobre:'🎣',biezdruchowo:'🏖',skansen:'🏰',zlotniczki:'⛺',wronczyn:'🏫',steszewko:'🌲',szuwarek:'🛶',czapka:'🧢',maciejowa:'🛖',kosciolw:'⛪',sklepw:'🏪',eco:'🏖',ryj:'🐷',dworzecp:'🚉',zabkap:'🐸'};
 const PLACE_AT={};
 LOCS.forEach(l=>{ [l.c,l.r]=PLACES[l.id]; PLACE_AT[l.c+','+l.r]=l.id; });
 function walkable(c,r){return c>=0&&r>=0&&c<COLS&&r<ROWS&&!!TERR[GRID[r][c]].ok}
@@ -556,7 +566,7 @@ function hourMod(l,h){const [a,b]=l.peak; return (h>=a&&h<b)?2.2:1}
 /* dzień tygodnia: gra zaczyna się dziś, 0 = niedziela */
 function dow(t){if(S.dow0===undefined)S.dow0=(new Date().getDay()+7-(dayNo()-1)%7)%7; return (S.dow0+Math.floor(t/END))%7}
 const hoursOf=(l,t)=>l.sun&&dow(t)===0?l.sun:l.open;
-const hoursTxt=(l,t)=>{const [a,b]=hoursOf(l,t);return `${a}:00–${b}:00`};
+const hoursTxt=(l,t)=>{const [a,b]=hoursOf(l,t);return a===0&&b===24?'całą dobę':`${a}:00–${b}:00`};
 function isOpen(l,t){if(!l.open)return true;const h=hod(t),[a,b]=hoursOf(l,t);return h>=a&&h<b}
 
 /* sezon z prawdziwej daty: latem nad jeziorami więcej butelek, od listopada do marca mniej */
@@ -870,7 +880,7 @@ function cityFor(id,t){
     maciejowa:()=>`<path d="M160 260v-80h280v80zM140 185l160-80 160 80z" fill="#0d0c10"/>${win(200,200)}${win(270,200)}${win(370,200)}<rect x="385" y="115" width="18" height="40" fill="#0d0c10"/>`,
     skansen:()=>`${[...Array(8)].map((_,i)=>`<path d="M${40+i*70} 260v-${30+(i%3)*12}l20 -15 20 15v${30+(i%3)*12}z" fill="#0d0c10"/>`).join('')}<path d="M0 230c150-40 400-40 600 0v30H0z" fill="#0d0c10"/>`,
   };
-  b=(sil[{kosciolw:'michal',sklepw:'sklep',eco:'biezdruchowo',ryj:'maciejowa'}[id]||id]||sil.lawka)();
+  b=(sil[{kosciolw:'michal',sklepw:'sklep',eco:'biezdruchowo',ryj:'maciejowa',dworzecp:'pkp',zabkap:'sklep'}[id]||id]||sil.lawka)();
   return `<defs>${glow}</defs>${g}<path d="M0 260V200c80-20 160 10 260-5s220 10 340-10v75z" fill="#08070a"/>${b}
    <rect x="468" y="120" width="4" height="140" fill="#1a181e"/><rect x="460" y="116" width="22" height="6" fill="#1a181e"/><circle cx="476" cy="124" r="4" fill="${lamp}"/>
    <rect x="0" y="257" width="600" height="3" fill="#000"/>`;
@@ -916,6 +926,7 @@ function render(){
   const qid=questHere();
   if(qid&&(S.q?S.q.id===qid:!questDone(qid))) a+=`<button class="btn" onclick="questTalk()"><b>❗ ${QUESTS[qid].who}</b><small>${questReady(qid)?'odbierz nagrodę':'porozmawiaj'}</small></button>`;
   if(l.id==='sklep'&&S.q&&S.q.id==='pani'&&!S.q.got) a+=`<button class="btn" onclick="questTalk()" ${isOpen(l,S.t)?'':'disabled'}><b>🛍 Weź zakupy</b><small>dla starszej pani</small></button>`;
+  if(l.id==='dworzecp'||(l.id==='pkp'&&pozOpen())) a+=`<button class="btn" onclick="trainPopup()"><b>🚆 Pociąg</b><small>${l.id==='pkp'?'do Poznania':'do Pobiedzisk'}</small></button>`;
   if(l.id==='kosciolw') a+=`<button class="btn" onclick="pray()" ${S.prayed===dayNo()?'disabled':''}><b>🙏 Pomódl się</b><small>${S.prayed===dayNo()?'dziś już byłeś':`15 min · +${PRAY_HP} sił`}</small></button>`;
   a+=`<button class="btn" onclick="rest()"><b>💤 Odpocznij</b><small>60 min · +${restGain()} sił</small></button>`;
   if(canSleep()) a+=`<button class="btn" onclick="sleepNight()"><b>🌙 Śpij do rana</b><small>pobudka 7:00</small></button>`;
@@ -972,9 +983,16 @@ function drawBoard(){
   }
   /* strzałka na drugi ekran: z miasta w lewo, ze wsi w prawo */
   const ax=scr?-42:OX+SW*TS, ay=OY+(scr?EXIT[1]:PLACES.zlotniczki[1])*TS-TS;
-  o+=`<g class="tile ok" onclick="tapArrow()"><rect x="${ax}" y="${ay}" width="38" height="${TS*3-2}" rx="6" fill="#2b2831" stroke="#e8a33d" stroke-width="${SEL&&SEL.cross?3:1.5}"/>
+  if(scr<2) o+=`<g class="tile ok" onclick="tapArrow()"><rect x="${ax}" y="${ay}" width="38" height="${TS*3-2}" rx="6" fill="#2b2831" stroke="#e8a33d" stroke-width="${SEL&&SEL.cross?3:1.5}"/>
     <text x="${ax+19}" y="${ay+TS*1.5+8}" text-anchor="middle" font-size="26" fill="#ffcf7a">${scr?'◀':'▶'}</text>
     <text class="pl" x="${ax+19}" y="${ay+TS*3-10}">${scr?'Wsie':'Miasto'}</text></g>`;
+  /* pociąg: w mieście pod strzałką na wsie, w Poznaniu powrót */
+  if(scr===2||(scr===1&&pozOpen())){
+    const ty=OY+(scr===2?2:5)*TS;
+    o+=`<g class="tile ok" onclick="tapTrain()"><rect x="-42" y="${ty}" width="38" height="${TS*3-2}" rx="6" fill="#2b2831" stroke="#e8a33d" stroke-width="${SEL&&SEL.train?3:1.5}"/>
+      <text x="-23" y="${ty+TS*1.5+8}" text-anchor="middle" font-size="22">🚆</text>
+      <text class="pl" x="-23" y="${ty+TS*3-10}">${scr===2?'Powrót':'Poznań'}</text></g>`;
+  }
   const px=OX+(S.pos.c-c0)*TS+(TS-2)/2, py=OY+S.pos.r*TS+(TS-2)/2;
   o+=`<g pointer-events="none"><circle cx="${px}" cy="${py}" r="10" fill="#e8a33d" stroke="#fff" stroke-width="2"/><text x="${px}" y="${py+4}" text-anchor="middle" font-size="11" font-weight="bold" fill="#000">Ty</text></g>`;
   document.getElementById('mapsvg').innerHTML=o;
@@ -990,6 +1008,37 @@ function tapTile(c,r){
   if(SEL&&SEL.c===c&&SEL.r===r){confirmWalk();return}
   SEL=planTo(c,r); drawBoard(); updateBar();
 }
+/* ===== POCIĄG DO POZNANIA: po kupieniu torby, worka i roweru z wózkiem ===== */
+const TICKET=50, FINE=100, CATCH=0.3, TRAIN_MIN=40;
+const pozOpen=()=>{ if(S.has.torba&&S.has.worek&&S.ride==='rowerwozek')S.poz=true; return !!S.poz; };
+const station=()=>screenOf(S.pos.c)===2?'dworzecp':'pkp';
+function tapTrain(){
+  if(WALKING||S.over)return;
+  if(S.at===station()){ toggleMap(false); return trainPopup(); }
+  if(SEL&&SEL.train){confirmWalk();return}
+  SEL=Object.assign(planTo(...PLACES[station()]),{train:true}); drawBoard(); updateBar();
+}
+function trainPopup(){
+  if(S.over||S.at!==station())return;
+  const back=S.at==='dworzecp';
+  questPopup(back?'Pociąg do Pobiedzisk':'Pociąg do Poznania',
+    `${TRAIN_MIN} minut jazdy. Bilet ${zl(TICKET)}.<br>Na gapę za darmo, ale jak złapią: wysiadka w Biskupicach i ${zl(FINE)} mandatu.`,
+    [...(S.cash>=TICKET?[[`Bilet ${zl(TICKET)}`,'ride(true)']]:[]),['Na gapę','ride(false)'],['Zostaję','closeQuest()']]);
+}
+function ride(paid){
+  closeQuest(); if(S.over||S.at!==station())return;
+  const back=S.at==='dworzecp';
+  if(paid){ if(S.cash<TICKET)return; S.cash-=TICKET; }
+  const caught=!paid&&Math.random()<CATCH;
+  const to=caught||back?'pkp':'dworzecp';
+  passTime(caught?TRAIN_MIN/2+60:TRAIN_MIN); if(S.over)return;
+  S.pos={c:PLACES[to][0],r:PLACES[to][1]}; S.at=to; sfx('step');
+  if(caught){ const f=Math.min(S.cash,FINE); S.cash-=f;
+    log(`Kanar! Wysiadasz w Biskupicach, mandat ${zl(f)}${f<FINE?' (wszystko, co miałeś)':''}. Wracasz pieszo na dworzec w Pobiedziskach.`,'bad'); }
+  else log(back?'Z powrotem w Pobiedziskach.':'Poznań Główny. Wielkie miasto, dużo koszy.','good');
+  render();
+}
+
 /* przejście: Pobiedziska <-> Złotniczki; ze wsi najpierw dojście do Złotniczek */
 const EXIT=[SW,3];
 function crossCost(){
@@ -1031,11 +1080,12 @@ function updateBar(){
   if(total>=S.hp) warn+=' <span style="color:var(--blood)">⚠ zemdlejesz po drodze</span>';
   if(l&&l.open&&!isOpen(l,arr)) warn+=' <span style="color:var(--blood)">⚠ będzie zamknięte</span>';
   if(arr>=END) warn+=' <span style="color:var(--blood)">⚠ nie zdążysz przed północą</span>';
-  info.innerHTML=`<b style="color:var(--sodium2)">${SEL.cross?(screenOf(S.pos.c)?'Do Złotniczek':'Do Pobiedzisk'):l?l.name:TERR[GRID[SEL.r][SEL.c]].n}</b>${SEL.cross?'':` · ${SEL.path.length} pól`} · ${t} min · ruch ⚡${fE(SEL.e)}<br>Siły: ${Math.round(S.hp)} → ${Math.max(0,after)} (z upływem czasu) · przyjdziesz o ${fmt(arr)}${warn}`;
+  info.innerHTML=`<b style="color:var(--sodium2)">${SEL.train?'Na pociąg: ':''}${SEL.cross?(screenOf(S.pos.c)?'Do Złotniczek':'Do Pobiedzisk'):l?l.name:TERR[GRID[SEL.r][SEL.c]].n}</b>${SEL.cross?'':` · ${SEL.path.length} pól`} · ${t} min · ruch ⚡${fE(SEL.e)}<br>Siły: ${Math.round(S.hp)} → ${Math.max(0,after)} (z upływem czasu) · przyjdziesz o ${fmt(arr)}${warn}`;
   go.style.display='';
 }
 function confirmWalk(){
-  if(!SEL)return; const p=SEL.path, x=SEL.cross; SEL=null;
+  if(!SEL)return; const p=SEL.path, x=SEL.cross, tr=SEL.train; SEL=null;
+  if(tr)return walkPath(p,true,trainPopup);
   if(!x)return walkPath(p,true);
   if(!p.length)return cross();
   walkPath(p,false,cross);
@@ -1093,7 +1143,7 @@ function startGame(inf){
   if(!seen)showTut();
 }
 /* ten sam numer co WERSJA w sw.js */
-document.getElementById('ver').textContent='v28';
+document.getElementById('ver').textContent='v29';
 S=newState(); render(); soundIcon(); drawMenu();
 addEventListener('pagehide',saveGame);
 </script>

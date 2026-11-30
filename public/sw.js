@@ -1,5 +1,5 @@
 // Service worker: najpierw sieć (świeże wersje gry), a offline bierze z pamięci podręcznej.
-const WERSJA = 'menel-v28';
+const WERSJA = 'menel-v29';
 const PLIKI = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
   ...'step ride rummage find empty bottles cash eat drink stash rest wake faint bike bad luck'.split(' ').map(n => `sfx/${n}.mp3`)];
 
