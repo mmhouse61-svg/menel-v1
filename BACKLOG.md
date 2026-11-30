@@ -57,6 +57,7 @@ Rozmiar: S = jedna krótka sesja, M = jedna sesja, L = kilka sesji.
 - [x] Gang kukuriniarzy
 - [x] Złotniczki, Wronczyn, Stęszewko
 - [x] Numer wersji w pasku
+- [x] Kajaki Szuwarek i Czapka by Mcwik jako miejsca
 - [x] Na rowerze sił starcza na dłuższe trasy
 - [x] Przycisk „Zacznij od zera”
 - [x] Plansza z polami zamiast mapy

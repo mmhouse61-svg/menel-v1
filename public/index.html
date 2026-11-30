@@ -223,8 +223,14 @@ const LOCS = [
   desc:'Miniatury zabytków Wielkopolski w skali 1:20, ok. 5 km od miasta przy trasie na Gniezno. Turyści i ich butelki.',
   p:4, g:.8, peak:[11,17], open:[8,20]},
  {id:'zlotniczki', name:'Złotniczki', real:true,
-  desc:'Jezioro Jerzyńskie, łowisko Jerzyn, pole namiotowe, Kajaki Szuwarek i Czapka by Mcwik. Po biwakach zostaje szkło.',
+  desc:'Jezioro Jerzyńskie, łowisko Jerzyn, pole namiotowe. Po biwakach zostaje szkło.',
   p:2, g:3.5, peak:[12,20]},
+ {id:'szuwarek', name:'Kajaki Szuwarek', real:true,
+  desc:'Kajaki w Złotniczkach. Po spływach w koszach i trzcinach zostają butelki.',
+  p:3, g:2, peak:[11,18]},
+ {id:'czapka', name:'Czapka by Mcwik', real:true,
+  desc:'Miejscówka w Złotniczkach. Posiedzieli, wypili, coś zostało.',
+  p:2, g:2.5, peak:[17,23]},
  {id:'wronczyn', name:'Wronczyn', real:true,
   desc:'Kościół św. Stanisława, szkoła, sklep spożywczy i dwa Jeziora Wronczyńskie na skraju Puszczy Zielonki.',
   p:3.5, g:3, peak:[15,21]},
@@ -342,9 +348,9 @@ const TERR={
  W:{n:'woda',    fill:'#10202e', ok:0},
  H:{n:'budynki', fill:'#0f0e12', ok:0},
 };
-const PLACES={lawka:[12,7],sklep:[12,6],rynek:[11,3],michal:[11,2],duch:[9,2],kazimierz:[13,2],pkp:[6,5],letnisko:[6,7],okis:[15,4],dobre:[16,2],biezdruchowo:[8,1],skansen:[23,3],zlotniczki:[4,2],wronczyn:[2,1],steszewko:[0,0]};
-const SHORT={lawka:'Ławka',sklep:'Sklep',rynek:'Rynek',michal:'Michał',duch:'Duch',kazimierz:'Pomnik',pkp:'PKP',letnisko:'Letn.',okis:'OKiS',dobre:'Dobre',biezdruchowo:'Biezdr.',skansen:'Skansen',zlotniczki:'Złotn.',wronczyn:'Wron.',steszewko:'Stęsz.'};
-const ICON={lawka:'🏠',sklep:'🏪',rynek:'⛲',michal:'⛪',duch:'⛪',kazimierz:'🗿',pkp:'🚉',letnisko:'🚏',okis:'🏟',dobre:'🎣',biezdruchowo:'🏖',skansen:'🏰',zlotniczki:'⛺',wronczyn:'🏫',steszewko:'🌲'};
+const PLACES={lawka:[12,7],sklep:[12,6],rynek:[11,3],michal:[11,2],duch:[9,2],kazimierz:[13,2],pkp:[6,5],letnisko:[6,7],okis:[15,4],dobre:[16,2],biezdruchowo:[8,1],skansen:[23,3],zlotniczki:[4,2],wronczyn:[2,1],steszewko:[0,0],szuwarek:[2,2],czapka:[4,1]};
+const SHORT={lawka:'Ławka',sklep:'Sklep',rynek:'Rynek',michal:'Michał',duch:'Duch',kazimierz:'Pomnik',pkp:'PKP',letnisko:'Letn.',okis:'OKiS',dobre:'Dobre',biezdruchowo:'Biezdr.',skansen:'Skansen',zlotniczki:'Złotn.',wronczyn:'Wron.',steszewko:'Stęsz.',szuwarek:'Kajaki',czapka:'Czapka'};
+const ICON={lawka:'🏠',sklep:'🏪',rynek:'⛲',michal:'⛪',duch:'⛪',kazimierz:'🗿',pkp:'🚉',letnisko:'🚏',okis:'🏟',dobre:'🎣',biezdruchowo:'🏖',skansen:'🏰',zlotniczki:'⛺',wronczyn:'🏫',steszewko:'🌲',szuwarek:'🛶',czapka:'🧢'};
 const PLACE_AT={};
 LOCS.forEach(l=>{ [l.c,l.r]=PLACES[l.id]; PLACE_AT[l.c+','+l.r]=l.id; });
 function walkable(c,r){return c>=0&&r>=0&&c<COLS&&r<ROWS&&!!TERR[GRID[r][c]].ok}
@@ -562,6 +568,8 @@ function cityFor(id,t){
     zlotniczki:()=>`<rect x="0" y="225" width="600" height="35" fill="#101820"/><path d="M90 225l55-75 55 75zM250 225l40-55 40 55z" fill="#0d0c10"/><rect x="380" y="205" width="90" height="4" fill="#0d0c10"/>`,
     wronczyn:()=>`<rect x="60" y="170" width="200" height="90" fill="#0d0c10"/>${win(90,195)}${win(150,195)}${win(210,195)}<path d="M330 260V150l60-40 60 40v110zM375 115V60l15-25 15 25v55z" fill="#0d0c10"/>`,
     steszewko:()=>`${[...Array(10)].map((_,i)=>`<path d="M${i*62-5} 260L${i*62+20} ${110+(i%3)*22}L${i*62+45} 260z" fill="#090d0a"/>`).join('')}<path d="M240 260v-50l55-35 55 35v50z" fill="#16141a"/>${win(285,225)}`,
+    szuwarek:()=>`<rect x="0" y="220" width="600" height="40" fill="#101820"/><path d="M120 232q80 22 160 0zM330 244q70 20 140 0z" fill="#0d0c10"/>${[...Array(12)].map((_,i)=>`<rect x="${i*11+10}" y="${190+(i%3)*9}" width="2" height="40" fill="#0d0c10"/>`).join('')}`,
+    czapka:()=>`<rect x="150" y="170" width="220" height="90" fill="#0d0c10"/><path d="M140 170l120-45 120 45z" fill="#0d0c10"/>${win(180,200)}${win(320,200)}`,
     skansen:()=>`${[...Array(8)].map((_,i)=>`<path d="M${40+i*70} 260v-${30+(i%3)*12}l20 -15 20 15v${30+(i%3)*12}z" fill="#0d0c10"/>`).join('')}<path d="M0 230c150-40 400-40 600 0v30H0z" fill="#0d0c10"/>`,
   };
   b=(sil[id]||sil.lawka)();
@@ -731,7 +739,7 @@ function startGame(){
   if(!seen)showTut();
 }
 /* ten sam numer co WERSJA w sw.js */
-document.getElementById('ver').textContent='v13';
+document.getElementById('ver').textContent='v14';
 S=newState(); render(); soundIcon();
 </script>
 <script>if ('serviceWorker' in navigator) {   // PWA: działa offline po pierwszym wejściu
