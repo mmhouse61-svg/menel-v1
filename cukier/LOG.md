@@ -11,3 +11,10 @@
 - Decyzje: tańszy sprzęt, bo poza torbami się nie opłacał; jedna lista pomysłów w BACKLOG.md.
 - Niedokończone / ryzyka: cały dzień nie zagrany na telefonie; dźwięki, siły i nowe ceny niesprawdzone graniem.
 - Następny krok: zagrać dzień na telefonie i spisać 3 rzeczy, które wkurzają.
+
+## 2026-11-30 16:11 — Menel: sprzęt na stałe, nowe miejsca, food truck (v10–v16)
+- Zrobione: nowe funkcje w backlogu; sprzęt zostaje; „Zacznij od zera”; gang kukuriniarzy; rower mniej męczy; plansza 24×8 ze Złotniczkami, Wronczynem, Stęszewkiem; Kajaki Szuwarek; Czapka (food truck z jedzeniem); numer wersji w pasku. Online v15.
+- Zmienione pliki: public/index.html, public/sw.js, BACKLOG.md, NOTATKI.md, cukier/.
+- Decyzje: położenie wsi z OpenStreetMap; ilość butelek, ceny i siły jedzenia dobrane bez grania.
+- Niedokończone / ryzyka: v16 nieopublikowana; cały dzień nie zagrany; sprawdzone testami w Node i zrzutami, nie na iPhonie; balans po Kajakach, Czapce i jedzeniu niemierzony.
+- Następny krok: zagrać dzień na telefonie i spisać 3 rzeczy; „wrzuć” dla v16.

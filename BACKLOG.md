@@ -1,6 +1,6 @@
 # Menel: Pobiedziska – backlog
 
-Jedna lista pomysłów na rozwój. Stan na 26.11.2026.
+Jedna lista pomysłów na rozwój. Stan na 30.11.2026.
 Rozmiar: S = jedna krótka sesja, M = jedna sesja, L = kilka sesji.
 
 ## Teraz
@@ -15,8 +15,6 @@ Rozmiar: S = jedna krótka sesja, M = jedna sesja, L = kilka sesji.
 
 ### Doba i rower
 - [ ] Gra trwa 24 h zamiast 7:00–24:00 (M, zmienia „Kierunek” i balans)
-
-### Okolice
 
 ### Pociąg i Poznań
 - [ ] PKP do Poznania, odblokowane po kupieniu wszystkich rzeczy ze sklepu w Pobiedziskach (M)
