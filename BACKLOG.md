@@ -24,7 +24,8 @@ Rozmiar: S = jedna krótka sesja, M = jedna sesja, L = kilka sesji.
 - [x] Pogoda: deszcz i upał zmieniają ilość butelek i zużycie sił (M) – v27, losowana w grze
 - [ ] Kalendarz wydarzeń: festyn na Rynku, weekend nad jeziorem (M)
 - [ ] Konkurent, który czyści miejsca (M)
-- [ ] Postacie z prostymi zleceniami, np. Zbychu (L)
+- [x] Postacie z prostymi zleceniami, np. Zbychu (L) – v28: 3 postacie, popup
+- [ ] Zlecenia: łańcuchy misji, reputacja, zlecenia na wsiach (L)
 
 ## 3. Lokalny smaczek
 - [x] Prawdziwy dzień i miesiąc w pasku

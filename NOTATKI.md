@@ -60,3 +60,4 @@ Wymyślone: „Ławka pod blokiem” (start), „Sklep z punktem zwrotu” (godz
 - v25: miasto przerysowane wg mapy Google: Letnisko i Skansen na zachodzie, Biezdruchowo na północy, Dobre na południowym wschodzie.
 - v26: sezony z prawdziwej daty, tylko jeziora (Dobre, Biezdruchowo, Złotniczki, Szuwarek, Eco): VI–VIII ×1,5, XI–III ×0,5, reszta ×1.
 - v27: pogoda losowana na dzień gry: deszcz 25% (butelki ×0,6, siły ×1,25), upał 20% tylko V–IX (butelki ×1,4, siły ×1,35). Liczby na oko.
+- v28: zlecenia (popup): Zbychu na Letnisku (8 szklanych → 11 zł), starsza pani na Rynku (zakupy ze sklepu w 4 h → 5 zł, +30 sił), Pan z działki przy OKiS (klucz znad Biezdruchowa → 10 zł). Naraz jedno, postać raz dziennie. Kwoty na oko.

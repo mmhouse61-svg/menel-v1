@@ -193,8 +193,15 @@ button{font:inherit;color:inherit}
   <button class="btn" onclick="closeGoals()"><b>Wróć</b></button>
 </div></div>
 
+<div class="ov" id="quest"><div class="box">
+  <h3 id="qtitle"></h3>
+  <p id="qtxt"></p>
+  <div id="qbtns"></div>
+</div></div>
+
 <div class="ov" id="burger"><div class="box">
   <h2>MENU</h2>
+  <p id="qnow"></p>
   <button class="btn" onclick="openMenu()"><b>💾 Zapisz i wyjdź</b><small>do ekranu startowego</small></button>
   <button class="btn" onclick="toggleSound()"><b id="snd">🔊 Dźwięk</b><small>włącz / wyłącz</small></button>
   <button class="btn" onclick="closeBurger();showTut()"><b>? Pomoc</b><small>jak grać</small></button>
@@ -432,14 +439,19 @@ function loadGame(m){
     else { if(!walkable(S.pos.c,S.pos.r)) S.pos={c:PLACES.lawka[0],r:PLACES.lawka[1]}; S.at=atFor(S.pos.c,S.pos.r); } }
   recalcCap(); closeOverlays(); log('Wczytano zapis.'); render();
 }
-function closeOverlays(){ ['intro','end','goals','tut','burger'].forEach(i=>document.getElementById(i).classList.remove('on')); }
+function closeOverlays(){ ['intro','end','goals','tut','burger','quest'].forEach(i=>document.getElementById(i).classList.remove('on')); }
 function drawMenu(){
   const d=readSave('day'), i=readSave('inf'), c=(id,z,txt)=>{const b=document.getElementById(id); b.style.display=z?'':'none'; if(z)b.querySelector('small').textContent=txt};
   c('contday',d,d?`${fmtDay(d.t)} · ${zl(d.cash)}`:'');
   c('continf',i,i?`dzień ${Math.floor(i.t/END)+1} · ${zl(i.cash)}`:'');
 }
 const fmtDay=t=>String(Math.floor(t/60)%24).padStart(2,'0')+':'+String(t%60|0).padStart(2,'0');
-function showBurger(){ if(!WALKING)document.getElementById('burger').classList.add('on'); }
+function showBurger(){
+  if(WALKING)return;
+  const st=S&&questStep();
+  document.getElementById('qnow').textContent=st?`❗ Zlecenie: ${st.txt} (do ${S.q.due%END?fmtDay(S.q.due):'północy'})`:'';
+  document.getElementById('burger').classList.add('on');
+}
 function closeBurger(){ document.getElementById('burger').classList.remove('on'); }
 function openMenu(){
   if(WALKING)return;
@@ -606,10 +618,13 @@ function search(){
   if(fp+fg>room){ lost=fp+fg-room; const k=room/(fp+fg); const keepG=Math.min(fg,Math.ceil(fg*k)); fg=keepG; fp=Math.max(0,room-fg); }
   pl.p-=fp; pl.g-=fg; pl.searched++;
   S.bagP+=fp; S.bagG+=fg;
+  const key=S.q&&S.q.id==='dzialka'&&!S.q.got&&S.at==='biezdruchowo';
+  if(key)S.q.got=true;
   sfx('rummage'); sfx(fp+fg?'find':'empty',.75);
   if(fp+fg===0) log(pick(['Nic. Ktoś był tu przed tobą.','Same kapsle i pety.','Pusto. Tylko kot patrzy z pogardą.']));
   else log(`Znalazłeś: ${fp?fp+'× plastik ':''}${fg?fg+'× szkło':''}.${lost?` Nie zmieściłeś ${lost} szt., torba pełna.`:''}`,'good');
   if(!bikeTheft()&&Math.random()<0.18) searchEvent();
+  if(key)log('Na dnie kosza leży klucz od altanki! Zanieś go Panu z działki.','good');
   render();
 }
 function cashIn(){
@@ -698,6 +713,61 @@ function faint(){
   newDay();
   if(S.t>=endT()){endGame();return}
   render();
+}
+
+/* ===== ZLECENIA: naraz jedno, każda postać raz dziennie, za niewykonanie bez kary ===== */
+const QUESTS={
+  zbychu:{who:'Zbychu', at:'letnisko', pay:11, hp:0,
+    ask:'„Sucho mi w gardle i w kieszeni. Przynieś mi 8 szklanych, zapłacę lepiej niż automat.”', thx:'„No, to rozumiem. Trzymaj.”'},
+  pani:{who:'Starsza pani', at:'rynek', pay:5, hp:30, time:240,
+    ask:'„Kochany, nogi mnie bolą. Odbierzesz mi zakupy ze sklepu i przyniesiesz? Mam też zupę.”', thx:'„Dziękuję. Siadaj, zupa jeszcze ciepła.”'},
+  dzialka:{who:'Pan z działki', at:'okis', pay:10, hp:0,
+    ask:'„Zgubiłem klucz od altanki nad Jeziorem Biezdruchowo. Poszukasz w koszach?”', thx:'„Mój klucz! Należy się.”'},
+};
+const GLASS_QUEST=8;
+const dayEnd=()=>dayNo()*END;
+/* dokąd teraz iść i co zrobić */
+function questStep(){
+  const q=S.q; if(!q)return null;
+  if(q.id==='zbychu')return {at:'letnisko', txt:`zanieś Zbychowi ${GLASS_QUEST} szklanych (masz ${S.bagG})`};
+  if(q.id==='pani')return q.got?{at:'rynek',txt:'zanieś zakupy starszej pani na Rynek'}:{at:'sklep',txt:'odbierz zakupy w sklepie w mieście'};
+  return q.got?{at:'okis',txt:'oddaj klucz Panu z działki przy OKiS'}:{at:'biezdruchowo',txt:'przeszukaj Biezdruchowo i znajdź klucz'};
+}
+function questExpire(){
+  if(S.q&&S.t>=S.q.due){ const who=QUESTS[S.q.id].who; S.q=null; log(`Za późno. Zlecenie przepadło (${who}).`,'bad'); }
+}
+const questHere=()=>Object.keys(QUESTS).find(k=>QUESTS[k].at===S.at);
+const questDone=id=>S.qd&&S.qd[id]===dayNo();
+const questReady=id=>S.q&&S.q.id===id&&(id==='zbychu'?S.bagG>=GLASS_QUEST:!!S.q.got);
+function questPopup(title,txt,btns){
+  document.getElementById('qtitle').textContent=title;
+  document.getElementById('qtxt').innerHTML=txt;
+  document.getElementById('qbtns').innerHTML=btns.map(([n,f])=>`<button class="btn" onclick="${f}"><b>${n}</b></button>`).join(' ');
+  document.getElementById('quest').classList.add('on');
+}
+function closeQuest(){ document.getElementById('quest').classList.remove('on'); }
+/* po dojściu na miejsce i spod przycisku „Porozmawiaj” */
+function questTalk(){
+  questExpire(); if(S.over)return;
+  if(S.q&&S.q.id==='pani'&&!S.q.got&&S.at==='sklep'&&isOpen(L.sklep,S.t)){ S.q.got=true; sfx('buy'); log('Odbierasz zakupy dla starszej pani.','good'); render(); return; }
+  const id=questHere(); if(!id)return; const n=QUESTS[id];
+  const pay=`${zl(n.pay)}${n.hp?` i +${n.hp} sił`:''}`;
+  if(questReady(id))return questPopup(n.who,`${n.thx}<br><b>+${pay}</b>`,[['Odbierz nagrodę','questFinish()']]);
+  if(S.q&&S.q.id===id)return questPopup(n.who,`„I jak?” Twoje zadanie: ${questStep().txt}.`,[['Jasne','closeQuest()']]);
+  if(S.q||questDone(id))return;
+  questPopup(n.who,`${n.ask}<br>Nagroda: <b>${pay}</b> · ${n.time?`masz ${n.time/60} godziny`:'do północy'}`,[['Biorę',`questTake('${id}')`],['Nie teraz','closeQuest()']]);
+}
+function questTake(id){
+  if(S.q||questDone(id))return closeQuest();
+  S.q={id, got:false, due:Math.min(dayEnd(), S.t+(QUESTS[id].time||END))};
+  closeQuest(); log(`Zlecenie: ${questStep().txt}.`,'good'); render();
+}
+function questFinish(){
+  const id=S.q&&S.q.id; if(!id||!questReady(id)||S.at!==QUESTS[id].at)return closeQuest();
+  const n=QUESTS[id];
+  if(id==='zbychu')S.bagG-=GLASS_QUEST;
+  S.cash+=n.pay; S.hp=Math.min(100,S.hp+n.hp); (S.qd=S.qd||{})[id]=dayNo(); S.q=null;
+  closeQuest(); sfx('cash'); log(`Zlecenie wykonane (${n.who}): +${zl(n.pay)}`,'good'); render();
 }
 
 /* ===== ZDARZENIA ===== */
@@ -806,6 +876,7 @@ function cityFor(id,t){
    <rect x="0" y="257" width="600" height="3" fill="#000"/>`;
 }
 function render(){
+  questExpire();
   const l=L[S.at];
   document.getElementById('clock').textContent=fmt(S.t);
   document.getElementById('day').textContent=S.inf?`♾ dzień ${dayNo()} · ${['niedz.','pon.','wt.','śr.','czw.','pt.','sob.'][dow(S.t)]}`:new Date().toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long'});
@@ -842,6 +913,9 @@ function render(){
         <button class="btn" onclick="unstash()" ${kn&&S.bagP+S.bagG<S.cap?'':'disabled'}><b>🎒 Weź z kitrunku</b><small>${kn?S.kit.p+' plastik · '+S.kit.g+' szkło':'pusto'}</small></button>`;
   }
   if(l.id==='ryj') a+=`<button class="btn" onclick="buy('piwo')" ${S.cash>=4?'':'disabled'}><b>🍺 Piwo</b><small>4 zł · +35 sił</small></button>`;
+  const qid=questHere();
+  if(qid&&(S.q?S.q.id===qid:!questDone(qid))) a+=`<button class="btn" onclick="questTalk()"><b>❗ ${QUESTS[qid].who}</b><small>${questReady(qid)?'odbierz nagrodę':'porozmawiaj'}</small></button>`;
+  if(l.id==='sklep'&&S.q&&S.q.id==='pani'&&!S.q.got) a+=`<button class="btn" onclick="questTalk()" ${isOpen(l,S.t)?'':'disabled'}><b>🛍 Weź zakupy</b><small>dla starszej pani</small></button>`;
   if(l.id==='kosciolw') a+=`<button class="btn" onclick="pray()" ${S.prayed===dayNo()?'disabled':''}><b>🙏 Pomódl się</b><small>${S.prayed===dayNo()?'dziś już byłeś':`15 min · +${PRAY_HP} sił`}</small></button>`;
   a+=`<button class="btn" onclick="rest()"><b>💤 Odpocznij</b><small>60 min · +${restGain()} sił</small></button>`;
   if(canSleep()) a+=`<button class="btn" onclick="sleepNight()"><b>🌙 Śpij do rana</b><small>pobudka 7:00</small></button>`;
@@ -887,6 +961,7 @@ function drawBoard(){
       o+=`<rect x="${x+1}" y="${y+1}" width="${w-2}" height="${w-2}" rx="4" fill="none" stroke="${open?'#e8a33d':'#555'}" stroke-width="1.5"/>
           <text x="${x+w/2}" y="${y+21}" text-anchor="middle" font-size="19" opacity="${open?1:.4}">${ICON[id]}</text>
           <text class="pl" x="${x+w/2}" y="${y+w-4}">${SHORT[id]}</text>`;
+      if(S.q&&questStep().at===id) o+=`<text x="${x+8}" y="${y+14}" font-size="14">❗</text>`;
     }
     if(T.ok){
       if(onPath[k]) o+=`<text class="tc on" x="${x+w-4}" y="${y+11}" text-anchor="end">−${fE(cum[k])}</text>`;
@@ -990,6 +1065,7 @@ function walkPath(path,closeMap,then){
     if(!S.over&&PLACE_AT[S.pos.c+','+S.pos.r]&&S.at!==wasAt){log(`Docierasz: ${L[S.at].name}.`);}
     if(closeMap)toggleMap(false);
     render(); if(mapOpen()){updateBar();drawBoard();}
+    if(!S.over&&!then&&S.at!==wasAt)questTalk();
     if(then&&i>=path.length&&S.pos.c===path[i-1][0]&&S.pos.r===path[i-1][1]&&(S.faints||0)===f0)then();
   }
 }
@@ -1017,7 +1093,7 @@ function startGame(inf){
   if(!seen)showTut();
 }
 /* ten sam numer co WERSJA w sw.js */
-document.getElementById('ver').textContent='v27';
+document.getElementById('ver').textContent='v28';
 S=newState(); render(); soundIcon(); drawMenu();
 addEventListener('pagehide',saveGame);
 </script>
