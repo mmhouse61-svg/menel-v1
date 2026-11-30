@@ -5,7 +5,7 @@ Zaktualizowano: 2026-11-30 21:01
 Przeglądarkowa gra na telefon (poziomo) o zbieraniu butelek z kaucją w Pobiedziskach; tryby „Jeden dzień” (7:00–24:00) i „Bez końca” z celami. Prototyp dla siebie, hostowany jak gry Łucji i Róży. Bez planu biznesowego, cel: grywalna, zbalansowana wersja.
 
 ## Gdzie jesteśmy
-- Online **v40** (panel w jednej kolumnie, 29%, Lilita One): https://mmhouse61-svg.github.io/menel-v1/ (repo mmhouse61-svg/menel-v1; push do `main` = wdrożenie, po „wrzuć” od Marcina).
+- Online **v41** (panel w jednej kolumnie, 29%, Titan One): https://mmhouse61-svg.github.io/menel-v1/ (repo mmhouse61-svg/menel-v1; push do `main` = wdrożenie, po „wrzuć” od Marcina).
 - Styl 3 (komiks, fiolet i żółć). Tła: komplet Pobiedzisk i okolic + pola po drodze (ulica/szosa, trawnik, zarośla; wersje miejskie i wiejskie). Mapa: `ART` w index.html.
 - Bohater: stoi i szuka, z reklamówką, torbą, workiem, wózkiem, rowerem, rowerem z wózkiem. Marcin potwierdził na telefonie, że się zmienia.
 - Ikony rysowane (32, `public/img/i/`, mapa `ICONS`) w prawym panelu; emotki zostały w górnym pasku, na planszy i w okienkach.
@@ -14,13 +14,13 @@ Przeglądarkowa gra na telefon (poziomo) o zbieraniu butelek z kaucją w Pobiedz
 - Kod: `public/index.html` + `public/sw.js` (podbij wersję w obu, nowe pliki do PLIKI). [NOTATKI.md](../NOTATKI.md), [BACKLOG.md](../BACKLOG.md).
 
 ## Następny krok
-1. Pograć w v40 na telefonie (czytelność ikon, rower z wózkiem, szybkość ładowania, ok. 11 MB grafik) i spisać 3 rzeczy, które wkurzają.
+1. Pograć w v41 na telefonie (czytelność ikon, rower z wózkiem, szybkość ładowania, ok. 11 MB grafik) i spisać 3 rzeczy, które wkurzają.
 2. Poprawki z tej listy.
 3. Bohater: idzie, śpi, je, pije.
 4. Potem etap 3: misje w Poznaniu.
 
 ## Decyzje
-- 2026-11-30 — Prawy panel jak w wariancie 1: jedna kolumna, węższy, Lilita One; kolory stylu 3 bez zmian.
+- 2026-11-30 — Prawy panel jak w wariancie 1: jedna kolumna, węższy, Titan One (Lilita odpadła: brak polskich znaków; nowe fonty sprawdzać na ĄĘŚŹ); kolory stylu 3 bez zmian.
 - 2026-11-30 — W pasku tylko ☰; reset w menu, nie na ekranie startowym — robiło się za dużo opcji.
 - 2026-11-30 — Z „Więcej życia” zrobione tylko kradzież roweru i zdarzenia; sezony, pogoda, wydarzenia, konkurent, zlecenia czekają na wnioski z grania (sezony zrobione później tego dnia, reszta nadal czeka).
 - 2026-11-30 — Sezony zrobione na prośbę Marcina, w najmniejszej wersji (jeziora) — świadomy wyjątek.

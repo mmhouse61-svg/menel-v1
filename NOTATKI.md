@@ -74,3 +74,4 @@ Wymyślone: „Ławka pod blokiem” (start), „Sklep z punktem zwrotu” (godz
 - v38 (30.11): wiejskie wersje trawnika i zarośli (ekran wsi), bez zabudowań.
 - v39 (30.11): rysowane ikony (public/img/i, 32 szt.) zamiast emotek w prawym panelu; mapowanie w ICONS.
 - v40 (30.11): prawy panel w jednej kolumnie i węższy (29%), Lilita One w przyciskach i nazwie miejsca, godzina bez ułamków.
+- v41 (30.11): Titan One zamiast Lilita One (Lilita nie miała Ą, Ę, Ś, Ź i in.).
