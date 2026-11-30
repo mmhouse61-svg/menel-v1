@@ -80,3 +80,4 @@ Wymyślone: „Ławka pod blokiem” (start), „Sklep z punktem zwrotu” (godz
 - v44 (30.11): rysowane ikony kalendarza, pogody (słońce, deszcz, upał) i monet w górnym pasku.
 - v45 (30.11): na telefonie tła do krawędzi ekranu, treść odsunięta od wcięcia i paska gestów.
 - v46 (30.11): numer wersji i tryb (∞) przeniesione z górnego paska do menu ☰.
+- v47 (30.11): service worker pobiera świeże pliki (omija 10-minutową kopię GitHub Pages).
