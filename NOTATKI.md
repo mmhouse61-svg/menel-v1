@@ -58,3 +58,4 @@ Wymyślone: „Ławka pod blokiem” (start), „Sklep z punktem zwrotu” (godz
 - v24: Czapka obok Szuwarka. Wronczyn: Kościół (modlitwa +25 sił, 15 min, raz dziennie) i sklep (zwrot butelek, bułka, piwo; bez sprzętu). Eco Plaża w Stęszewku. Zajazd pod Świńskim Ryjem: żurek 8 zł (+45), golonka 20 zł (+90), piwo 4 zł.
 - v25: sklep we Wronczynie wg Google: pon.–sob. 7–22, niedz. 8–20 (zakupy i zwrot). Dzień 1 = dzisiejszy dzień tygodnia; w „Bez końca” dzień tygodnia widać w pasku.
 - v25: miasto przerysowane wg mapy Google: Letnisko i Skansen na zachodzie, Biezdruchowo na północy, Dobre na południowym wschodzie.
+- v26: sezony z prawdziwej daty, tylko jeziora (Dobre, Biezdruchowo, Złotniczki, Szuwarek, Eco): VI–VIII ×1,5, XI–III ×0,5, reszta ×1.

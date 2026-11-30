@@ -527,7 +527,7 @@ function findPath(c0,r0,c1,r1){
 }
 function newState(inf){
   const pools={};
-  ALL.forEach(l=>pools[l.id]={p:Math.round(l.p+rnd(0,2)), g:Math.round(l.g+rnd(0,2)), searched:0});
+  ALL.forEach(l=>pools[l.id]={p:Math.round((l.p+rnd(0,2))*seasonK(l)), g:Math.round((l.g+rnd(0,2))*seasonK(l)), searched:0});
   const gear=loadGear();
   return {v:2, inf:!!inf, day:1, goals:{}, live:false, sleeping:false, t:7*60, at:'lawka', cash:0, hp:80, bagP:0, bagG:0, pos:{c:PLACES.lawka[0],r:PLACES.lawka[1]}, acc:0, faints:0, cap:BASE_CAP+Object.keys(BAGS).reduce((c,k)=>c+(gear.has[k]?BAGS[k].cap:0),0)+(gear.ride?RIDES[gear.ride].cap:0), has:gear.has, ride:gear.ride, kit:loadKit(), kitLost:false, pools,
     totalP:0,totalG:0, searches:0, walked:0, over:false, log:[]};
@@ -547,6 +547,11 @@ const hoursOf=(l,t)=>l.sun&&dow(t)===0?l.sun:l.open;
 const hoursTxt=(l,t)=>{const [a,b]=hoursOf(l,t);return `${a}:00–${b}:00`};
 function isOpen(l,t){if(!l.open)return true;const h=hod(t),[a,b]=hoursOf(l,t);return h>=a&&h<b}
 
+/* sezon z prawdziwej daty: latem nad jeziorami więcej butelek, od listopada do marca mniej */
+const LAKES=['dobre','biezdruchowo','zlotniczki','szuwarek','eco'];
+const season=(m=new Date().getMonth()+1)=>m>=6&&m<=8?{k:1.5,txt:'☀ Lato: nad wodą tłumy i więcej butelek.'}:m>=11||m<=3?{k:.5,txt:'❄ Zimno: nad wodą pusto, butelek mało.'}:{k:1,txt:''};
+const seasonK=l=>LAKES.includes(l.id)?season().k:1;
+
 /* pule rosną z upływem czasu */
 function passTime(min){
   const steps=Math.round(min/5);
@@ -556,7 +561,7 @@ function passTime(min){
     newDay();
     const h=Math.floor(hod(S.t));
     ALL.forEach(l=>{
-      const pl=S.pools[l.id], m=hourMod(l,h);
+      const pl=S.pools[l.id], m=hourMod(l,h)*seasonK(l);
       if(Math.random()<0.03*l.p*m) pl.p++;
       if(Math.random()<0.025*l.g*m) pl.g++;
       pl.searched=Math.max(0,pl.searched-0.02);
@@ -799,7 +804,7 @@ function render(){
   document.getElementById('city').innerHTML=cityFor(l.id,S.t);
   const home=l.id==='lawka'&&own('kawalerka');
   document.getElementById('lname').textContent=home?'Twoja kawalerka':l.name;
-  document.getElementById('ldesc').textContent=home?'18 metrów, kaloryfer, drzwi na klucz. Butelki zbierasz już z przyzwyczajenia.':l.desc;
+  document.getElementById('ldesc').textContent=home?'18 metrów, kaloryfer, drzwi na klucz. Butelki zbierasz już z przyzwyczajenia.':l.desc+(LAKES.includes(l.id)&&season().txt?' '+season().txt:'');
   document.getElementById('tag').textContent=l.tile?'po drodze':l.real?'miejsce prawdziwe':'miejsce wymyślone';
   document.getElementById('log').innerHTML=S.log.map(x=>`<div class="${x.c}">${x.t}</div>`).join('');
   const pl=S.pools[l.id];
@@ -996,7 +1001,7 @@ function startGame(inf){
   if(!seen)showTut();
 }
 /* ten sam numer co WERSJA w sw.js */
-document.getElementById('ver').textContent='v25';
+document.getElementById('ver').textContent='v26';
 S=newState(); render(); soundIcon(); drawMenu();
 addEventListener('pagehide',saveGame);
 </script>
