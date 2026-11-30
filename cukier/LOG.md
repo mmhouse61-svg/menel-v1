@@ -18,3 +18,10 @@
 - Decyzje: położenie wsi z OpenStreetMap; ilość butelek, ceny i siły jedzenia dobrane bez grania.
 - Niedokończone / ryzyka: v16 nieopublikowana; cały dzień nie zagrany; sprawdzone testami w Node i zrzutami, nie na iPhonie; balans po Kajakach, Czapce i jedzeniu niemierzony.
 - Następny krok: zagrać dzień na telefonie i spisać 3 rzeczy; „wrzuć” dla v16.
+
+## 2026-11-30 16:27 — Menel: Bez końca, zapis, menu ☰, kradzież roweru (v17–v19)
+- Zrobione: tryb „Bez końca” z celami i zapisem; ☰ z menu i resetem; kradzież roweru; 6 zdarzeń na polach. Online v19.
+- Zmienione pliki: public/index.html, public/sw.js, NOTATKI.md, BACKLOG.md, cukier/.
+- Decyzje: gra dłuższa niż doba (prośba Marcina); jeden ☰ w pasku, bo za dużo opcji; reszta „Więcej życia” po graniu.
+- Niedokończone / ryzyka: ceny celów i częstość kradzieży na oko; sprawdzone testami w Node i zrzutami, nie na iPhonie przez Claude; Marcin: „grałem, jest ok”, bez szczegółów.
+- Następny krok: pograć 2–3 dni w „Bez końca” i spisać 3 rzeczy, które wkurzają.
