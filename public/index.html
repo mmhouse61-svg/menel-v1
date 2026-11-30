@@ -220,6 +220,16 @@ html,body{font-family:'Baloo',system-ui,sans-serif;font-weight:600}
 @media (min-width:900px) and (min-height:560px){ #app{max-width:none;border:0} }
 @media (pointer:fine){ #fs.ok{display:inline-block} }
 #hud .hi{height:1.9em;width:1.9em;vertical-align:middle;margin:-.5em 0}
+/* telefon: tła do samych krawędzi, treść odsunięta od wcięcia i paska gestów */
+:root{--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px)}
+@media (pointer:coarse){
+  #app{padding:env(safe-area-inset-top) 0 0 0}
+  #hud{padding-left:max(8px,var(--sl));padding-right:max(8px,var(--sr))}
+  #main{grid-template-columns:1fr calc(max(230px,29vw - var(--sr)) + var(--sr))}
+  #side{padding-right:var(--sr)} #actions{padding-bottom:max(8px,var(--sb))}
+  #locname{left:max(12px,var(--sl))} #log{left:max(10px,var(--sl))} #hero{left:max(4%,var(--sl))}
+  #main #bag{padding-left:max(6px,var(--sl));padding-bottom:max(3px,calc(var(--sb) - 8px))}
+}
 </style>
 </head>
 <body>
@@ -1430,7 +1440,7 @@ function startGame(inf){
   if(!seen)showTut();
 }
 /* ten sam numer co WERSJA w sw.js */
-document.getElementById('ver').textContent='v44';
+document.getElementById('ver').textContent='v45';
 S=newState(); render(); soundIcon(); drawMenu();
 addEventListener('pagehide',saveGame);
 </script>

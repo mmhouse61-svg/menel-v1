@@ -78,3 +78,4 @@ Wymyślone: „Ławka pod blokiem” (start), „Sklep z punktem zwrotu” (godz
 - v42 (30.11): dolny pasek jak w wariancie 1 (pod obrazem); większy układ na komputerze.
 - v43 (30.11): na komputerze przycisk pełnego ekranu i skalowanie do okna.
 - v44 (30.11): rysowane ikony kalendarza, pogody (słońce, deszcz, upał) i monet w górnym pasku.
+- v45 (30.11): na telefonie tła do krawędzi ekranu, treść odsunięta od wcięcia i paska gestów.
