@@ -7,7 +7,7 @@ Stan na 26.11.2026.
 - Prywatny podgląd (artefakt Claude): https://claude.ai/artifact/ASws1XGExkBbT2i19uRbNs
 - Hosting: GitHub Pages (workflow `.github/workflows/pages.yml` publikuje `public/`): https://mmhouse61-svg.github.io/menel-v1/
 - Cloudflare: odrzucone 24.11 (`wrangler.jsonc` zostaje w repo, nieużywany).
-- PWA: `public/manifest.json`, `sw.js` (przy każdej zmianie gry podbij `WERSJA`, teraz v15; ten sam numer w `index.html`, widoczny w pasku), ikony.
+- PWA: `public/manifest.json`, `sw.js` (przy każdej zmianie gry podbij `WERSJA`, teraz v16; ten sam numer w `index.html`, widoczny w pasku), ikony.
 
 ## Zmiany 26.11 (SW v6)
 - Balans cen (zastępuje liczby niżej): torba 3 zł, worek 6 zł, wózek 8 zł (czas ×1,15), rower 12 zł, rower+wózek 18 zł (+35, czas ×0,5).
@@ -18,6 +18,7 @@ Stan na 26.11.2026.
 ## Mechanika (stan 24.11, SW v5)
 - Plansza 18×8 pól zamiast mapy: ulica 5 min/⚡0,5, trawnik 10/1, zarośla 15/1,5; woda i budynki nieprzechodnie. Podgląd trasy i kosztu, drugie stuknięcie = idź, strzałki/WASD.
 - Sprzęt w sklepie: mocna torba 3 zł (+10), duży worek 6 zł (+15), wózek 8 zł (+30, czas ×1,15), rower 12 zł (+5, czas ×0,5, siły ×0,3), rower+wózek 18 zł (+35, czas ×0,5, siły ×0,3; dopłata różnicy). Zostaje na kolejne dni (localStorage `menel_gear`). „Zacznij od zera” kasuje sprzęt, kitrunek i rekord.
+- Food truck Czapka: corndog 4 zł (+40 sił), burger z szarpaną wieprzowiną 7 zł (+70 sił).
 - Kitrunek na ławce: schowek na 40 butelek, przechodzi na kolejny dzień (localStorage `menel_kit`), 15% szans, że w nocy ktoś zabierze połowę.
 - Układ responsywny na komputer; „obróć telefon” tylko na telefonie.
 

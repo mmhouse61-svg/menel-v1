@@ -309,6 +309,11 @@ const RIDES={
   rower:     {n:'Rower',          ic:'🚲',   price:12, cap:5,  time:0.5,  effort:0.3,  note:'2× szybciej, sił starcza na długie trasy'},
   rowerwozek:{n:'Rower + wózek',  ic:'🚲🛒', price:18, cap:35, time:0.5, effort:0.3, note:'szybko i dużo miejsca'},
 };
+/* ===== FOOD TRUCK CZAPKA ===== */
+const FOOD={
+  corndog:{n:'Corndog',                      ic:'🌭', price:4, hp:40, min:10},
+  burger: {n:'Burger z szarpaną wieprzowiną', ic:'🍔', price:7, hp:70, min:20},
+};
 /* ===== KITRUNEK (schowek na ławce, przechodzi na następny dzień) ===== */
 const KIT_CAP=40, KIT_RISK=0.15;
 function loadKit(){ try{const k=JSON.parse(localStorage.getItem('menel_kit')||'null'); if(k&&k.p>=0&&k.g>=0)return {p:k.p|0,g:k.g|0}}catch(e){} return {p:0,g:0}; }
@@ -452,6 +457,8 @@ function buy(item){
     if(S.cash<pr)return log(`Brakuje na: ${r.n.toLowerCase()}.`,'bad');
     S.cash-=pr; S.ride=item; saveGear(); recalcCap(); passTime(10);
     sfx('buy'); log(`Kupujesz: ${r.n.toLowerCase()}. Pojemność ${S.cap}.`,'good'); }
+  if(FOOD[item]&&S.at==='czapka'){ const j=FOOD[item]; if(S.cash<j.price)return log(`Brakuje na: ${j.n.toLowerCase()}.`,'bad');
+    S.cash-=j.price; S.hp=Math.min(100,S.hp+j.hp); passTime(j.min); sfx('buy'); log(`${j.n} z Czapki. +${j.hp} sił`,'good'); }
   if(item==='piwo'){ if(S.cash<4)return log('Brakuje.','bad'); S.cash-=4; S.hp=Math.min(100,S.hp+35); S.bagG++; passTime(15); sfx('buy'); log('Piwo na ławce przed sklepem. +35 sił i jedna butelka więcej do zwrotu.','good'); }
   render();
 }
@@ -604,6 +611,7 @@ function render(){
         ${Object.keys(BAGS).filter(k=>!S.has[k]).map(k=>`<button class="btn" onclick="buy('${k}')" ${o&&S.cash>=BAGS[k].price?'':'disabled'}><b>${BAGS[k].ic} ${BAGS[k].n}</b><small>${zl(BAGS[k].price)} · +${BAGS[k].cap} miejsca</small></button>`).join('')}
         ${ridesOffered().map(k=>`<button class="btn" onclick="buy('${k}')" ${o&&S.cash>=ridePrice(k)?'':'disabled'}><b>${RIDES[k].ic} ${RIDES[k].n}</b><small>${zl(ridePrice(k))}${S.ride&&k==='rowerwozek'?' (dopłata)':''} · +${RIDES[k].cap} miejsca · ${RIDES[k].note}</small></button>`).join('')}`;
   }
+  if(l.id==='czapka') a+=Object.keys(FOOD).map(k=>`<button class="btn" onclick="buy('${k}')" ${S.cash>=FOOD[k].price?'':'disabled'}><b>${FOOD[k].ic} ${FOOD[k].n}</b><small>${zl(FOOD[k].price)} · +${FOOD[k].hp} sił</small></button>`).join('');
   if(l.sleep){
     const kn=S.kit.p+S.kit.g;
     a+=`<button class="btn" onclick="stash()" ${(S.bagP+S.bagG)&&kn<KIT_CAP?'':'disabled'}><b>📦 Przykitraj butelki</b><small>5 min · kitrunek ${kn}/${KIT_CAP}</small></button>
@@ -739,7 +747,7 @@ function startGame(){
   if(!seen)showTut();
 }
 /* ten sam numer co WERSJA w sw.js */
-document.getElementById('ver').textContent='v15';
+document.getElementById('ver').textContent='v16';
 S=newState(); render(); soundIcon();
 </script>
 <script>if ('serviceWorker' in navigator) {   // PWA: działa offline po pierwszym wejściu
