@@ -1,14 +1,15 @@
 # Stan projektu: Menel: Pobiedziska
-Zaktualizowano: 2026-11-30 16:11
+Zaktualizowano: 2026-11-30 wieczór
 
 ## Kierunek
 Przeglądarkowa gra na telefon (poziomo) o zbieraniu butelek z kaucją w Pobiedziskach; tryby „Jeden dzień” (7:00–24:00) i „Bez końca” z celami. Prototyp dla siebie, hostowany jak gry Łucji i Róży. Bez planu biznesowego, cel: grywalna, zbalansowana wersja.
 
 ## Gdzie jesteśmy
-- Online **v17** (GitHub Pages): https://mmhouse61-svg.github.io/menel-v1/, repo mmhouse61-svg/menel-v1 (publiczne). Push do `main` = wdrożenie (~30 s), po „wrzuć” od Marcina.
+- Online **v18** (☰ z menu, reset w menu) (GitHub Pages): https://mmhouse61-svg.github.io/menel-v1/, repo mmhouse61-svg/menel-v1 (publiczne). Push do `main` = wdrożenie (~30 s), po „wrzuć” od Marcina.
 - **v17 (opublikowana 30.11):** „Bez końca”, cele (buty, śpiwór, auto, kawalerka), zapis gry. Test w Node i zrzuty; ceny celów na oko.
 - W v17 jest też (z v16): jedzenie w food trucku Czapka (corndog 4 zł/+40, burger z szarpaną wieprzowiną 7 zł/+70).
 - Od v10: sprzęt zostaje na kolejne dni, „Zacznij od zera”, gang kukuriniarzy, rower zużywa 30% sił.
+- **v19 nieopublikowana:** kradzież roweru, 6 nowych zdarzeń na polach. 30.11 Marcin grał: „jest ok”.
 - Plansza 24×8; nowe: Złotniczki, Wronczyn, Stęszewko, Kajaki Szuwarek (wypożyczalnia), Czapka by Mcwik (food truck).
 - Kod: `public/index.html` + `public/sw.js`. Przy zmianie gry podbij WERSJĘ w obu (numer widać w pasku u góry).
 - Balans (bot, `node narzedzia/bot.js 600`, ok. 2 min; mierzone przy v12, przed Kajakami i Czapką): bez sprzętu 64 zł, ze wszystkim 95 zł.
@@ -16,8 +17,8 @@ Przeglądarkowa gra na telefon (poziomo) o zbieraniu butelek z kaucją w Pobiedz
 - Mechanika: [NOTATKI.md](../NOTATKI.md), pomysły: [BACKLOG.md](../BACKLOG.md).
 
 ## Następny krok
-1. Zagrać cały dzień na telefonie i spisać 3 rzeczy, które wkurzają (siły, tempo, czytelność nowej planszy, dźwięk).
-2. Zagrać 2–3 dni w „Bez końca”, ocenić ceny celów, potem poprawki z grania.
+1. „wrzuć” → publikacja v19.
+2. Pograć i spisać, co wkurza (w tym ceny auta i kawalerki).
 3. Potem: pociąg do Poznania (M), następnie Poznań (L).
 
 ## Decyzje

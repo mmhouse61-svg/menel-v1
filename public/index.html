@@ -527,7 +527,7 @@ function search(){
   sfx(fp+fg?'find':'empty');
   if(fp+fg===0) log(pick(['Nic. Ktoś był tu przed tobą.','Same kapsle i pety.','Pusto. Tylko kot patrzy z pogardą.']));
   else log(`Znalazłeś: ${fp?fp+'× plastik ':''}${fg?fg+'× szkło':''}.${lost?` Nie zmieściłeś ${lost} szt., torba pełna.`:''}`,'good');
-  if(Math.random()<0.18) searchEvent();
+  if(!bikeTheft()&&Math.random()<0.18) searchEvent();
   render();
 }
 function cashIn(){
@@ -606,11 +606,30 @@ function faint(){
 }
 
 /* ===== ZDARZENIA ===== */
+/* dorzuca butelki tylko tyle, ile wejdzie do torby; zwraca liczbę wziętych */
+function addBottles(kind,n){ const k=Math.max(0,Math.min(n,S.cap-S.bagP-S.bagG)); S[kind]+=k; return k; }
+/* kradzież roweru: tylko przy przeszukiwaniu poza ławką, częściej po zmroku; z autem rower stoi w domu */
+const THEFT_DAY=0.004, THEFT_NIGHT=0.02;
+function bikeTheft(){
+  if(own('auto')||(S.ride!=='rower'&&S.ride!=='rowerwozek')||L[S.at].sleep)return false;
+  if(Math.random()>=(isNight(S.t)?THEFT_NIGHT:THEFT_DAY))return false;
+  S.ride=S.ride==='rowerwozek'?'wozek':null; saveGear(); recalcCap();
+  let over=S.bagP+S.bagG-S.cap, lost=Math.max(0,over);
+  while(over-->0){ if(S.bagP)S.bagP--; else S.bagG--; }
+  log(`Ktoś zwinął ci rower, kiedy grzebałeś w koszu!${S.ride?' Wózek został.':''}${lost?` Przepadło ${lost} butelek z bagażnika.`:''}`,'bad');
+  return true;
+}
 function travelEvent(){
   const e=pick([
     ()=>{S.cash+=2;log('Na chodniku leży dwuzłotówka. +2 zł','good')},
     ()=>{passTime(20);log('Straż miejska spisuje cię za siedzenie na murku. -20 min','bad')},
-    ()=>{S.bagG++;log('Ktoś wystawił pustą butelkę na parapet. +1 szkło','good')},
+    ()=>{log(addBottles('bagG',1)?'Ktoś wystawił pustą butelkę na parapet. +1 szkło':'Butelka na parapecie, ale nie masz już miejsca.','good')},
+    ()=>{const n=addBottles('bagP',3);log(n?`Resztki po grillu przy płocie. +${n} plastik`:'Resztki po grillu, ale torba pełna.','good')},
+    ()=>{const n=addBottles('bagG',2);log(n?`W rowie leży reklamówka z butelkami. +${n} szkło`:'Reklamówka w rowie, ale torba pełna.','good')},
+    ()=>{passTime(20);if(S.over)return;S.cash+=5;log('Pan z działki płaci za pomoc przy węglu. 20 min, +5 zł','good')},
+    ()=>{S.hp=Math.min(100,S.hp+15);log('Starsza pani nalewa ci zupy przez płot. +15 sił','good')},
+    ()=>{S.hp-=6;log('Wdepnąłeś w kałużę po kostki. -6 sił','bad')},
+    ()=>{const v=Math.min(1,S.cash);S.cash-=v;log(v?`Dziura w kieszeni. Zgubione ${zl(v)}`:'Dziura w kieszeni. Na szczęście i tak pusta.',v?'bad':'')},
     ()=>{S.hp-=8;log('Pies z posesji rzuca się na płot. Uciekasz. -8 sił','bad')},
     ()=>{S.hp=Math.min(100,S.hp+10);log('Znajoma z piekarni daje wczorajszego drożdżowca. +10 sił','good')},
     ()=>{const n=Math.min(6,S.bagG);S.bagG-=n;
@@ -858,7 +877,7 @@ function startGame(inf){
   if(!seen)showTut();
 }
 /* ten sam numer co WERSJA w sw.js */
-document.getElementById('ver').textContent='v18';
+document.getElementById('ver').textContent='v19';
 S=newState(); render(); soundIcon(); drawMenu();
 addEventListener('pagehide',saveGame);
 </script>

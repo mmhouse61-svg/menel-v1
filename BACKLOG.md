@@ -4,8 +4,7 @@ Jedna lista pomysłów na rozwój. Stan na 30.11.2026.
 Rozmiar: S = jedna krótka sesja, M = jedna sesja, L = kilka sesji.
 
 ## Teraz
-- [ ] Zagrać cały dzień na telefonie i spisać 3 rzeczy, które wkurzają.
-- [ ] Poprawki z tego grania (siły, tempo, czytelność, dźwięk).
+- [ ] Pograć w v19 i spisać, co wkurza (30.11: po graniu „jest ok”).
 
 ## 1. Następne: powód, żeby wrócić jutro
 - [ ] Osiągnięcia i statystyki dni (M)
@@ -26,8 +25,6 @@ Rozmiar: S = jedna krótka sesja, M = jedna sesja, L = kilka sesji.
 - [ ] Kalendarz wydarzeń: festyn na Rynku, weekend nad jeziorem (M)
 - [ ] Konkurent, który czyści miejsca (M)
 - [ ] Postacie z prostymi zleceniami, np. Zbychu (L)
-- [ ] Kradzież roweru (S)
-- [ ] Więcej zdarzeń na polach (S)
 
 ## 3. Lokalny smaczek
 - [x] Prawdziwy dzień i miesiąc w pasku
@@ -47,6 +44,8 @@ Rozmiar: S = jedna krótka sesja, M = jedna sesja, L = kilka sesji.
 - [ ] Dźwięki i wibracja na prawdziwym telefonie
 
 ## Zrobione
+- [x] Kradzież roweru (przy przeszukiwaniu: 0,4%, po zmroku 2%)
+- [x] Więcej zdarzeń na polach
 - [x] Tryb „Bez końca” (doba 24 h), cele: buty, śpiwór, auto, kawalerka
 - [x] Zapis gry
 - [x] PWA i hosting na GitHub Pages

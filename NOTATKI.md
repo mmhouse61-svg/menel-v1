@@ -7,7 +7,7 @@ Stan na 26.11.2026.
 - Prywatny podgląd (artefakt Claude): https://claude.ai/artifact/ASws1XGExkBbT2i19uRbNs
 - Hosting: GitHub Pages (workflow `.github/workflows/pages.yml` publikuje `public/`): https://mmhouse61-svg.github.io/menel-v1/
 - Cloudflare: odrzucone 24.11 (`wrangler.jsonc` zostaje w repo, nieużywany).
-- PWA: `public/manifest.json`, `sw.js` (przy każdej zmianie gry podbij `WERSJA`, teraz v18; ten sam numer w `index.html`, widoczny w pasku), ikony.
+- PWA: `public/manifest.json`, `sw.js` (przy każdej zmianie gry podbij `WERSJA`, teraz v19; ten sam numer w `index.html`, widoczny w pasku), ikony.
 
 ## Tryb „Bez końca” i zapis (30.11, v17)
 - Menu (☰ w pasku: zapisz i wyjdź, dźwięk, pomoc, zacznij od zera; ze startowego wybór): „Jeden dzień” (jak dotąd, do północy, rekord) albo „Bez końca”.
