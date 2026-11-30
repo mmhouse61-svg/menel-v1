@@ -505,7 +505,7 @@ function walkable(c,r){return c>=0&&r>=0&&c<COLS&&r<ROWS&&!!TERR[GRID[r][c]].ok}
 function atFor(c,r){return PLACE_AT[c+','+r]||({R:'ulica',G:'trawnik',F:'las'})[GRID[r][c]]}
 function rideT(){return own('auto')?0.35:S&&S.ride?RIDES[S.ride].time:1}
 function rideE(){return own('auto')?0.15:S&&S.ride?RIDES[S.ride].effort||RIDES[S.ride].time:1}
-function stepCost(c,r){const T=TERR[GRID[r][c]];return {t:T.t*rideT(), e:T.e*rideE()*(own('buty')?0.85:1)}}
+function stepCost(c,r){const T=TERR[GRID[r][c]];return {t:T.t*rideT(), e:T.e*rideE()*(own('buty')?0.85:1)*weather().e}}
 function fE(x){return (Math.round(x*100)/100).toString().replace('.',',')}
 /* najtańsza (pod względem sił) trasa po polach */
 function findPath(c0,r0,c1,r1){
@@ -552,16 +552,30 @@ const LAKES=['dobre','biezdruchowo','zlotniczki','szuwarek','eco'];
 const season=(m=new Date().getMonth()+1)=>m>=6&&m<=8?{k:1.5,txt:'☀ Lato: nad wodą tłumy i więcej butelek.'}:m>=11||m<=3?{k:.5,txt:'❄ Zimno: nad wodą pusto, butelek mało.'}:{k:1,txt:''};
 const seasonK=l=>LAKES.includes(l.id)?season().k:1;
 
+/* pogoda losowana na każdy dzień gry; upał tylko od maja do września. b = butelki, e = zużycie sił */
+const WEATHER={
+  slonce:{ic:'⛅',n:'pogodnie',b:1,e:1,txt:''},
+  deszcz:{ic:'🌧',n:'deszcz',b:.6,e:1.25,txt:'🌧 Pada: butelek mniej, a chodzenie męczy bardziej.'},
+  upal:  {ic:'🥵',n:'upał',b:1.4,e:1.35,txt:'🥵 Upał: butelek więcej, ale siły uciekają szybciej.'},
+};
+function rollWeather(r=Math.random(),m=new Date().getMonth()+1){ return r<0.25?'deszcz':(m>=5&&m<=9&&r>=0.8)?'upal':'slonce'; }
+function weather(){
+  if(!S.wx||S.wx.d!==dayNo()){ S.wx={d:dayNo(),w:rollWeather()};
+    const w=WEATHER[S.wx.w]; if(w.txt){S.log.unshift({t:`[${fmt(S.t)}] ${w.txt}`,c:''}); S.log=S.log.slice(0,6);} }
+  return WEATHER[S.wx.w];
+}
+const drainRate=()=>(isNight(S.t)?0.5:0.3)*weather().e;
+
 /* pule rosną z upływem czasu */
 function passTime(min){
   const steps=Math.round(min/5);
   for(let i=0;i<steps;i++){
     S.t+=5;
-    if(!S.sleeping)S.hp-= (isNight(S.t)?0.5:0.3);
+    if(!S.sleeping)S.hp-=drainRate();
     newDay();
     const h=Math.floor(hod(S.t));
     ALL.forEach(l=>{
-      const pl=S.pools[l.id], m=hourMod(l,h)*seasonK(l);
+      const pl=S.pools[l.id], m=hourMod(l,h)*seasonK(l)*weather().b;
       if(Math.random()<0.03*l.p*m) pl.p++;
       if(Math.random()<0.025*l.g*m) pl.g++;
       pl.searched=Math.max(0,pl.searched-0.02);
@@ -795,6 +809,8 @@ function render(){
   const l=L[S.at];
   document.getElementById('clock').textContent=fmt(S.t);
   document.getElementById('day').textContent=S.inf?`♾ dzień ${dayNo()} · ${['niedz.','pon.','wt.','śr.','czw.','pt.','sob.'][dow(S.t)]}`:new Date().toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long'});
+  const wx=weather();
+  document.getElementById('day').textContent+=` · ${wx.ic} ${wx.n}`;
   document.getElementById('cash').textContent=zl(S.cash);
   const hp=Math.max(0,S.hp);
   const hpEl=document.getElementById('hp'); hpEl.style.width=hp+'%'; hpEl.style.background=hp<25?'var(--blood)':hp<50?'var(--sodium)':'var(--green)';
@@ -903,7 +919,7 @@ function tapTile(c,r){
 const EXIT=[SW,3];
 function crossCost(){
   const bike=S.ride==='rower'||S.ride==='rowerwozek';
-  return {t:own('auto')?10:bike?30:60, e:6*rideE()*(own('buty')?0.85:1)};
+  return {t:own('auto')?10:bike?30:60, e:6*rideE()*(own('buty')?0.85:1)*weather().e};
 }
 function tapArrow(){
   if(WALKING||S.over)return;
@@ -934,7 +950,7 @@ function updateBar(){
     info.innerHTML=`Dotknij pole, potem drugi raz, żeby iść. <span style="color:var(--dim)">Pole: ulica ⚡${fE(TERR.R.e*rideE())} · trawnik ⚡${fE(TERR.G.e*rideE())} · zarośla ⚡${fE(TERR.F.e*rideE())}</span>`;
     return;
   }
-  const t=Math.round(SEL.t), drain=(SEL.t/5)*(isNight(S.t)?0.5:0.3), total=SEL.e+drain, after=Math.round(S.hp-total);
+  const t=Math.round(SEL.t), drain=(SEL.t/5)*drainRate(), total=SEL.e+drain, after=Math.round(S.hp-total);
   const id=SEL.cross?null:PLACE_AT[SEL.c+','+SEL.r], l=id?L[id]:null, arr=S.t+SEL.t;
   let warn='';
   if(total>=S.hp) warn+=' <span style="color:var(--blood)">⚠ zemdlejesz po drodze</span>';
@@ -1001,7 +1017,7 @@ function startGame(inf){
   if(!seen)showTut();
 }
 /* ten sam numer co WERSJA w sw.js */
-document.getElementById('ver').textContent='v26';
+document.getElementById('ver').textContent='v27';
 S=newState(); render(); soundIcon(); drawMenu();
 addEventListener('pagehide',saveGame);
 </script>

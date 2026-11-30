@@ -59,3 +59,4 @@ Wymyślone: „Ławka pod blokiem” (start), „Sklep z punktem zwrotu” (godz
 - v25: sklep we Wronczynie wg Google: pon.–sob. 7–22, niedz. 8–20 (zakupy i zwrot). Dzień 1 = dzisiejszy dzień tygodnia; w „Bez końca” dzień tygodnia widać w pasku.
 - v25: miasto przerysowane wg mapy Google: Letnisko i Skansen na zachodzie, Biezdruchowo na północy, Dobre na południowym wschodzie.
 - v26: sezony z prawdziwej daty, tylko jeziora (Dobre, Biezdruchowo, Złotniczki, Szuwarek, Eco): VI–VIII ×1,5, XI–III ×0,5, reszta ×1.
+- v27: pogoda losowana na dzień gry: deszcz 25% (butelki ×0,6, siły ×1,25), upał 20% tylko V–IX (butelki ×1,4, siły ×1,35). Liczby na oko.

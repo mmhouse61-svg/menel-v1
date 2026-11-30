@@ -21,7 +21,7 @@ Rozmiar: S = jedna krótka sesja, M = jedna sesja, L = kilka sesji.
 
 ## 2. Więcej życia w grze
 - [x] Sezony z prawdziwej daty, np. latem więcej butelek nad jeziorami (M) – v26, tylko jeziora
-- [ ] Pogoda: deszcz i upał zmieniają ilość butelek i zużycie sił (M)
+- [x] Pogoda: deszcz i upał zmieniają ilość butelek i zużycie sił (M) – v27, losowana w grze
 - [ ] Kalendarz wydarzeń: festyn na Rynku, weekend nad jeziorem (M)
 - [ ] Konkurent, który czyści miejsca (M)
 - [ ] Postacie z prostymi zleceniami, np. Zbychu (L)
