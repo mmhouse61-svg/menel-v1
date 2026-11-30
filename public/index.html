@@ -334,8 +334,8 @@ const LOCS = [
  {id:'eco', name:'Eco Plaża', real:true,
   desc:'Plaża w Stęszewku. Po plażowiczach zostają puszki i butelki.',
   p:4, g:2, peak:[12,19]},
- {id:'ryj', name:'Zajazd pod Świńskim Ryjem', real:false,
-  desc:'Zajazd nad wodą między Wronczynem a Stęszewkiem. Wieczorami bywa głośno.',
+ {id:'ryj', name:'Zajazd pod Świńskim Ryjem', real:true,
+  desc:'Wiata w lesie między Wronczynem a Stęszewkiem, żółty szyld z różową świnią. Wieczorami bywa głośno.',
   p:2, g:3.5, peak:[17,24]},
  {id:'steszewko', name:'Stęszewko', real:true,
   desc:'Ośrodek wypoczynkowy Wrzos w Puszczy Zielonce. Daleko, ale po letnikach jest co zbierać.',
@@ -1072,7 +1072,7 @@ function cityFor(id,t){
    <rect x="468" y="120" width="4" height="140" fill="#1a181e"/><rect x="460" y="116" width="22" height="6" fill="#1a181e"/><circle cx="476" cy="124" r="4" fill="${lamp}"/>
    <rect x="0" y="257" width="600" height="3" fill="#000"/>`;
 }
-const ART={lawka:'lawka',sklep:'sklep',rynek:'rynek',pkp:'dworzec',michal:'kosciol',czapka:'czapka',szuwarek:'szuwarek',skansen:'skansen',biezdruchowo:'biezdruchowo',kazimierz:'kazimierz',maciejowa:'maciejowa',letnisko:'letnisko'};
+const ART={lawka:'lawka',sklep:'sklep',rynek:'rynek',pkp:'dworzec',michal:'kosciol',czapka:'czapka',szuwarek:'szuwarek',skansen:'skansen',biezdruchowo:'biezdruchowo',kazimierz:'kazimierz',maciejowa:'maciejowa',letnisko:'letnisko',duch:'duch',okis:'okis',dobre:'dobre',zlotniczki:'zlotniczki',wronczyn:'wronczyn',kosciolw:'kosciolw',eco:'eco',steszewko:'steszewko',ryj:'zajazd'};
 let heroUntil=0;
 function heroPose(){ const h=document.getElementById('hero'), p=Date.now()<heroUntil?'szuka':'stoi';
   h.className=p==='szuka'?'szuka':''; if(h.dataset.p!==p){h.dataset.p=p; h.src=`img/bohater-${p}.webp`;} }
@@ -1387,7 +1387,7 @@ function startGame(inf){
   if(!seen)showTut();
 }
 /* ten sam numer co WERSJA w sw.js */
-document.getElementById('ver').textContent='v33';
+document.getElementById('ver').textContent='v34';
 S=newState(); render(); soundIcon(); drawMenu();
 addEventListener('pagehide',saveGame);
 </script>

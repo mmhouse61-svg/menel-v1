@@ -46,3 +46,10 @@
 - Decyzje: układ dzielnic wg Marcina (nie wg prawdziwej mapy); Żabki 6–23, tylko w centrum 24 h; gapa 30%, mandat 100 zł.
 - Niedokończone / ryzyka: misje w Poznaniu (etap 3); nic nietestowane na telefonie przez Claude; ceny, butelki i układ ulic na oko; część opisów miejsc ogólna.
 - Następny krok: pograć w v30 (zlecenia i wyjazd do Poznania) i spisać 3 rzeczy, które wkurzają.
+
+## 2026-11-30 21:01 — Menel: styl komiksowy i grafiki miejsc (v31–v33)
+- Zrobione: styl 1 (v31), potem styl 3 z tłami z Codexa i bohaterem (v32); 13 teł, bez plakietki, rekord tylko w trybie dziennym (v33). Wszystko online.
+- Zmienione pliki: public/index.html, public/sw.js, public/img/, public/fonts/, NOTATKI.md, BACKLOG.md, cukier/; design/ lokalnie.
+- Decyzje: styl 3 zamiast 1; tła ze zdjęć (Twoje, Wikimedia, podglądy Google); układ bez zmian.
+- Niedokończone / ryzyka: 9 miejsc Pobiedzisk i Poznań bez teł; bohater tylko z reklamówką; prawa do wzorów z Google; tła zawsze o zachodzie, bez nocy i deszczu.
+- Następny krok: pograć w v33 na telefonie i spisać 3 uwagi.
