@@ -1,25 +1,23 @@
 # Stan projektu: Menel: Pobiedziska
-Zaktualizowano: 2026-11-30 17:22
+Zaktualizowano: 2026-11-30 18:21
 
 ## Kierunek
 Przeglądarkowa gra na telefon (poziomo) o zbieraniu butelek z kaucją w Pobiedziskach; tryby „Jeden dzień” (7:00–24:00) i „Bez końca” z celami. Prototyp dla siebie, hostowany jak gry Łucji i Róży. Bez planu biznesowego, cel: grywalna, zbalansowana wersja.
 
 ## Gdzie jesteśmy
-- Online **v26** (GitHub Pages): https://mmhouse61-svg.github.io/menel-v1/, repo mmhouse61-svg/menel-v1 (publiczne). Push do `main` = wdrożenie (~30 s), po „wrzuć” od Marcina.
-- Tryby: „Jeden dzień” i „Bez końca” (cele: buty 40, śpiwór 100, auto 600, kawalerka 2000 zł). Zapis automatyczny; ☰ w pasku.
-- Dwa ekrany: Pobiedziska (v25, wg mapy Google: Skansen i Letnisko na zachodzie) i wsie; przejście strzałką 60 min pieszo / 30 rower / 10 auto.
-- Wsie: Złotniczki (Kajaki, Czapka, Maciejowa Chata), Wronczyn (kościół, sklep ze zwrotem), Stęszewko (Eco Plaża), Zajazd pod Świńskim Ryjem.
-- Dźwięki: 16 nagrań z ElevenLabs w `public/sfx/`.
-- Sklep w mieście 6–22 (zgadywane), we Wronczynie 7–22, niedz. 8–20. Dzień 1 = dzisiejszy dzień tygodnia.
-- Sezony z prawdziwej daty, tylko jeziora: VI–VIII ×1,5, XI–III ×0,5 (zimą jest trudniej).
-- Ceny: torba 6, worek 12, wózek 32, rower 60, rower+wózek 90 zł. Omdlenie 3 h, kradną butelki i czasem gotówkę.
-- Niesprawdzone: opłacalność wsi (bot chodzi tylko po mieście), dania i modlitwa na oko, w „Jednym dniu” rower praktycznie nieosiągalny.
+- Online **v30** (GitHub Pages): https://mmhouse61-svg.github.io/menel-v1/, repo mmhouse61-svg/menel-v1. Push do `main` = wdrożenie (do ok. 1 min), po „wrzuć” od Marcina.
+- Tryby: „Jeden dzień” i „Bez końca” (cele: buty 40, śpiwór 100, auto 600, kawalerka 2000 zł); zapis automatyczny.
+- Ekrany: wsie, Pobiedziska i 5 plansz Poznania (Dworzec, Wilda, Piątkowo, Jeżyce, Rataje; po 8 miejsc i Żabka).
+- Poznań: odblokowanie torba + worek + rower z wózkiem; bilet 50 zł albo gapa (30%, mandat 100 zł, koniec w Pobiedziskach).
+- Pogoda losowana na dzień (deszcz, upał); sezony nad jeziorami; 16 dźwięków w `public/sfx/`.
+- Zlecenia: Zbychu (Letnisko), starsza pani (Rynek), Pan z działki (OKiS, klucz na Biezdruchowie).
+- Niesprawdzone: telefon, opłacalność wsi i Poznania (bot chodzi tylko po mieście), kwoty na oko.
 - Kod: `public/index.html` + `public/sw.js` (podbij WERSJĘ w obu). [NOTATKI.md](../NOTATKI.md), [BACKLOG.md](../BACKLOG.md).
 
 ## Następny krok
-1. Pograć w v26 na telefonie (2–3 dni „Bez końca”, z dźwiękiem) i spisać 3 rzeczy, które wkurzają.
-2. Poprawki z grania (w tym ceny celów i czy wsie się opłacają).
-3. Potem: pociąg do Poznania (M), następnie Poznań (L).
+1. Pograć w v30 na telefonie (zlecenia i jeden wyjazd do Poznania) i spisać 3 rzeczy, które wkurzają.
+2. Poprawki z grania (ceny, czy Poznań się opłaca, opisy miejsc).
+3. Potem etap 3: misje w Poznaniu.
 
 ## Decyzje
 - 2026-11-30 — W pasku tylko ☰; reset w menu, nie na ekranie startowym — robiło się za dużo opcji.
@@ -42,11 +40,15 @@ Przeglądarkowa gra na telefon (poziomo) o zbieraniu butelek z kaucją w Pobiedz
 - 2026-11-30 — Pionek 2× wolniej; omdlenie 3 h z ryzykiem okradzenia — gra toczyła się za szybko.
 - 2026-11-30 — Dźwięki to nagrania z ElevenLabs, syntezator tylko jako zapas — Marcin chciał prawdziwych dźwięków.
 
+- 2026-11-30 — Pogoda w grze losowana, bez Open-Meteo (zastępuje „po graniu” dla pogody).
+- 2026-11-30 — Zlecenia: naraz jedno, popup, bez łańcuchów i reputacji.
+- 2026-11-30 — Poznań: dzielnice w układzie Marcina (lewo Wilda, prawo Piątkowo, góra Jeżyce, dół Rataje); Żabki 6–23, w centrum 24 h.
+
 ## Parking pomysłów
 Wszystkie pomysły są w [BACKLOG.md](../BACKLOG.md).
 - Prawdziwa pogoda z Open-Meteo z wpływem na butelki (część punktu „Pogoda”).
 
 ## Blokery / pytania do użytkownika
-- Strażnik: po v20–v24 doszły jeszcze v25–v26, w tym sezony mimo decyzji „po graniu”, i zaczął się temat pogody; wniosków z grania nadal nie ma, przed kolejnymi dodatkami pograć.
+- Strażnik: w tej sesji doszły pogoda, zlecenia i cały Poznań, mimo że następnym krokiem było granie; przed etapem 3 najpierw pograć.
 - Prawdziwy sklep w Pobiedziskach i jego godziny: czeka na zrzut od Marcina.
-- Pociąg „po kupieniu wszystkich rzeczy ze sklepu”: dalsza podróż za Poznań jeszcze bez ustalonego kierunku.
+- Podróż dalej niż Poznań: kierunek nieustalony.

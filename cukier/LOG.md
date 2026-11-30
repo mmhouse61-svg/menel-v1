@@ -39,3 +39,10 @@
 - Decyzje: sezony wyjęte z „czekamy na granie” (prośba Marcina), tylko jeziora: VI–VIII ×1,5, XI–III ×0,5; prawdziwej pogody na razie nie dodajemy.
 - Niedokończone / ryzyka: nic z v25–v26 nietestowane na telefonie przez Claude; zimą bot zarabia ok. 10% mniej (z wózkiem ok. 18%); wsie niezmierzone; kościół Ducha na mapie na oko.
 - Następny krok: pograć w v26 w „Bez końca” i spisać 3 rzeczy, które wkurzają.
+
+## 2026-11-30 18:21 — Menel: pogoda, zlecenia, Poznań (v27–v30)
+- Zrobione: pogoda (v27); 3 zlecenia z popupem (v28); pociąg i Dworzec z Żabką 24 h (v29); 4 dzielnice, na każdej z 5 plansz Poznania 8 miejsc i Żabka (v30). Wszystko online.
+- Zmienione pliki: public/index.html, public/sw.js, NOTATKI.md, BACKLOG.md, cukier/.
+- Decyzje: układ dzielnic wg Marcina (nie wg prawdziwej mapy); Żabki 6–23, tylko w centrum 24 h; gapa 30%, mandat 100 zł.
+- Niedokończone / ryzyka: misje w Poznaniu (etap 3); nic nietestowane na telefonie przez Claude; ceny, butelki i układ ulic na oko; część opisów miejsc ogólna.
+- Następny krok: pograć w v30 (zlecenia i wyjazd do Poznania) i spisać 3 rzeczy, które wkurzają.
