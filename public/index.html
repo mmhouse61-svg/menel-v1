@@ -87,6 +87,8 @@ button{font:inherit;color:inherit}
 .ov h2{color:var(--sodium2);margin:0 0 8px;font-size:28px;letter-spacing:2px}
 .ov p{color:var(--txt);line-height:1.45;font-size:14px;margin:6px 0}
 .ov .big{font-size:34px;color:var(--sodium2)}
+.ov .reset{margin-left:8px}
+.ov .reset b{color:var(--dim)}
 .ov .btn{display:inline-block;text-align:center;margin-top:12px;padding:12px 26px}
 #rotate{z-index:20}
 /* „Obróć telefon” tylko na telefonie: wąskie okno pionowo. Na komputerze (nawet w wąskim oknie) gra działa zawsze. */
@@ -152,8 +154,9 @@ button{font:inherit;color:inherit}
   <p>Budzisz się na ławce w Pobiedziskach. Jest 7:00, zimno, w głowie dudni.</p>
   <p>Do północy musisz uzbierać jak najwięcej kasy z butelek z kaucją:<br>
   <span style="color:var(--plastic)">plastik 0,50 zł</span> · <span style="color:var(--glass)">szkło po piwie 1,00 zł</span>.</p>
-  <p style="color:var(--dim);font-size:12.5px">Miasto to plansza: idziesz po polach, a każde pole kosztuje czas i siły (ulica najmniej, zarośla najwięcej). Każde przeszukanie też zjada czas i siły. Butelki oddajesz w sklepie, zanim go zamkną. Co zostanie w torbie o północy, przepada, chyba że zdążysz przykitrać butelki na swojej ławce na jutro (15% szans, że ktoś je znajdzie).</p>
+  <p style="color:var(--dim);font-size:12.5px">Miasto to plansza: idziesz po polach, a każde pole kosztuje czas i siły (ulica najmniej, zarośla najwięcej). Każde przeszukanie też zjada czas i siły. Butelki oddajesz w sklepie, zanim go zamkną. Kupiony sprzęt zostaje na kolejne dni. Co zostanie w torbie o północy, przepada, chyba że zdążysz przykitrać butelki na swojej ławce na jutro (15% szans, że ktoś je znajdzie).</p>
   <button class="btn" onclick="startGame()"><b>Wstań z ławki</b></button>
+  <button class="btn reset" onclick="resetAll(this)"><b>Zacznij od zera</b><small>kasuje sprzęt, kitrunek i rekord</small></button>
 </div></div>
 
 <div class="ov" id="tut"><div class="box bubble">
@@ -170,6 +173,7 @@ button{font:inherit;color:inherit}
   <p class="big" id="endcash"></p>
   <p id="endstats" style="color:var(--dim);font-size:13px"></p>
   <button class="btn" onclick="startGame()"><b>Jeszcze jeden dzień</b></button>
+  <button class="btn reset" onclick="resetAll(this)"><b>Zacznij od zera</b><small>kasuje sprzęt, kitrunek i rekord</small></button>
 </div></div>
 
 <div class="ov" id="rotate"><div class="box"><h2>↻</h2><p>Obróć telefon poziomo.</p></div></div>
@@ -292,9 +296,19 @@ const RIDES={
 const KIT_CAP=40, KIT_RISK=0.15;
 function loadKit(){ try{const k=JSON.parse(localStorage.getItem('menel_kit')||'null'); if(k&&k.p>=0&&k.g>=0)return {p:k.p|0,g:k.g|0}}catch(e){} return {p:0,g:0}; }
 function saveKit(){ try{localStorage.setItem('menel_kit',JSON.stringify(S.kit))}catch(e){} }
-function recalcCap(){
-  S.cap=BASE_CAP+Object.keys(BAGS).reduce((c,k)=>c+(S.has[k]?BAGS[k].cap:0),0)+(S.ride?RIDES[S.ride].cap:0);
+function capFor(has,ride){
+  return BASE_CAP+Object.keys(BAGS).reduce((c,k)=>c+(has[k]?BAGS[k].cap:0),0)+(ride?RIDES[ride].cap:0);
 }
+function recalcCap(){ S.cap=capFor(S.has,S.ride); }
+/* sprzęt zostaje na kolejne dni */
+function loadGear(){
+  const g={has:{},ride:null};
+  try{const z=JSON.parse(localStorage.getItem('menel_gear')||'null');
+    if(z){Object.keys(BAGS).forEach(k=>{if(z.has&&z.has[k])g.has[k]=true}); if(Object.keys(RIDES).includes(z.ride))g.ride=z.ride;}
+  }catch(e){}
+  return g;
+}
+function saveGear(){ try{localStorage.setItem('menel_gear',JSON.stringify({has:S.has,ride:S.ride}))}catch(e){} }
 /* dopłata: rower+wózek po zakupie wózka lub roweru kosztuje różnicę */
 function ridePrice(id){ return RIDES[id].price-(S.ride&&id==='rowerwozek'?RIDES[S.ride].price:0); }
 function ridesOffered(){ return S.ride==='rowerwozek'?[]:S.ride?['rowerwozek']:Object.keys(RIDES); }
@@ -348,7 +362,8 @@ function findPath(c0,r0,c1,r1){
 function newState(){
   const pools={};
   ALL.forEach(l=>pools[l.id]={p:Math.round(l.p+rnd(0,2)), g:Math.round(l.g+rnd(0,2)), searched:0});
-  return {t:7*60, at:'lawka', cash:0, hp:80, bagP:0, bagG:0, pos:{c:PLACES.lawka[0],r:PLACES.lawka[1]}, acc:0, faints:0, cap:BASE_CAP, has:{}, ride:null, kit:loadKit(), kitLost:false, pools,
+  const gear=loadGear();
+  return {t:7*60, at:'lawka', cash:0, hp:80, bagP:0, bagG:0, pos:{c:PLACES.lawka[0],r:PLACES.lawka[1]}, acc:0, faints:0, cap:capFor(gear.has,gear.ride), has:gear.has, ride:gear.ride, kit:loadKit(), kitLost:false, pools,
     totalP:0,totalG:0, searches:0, walked:0, over:false, log:[]};
 }
 function rnd(a,b){return a+Math.random()*(b-a)}
@@ -413,11 +428,11 @@ function buy(item){
   if(item==='bulka'){ if(S.cash<2)return log('Brakuje na bułkę.','bad'); S.cash-=2; S.hp=Math.min(100,S.hp+20); passTime(5); sfx('buy'); log('Bułka z pasztetem. Lepiej. +20 sił','good'); }
   if(BAGS[item]){ const b=BAGS[item]; if(S.has[item])return;
     if(S.cash<b.price)return log(`Brakuje na: ${b.n.toLowerCase()}.`,'bad');
-    S.cash-=b.price; S.has[item]=true; recalcCap(); passTime(5);
+    S.cash-=b.price; S.has[item]=true; saveGear(); recalcCap(); passTime(5);
     sfx('buy'); log(`Kupujesz: ${b.n.toLowerCase()}. Pojemność +${b.cap}.`,'good'); }
   if(RIDES[item]){ const r=RIDES[item], pr=ridePrice(item);
     if(S.cash<pr)return log(`Brakuje na: ${r.n.toLowerCase()}.`,'bad');
-    S.cash-=pr; S.ride=item; recalcCap(); passTime(10);
+    S.cash-=pr; S.ride=item; saveGear(); recalcCap(); passTime(10);
     sfx('buy'); log(`Kupujesz: ${r.n.toLowerCase()}. Pojemność ${S.cap}.`,'good'); }
   if(item==='piwo'){ if(S.cash<4)return log('Brakuje.','bad'); S.cash-=4; S.hp=Math.min(100,S.hp+35); S.bagG++; passTime(15); sfx('buy'); log('Piwo na ławce przed sklepem. +35 sił i jedna butelka więcej do zwrotu.','good'); }
   render();
@@ -467,6 +482,8 @@ function travelEvent(){
     ()=>{S.bagG++;log('Ktoś wystawił pustą butelkę na parapet. +1 szkło','good')},
     ()=>{S.hp-=8;log('Pies z posesji rzuca się na płot. Uciekasz. -8 sił','bad')},
     ()=>{S.hp=Math.min(100,S.hp+10);log('Znajoma z piekarni daje wczorajszego drożdżowca. +10 sił','good')},
+    ()=>{const n=Math.min(6,S.bagG);S.bagG-=n;
+      log(n?`Gang kukuriniarzy przejeżdża obok na tylnym kole. Odskakujesz i wypada Ci ${n} ${n===1?'szklana butelka':n<5?'szklane butelki':'szklanych butelek'}.`:'Gang kukuriniarzy przejeżdża obok na tylnym kole. Nie masz szkła, nic nie wypada.',n?'bad':'')},
   ]); e();
 }
 function searchEvent(){
@@ -680,6 +697,15 @@ addEventListener('keydown',e=>{
   const c=S.pos.c+d[0], r=S.pos.r+d[1]; if(!walkable(c,r))return;
   e.preventDefault(); SEL=null; walkPath([[c,r]],false);
 });
+/* pierwsze stuknięcie pyta, drugie kasuje */
+function resetAll(b){
+  const t=b.querySelector('b');
+  if(!b.dataset.sure){ b.dataset.sure='1'; t.textContent='Na pewno? Stuknij jeszcze raz';
+    setTimeout(()=>{delete b.dataset.sure; t.textContent='Zacznij od zera'},3000); return; }
+  delete b.dataset.sure; t.textContent='Zacznij od zera';
+  try{['menel_gear','menel_kit','menel_best'].forEach(k=>localStorage.removeItem(k))}catch(e){}
+  startGame();
+}
 function startGame(){
   S=newState();
   document.getElementById('intro').classList.remove('on');

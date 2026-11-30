@@ -8,9 +8,23 @@ Rozmiar: S = jedna krótka sesja, M = jedna sesja, L = kilka sesji.
 - [ ] Poprawki z tego grania (siły, tempo, czytelność, dźwięk).
 
 ## 1. Następne: powód, żeby wrócić jutro
-- [ ] Sprzęt zostaje na kolejne dni (S)
 - [ ] Cel długoterminowy, np. uzbierać na kawalerkę w 30 dni (M)
 - [ ] Osiągnięcia i statystyki dni (M)
+
+## Nowe funkcje (dodane 30.11.2026)
+
+### Doba i rower
+- [ ] Gra trwa 24 h zamiast 7:00–24:00 (M, zmienia „Kierunek” i balans)
+- [ ] Na rowerze energia starcza na dłuższe trasy (S, sprzęt już skaluje siły, do podkręcenia botem)
+
+### Okolice
+- [ ] Złotniczki, Wronczyn i Stęszewko z szukaniem butelek (M)
+
+### Pociąg i Poznań
+- [ ] PKP do Poznania, odblokowane po kupieniu wszystkich rzeczy ze sklepu w Pobiedziskach (M)
+- [ ] Bilet za 50 zł albo jazda na gapę; po złapaniu wysiadasz w Biskupicach i płacisz 100 zł mandatu (S)
+- [ ] Poznań: znane wszystkim miejsca i sklep 24 h (L)
+- [ ] Możliwość dojechania dalej, kolejny etap (L, kierunek do ustalenia)
 
 ## 2. Więcej życia w grze
 - [ ] Sezony z prawdziwej daty, np. latem więcej butelek nad jeziorami (M)
@@ -28,7 +42,7 @@ Rozmiar: S = jedna krótka sesja, M = jedna sesja, L = kilka sesji.
 
 ## Parking (poza kierunkiem „prototyp dla siebie”)
 - [ ] Ranking online (wymaga serwera)
-- [ ] Inne miasta
+- [ ] Inne miasta (Poznań przeniesiony do „Nowe funkcje”)
 - [ ] Natywna apka w sklepie
 
 ## Do sprawdzenia graniem
@@ -41,6 +55,9 @@ Rozmiar: S = jedna krótka sesja, M = jedna sesja, L = kilka sesji.
 - [x] PWA i hosting na GitHub Pages
 - [x] Sprzęt: torba, worek, wózek, rower, rower+wózek
 - [x] Kitrunek na ławce
+- [x] Sprzęt zostaje na kolejne dni
+- [x] Gang kukuriniarzy
+- [x] Przycisk „Zacznij od zera”
 - [x] Plansza z polami zamiast mapy
 - [x] Balans cen sprzętu (bot `narzedzia/bot.js`)
 - [x] Dźwięki i wibracja
