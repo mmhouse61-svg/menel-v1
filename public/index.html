@@ -1093,7 +1093,7 @@ function render(){
   document.querySelector('#hud .rec').style.display=S.inf?'none':'';
   document.getElementById('sky').style.background=skyFor(S.t);
   document.getElementById('city').innerHTML=cityFor(l.id,S.t);
-  const art=l.tile?'ulica':ART[l.id], sc=document.getElementById('scene');
+  const art=l.tile?({trawnik:'trawnik',las:'zarosla'}[l.id]||(screenOf(S.pos.c)?'ulica':'szosa')):ART[l.id] /* ekran 0 = wsie */, sc=document.getElementById('scene');
   sc.classList.toggle('art',!!art); sc.style.backgroundImage=art?`url(img/${art}.jpg)`:'';
   heroPose();
   const home=l.id==='lawka'&&own('kawalerka');
@@ -1389,7 +1389,7 @@ function startGame(inf){
   if(!seen)showTut();
 }
 /* ten sam numer co WERSJA w sw.js */
-document.getElementById('ver').textContent='v36';
+document.getElementById('ver').textContent='v37';
 S=newState(); render(); soundIcon(); drawMenu();
 addEventListener('pagehide',saveGame);
 </script>

@@ -70,3 +70,4 @@ Wymyślone: „Ławka pod blokiem” (start), „Sklep z punktem zwrotu” (godz
 - v34 (30.11): 9 teł (Duch, OKiS, Dobre, Złotniczki, Wronczyn, kościół we Wronczynie, Eco Plaża, Stęszewko, Zajazd). Zajazd jest prawdziwy (zdjęcie Marcina). Bez tła w Pobiedziskach i okolicy został sklep we Wronczynie (brak zdjęcia).
 - v35 (30.11): bohater ze sprzętem (torba, worek, wózek, rower, rower+wózek; stoi i szuka), 5 kajaków na Szuwarku, napis „Wronczyn” na tablicy.
 - v36 (30.11): tło sklepu we Wronczynie z pełnym banerem (bez numeru telefonu), ze zrzutów Street View od Marcina. Pobiedziska i okolice mają komplet teł.
+- v37 (30.11): tła pól po drodze: trawnik i zarośla; na ekranie wsi ulica to szosa wśród pól i lasu.
