@@ -56,3 +56,5 @@ Wymyślone: „Ławka pod blokiem” (start), „Sklep z punktem zwrotu” (godz
 - Dźwięki: nagrania z ElevenLabs (model eleven_text_to_sound_v2) w public/sfx, mapowanie FILES/ALIAS/VOL w index.html; syntezator SFX to zapas. Nowy plik dopisz też w sw.js.
 - Dwa ekrany (v23): Pobiedziska i wsie (Złotniczki, Wronczyn, Stęszewko), po 18×8. Strzałka z boku: przejście 60 min pieszo / 30 rowerem / 10 autem, siły 6 (× sprzęt); ze wsi najpierw dojście do Złotniczek. Zastępuje planszę 24×8. Bot chodzi tylko po mieście.
 - v24: Czapka obok Szuwarka. Wronczyn: Kościół (modlitwa +25 sił, 15 min, raz dziennie) i sklep (zwrot butelek, bułka, piwo; bez sprzętu). Eco Plaża w Stęszewku. Zajazd pod Świńskim Ryjem: żurek 8 zł (+45), golonka 20 zł (+90), piwo 4 zł.
+- v25: sklep we Wronczynie wg Google: pon.–sob. 7–22, niedz. 8–20 (zakupy i zwrot). Dzień 1 = dzisiejszy dzień tygodnia; w „Bez końca” dzień tygodnia widać w pasku.
+- v25: miasto przerysowane wg mapy Google: Letnisko i Skansen na zachodzie, Biezdruchowo na północy, Dobre na południowym wschodzie.
