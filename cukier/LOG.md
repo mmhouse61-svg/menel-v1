@@ -25,3 +25,10 @@
 - Decyzje: gra dłuższa niż doba (prośba Marcina); jeden ☰ w pasku, bo za dużo opcji; reszta „Więcej życia” po graniu.
 - Niedokończone / ryzyka: ceny celów i częstość kradzieży na oko; sprawdzone testami w Node i zrzutami, nie na iPhonie przez Claude; Marcin: „grałem, jest ok”, bez szczegółów.
 - Następny krok: pograć 2–3 dni w „Bez końca” i spisać 3 rzeczy, które wkurzają.
+
+## 2026-11-30 17:03 — Menel: dźwięki, balans, ekran wsi, nowe miejsca (v20–v24)
+- Zrobione: 16 dźwięków z ElevenLabs (ok. 270 kredytów); pionek 2× wolniej; droższy sprzęt; omdlenie 3 h; osobny ekran wsi ze strzałką; Maciejowa Chata, kościół i sklep we Wronczynie, Eco Plaża, Zajazd pod Świńskim Ryjem. Online v24.
+- Zmienione pliki: public/index.html, public/sw.js, public/sfx/, narzedzia/bot.js, NOTATKI.md, cukier/.
+- Decyzje: nagrane dźwięki zamiast syntezatora; wsie na własnym ekranie (prośba Marcina); ceny torby ×2, wózek ×4, rower ×5.
+- Niedokończone / ryzyka: dźwięków i nowych ekranów Claude nie testował na telefonie; bot chodzi tylko po mieście; w „Jednym dniu” rower praktycznie nieosiągalny; dania, siły i modlitwa dobrane na oko.
+- Następny krok: pograć w v24 w „Bez końca” i spisać 3 rzeczy, które wkurzają.
