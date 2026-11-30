@@ -25,6 +25,7 @@ Stan na 26.11.2026.
 - Plansza 18×8 pól zamiast mapy: ulica 5 min/⚡0,5, trawnik 10/1, zarośla 15/1,5; woda i budynki nieprzechodnie. Podgląd trasy i kosztu, drugie stuknięcie = idź, strzałki/WASD.
 - Sprzęt w sklepie: mocna torba 6 zł (+10), duży worek 12 zł (+15), wózek 32 zł (+30, czas ×1,15), rower 60 zł (+5, czas ×0,5, siły ×0,3), rower+wózek 90 zł (+35, czas ×0,5, siły ×0,3; dopłata różnicy). Zostaje na kolejne dni (localStorage `menel_gear`). „Zacznij od zera” kasuje sprzęt, kitrunek i rekord.
 - Food truck Czapka: corndog 4 zł (+40 sił), burger z szarpaną wieprzowiną 7 zł (+70 sił).
+- Maciejowa Chata (Złotniczki): rosół 10 zł (+60 sił), schabowy z ziemniaczkami 25 zł (+100 sił).
 - Kitrunek na ławce: schowek na 40 butelek, przechodzi na kolejny dzień (localStorage `menel_kit`), 15% szans, że w nocy ktoś zabierze połowę.
 - Układ responsywny na komputer; „obróć telefon” tylko na telefonie.
 
@@ -53,3 +54,4 @@ Wymyślone: „Ławka pod blokiem” (start), „Sklep z punktem zwrotu” (godz
 - `public/index.html` – cała gra (jeden plik)
 - `wrangler.jsonc` – konfiguracja Cloudflare (statyczne assets)
 - Dźwięki: nagrania z ElevenLabs (model eleven_text_to_sound_v2) w public/sfx, mapowanie FILES/ALIAS/VOL w index.html; syntezator SFX to zapas. Nowy plik dopisz też w sw.js.
+- Dwa ekrany (v23): Pobiedziska i wsie (Złotniczki, Wronczyn, Stęszewko), po 18×8. Strzałka z boku: przejście 60 min pieszo / 30 rowerem / 10 autem, siły 6 (× sprzęt); ze wsi najpierw dojście do Złotniczek. Zastępuje planszę 24×8. Bot chodzi tylko po mieście.

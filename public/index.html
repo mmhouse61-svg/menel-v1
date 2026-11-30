@@ -151,7 +151,7 @@ button{font:inherit;color:inherit}
 </div>
 
 <div id="map">
-  <svg id="mapsvg" viewBox="0 0 1064 360" preserveAspectRatio="xMidYMid meet"></svg>
+  <svg id="mapsvg" viewBox="-44 0 888 360" preserveAspectRatio="xMidYMid meet"></svg>
   <div id="mapbar"><div id="mapinfo"></div>
     <button class="btn" id="mapgo" onclick="confirmWalk()" style="display:none"><b>Idź</b></button>
     <button class="btn" onclick="toggleMap(false)"><b>✕ Zamknij</b></button></div>
@@ -255,6 +255,9 @@ const LOCS = [
  {id:'czapka', name:'Czapka by Mcwik', real:true,
   desc:'Food truck w Złotniczkach. Ludzie jedzą, popijają i zostawiają butelki.',
   p:2, g:2.5, peak:[17,23]},
+ {id:'maciejowa', name:'Maciejowa Chata', real:true,
+  desc:'Agroturystyka w Złotniczkach. Domowy obiad, a po gościach zostają butelki.',
+  p:2, g:2, peak:[13,20]},
  {id:'wronczyn', name:'Wronczyn', real:true,
   desc:'Kościół św. Stanisława, szkoła, sklep spożywczy i dwa Jeziora Wronczyńskie na skraju Puszczy Zielonki.',
   p:3.5, g:3, peak:[15,21]},
@@ -363,6 +366,12 @@ const FOOD={
   corndog:{n:'Corndog',                      ic:'🌭', price:4, hp:40, min:10},
   burger: {n:'Burger z szarpaną wieprzowiną', ic:'🍔', price:7, hp:70, min:20},
 };
+/* ===== MACIEJOWA CHATA ===== */
+const CHATA={
+  rosol:    {n:'Rosół',                   ic:'🍲', price:10, hp:60,  min:20},
+  schabowy: {n:'Schabowy z ziemniaczkami', ic:'🍽', price:25, hp:100, min:30},
+};
+const MENU={czapka:FOOD, maciejowa:CHATA};
 /* ===== CELE (tylko tryb bez końca, kasa się zbiera przez dni) ===== */
 const GOALS={
   buty:     {n:'Ciepłe buty',      ic:'🥾', price:40,   note:'droga męczy o 15% mniej'},
@@ -398,6 +407,9 @@ function loadGame(m){
   const z=readSave(m); if(!z)return;
   const fresh=newState(m==='inf');
   S=Object.assign(fresh,z,{pools:Object.assign(fresh.pools,z.pools), has:fresh.has, ride:fresh.ride, kit:fresh.kit, sleeping:false, live:true, over:false});
+  if(!z.v){ /* zapis sprzed drugiego ekranu */
+    S.pos=z.pos.c>=6?{c:z.pos.c+12,r:z.pos.r}:{c:PLACES.zlotniczki[0],r:PLACES.zlotniczki[1]};
+    S.at=atFor(S.pos.c,S.pos.r); }
   recalcCap(); closeOverlays(); log('Wczytano zapis.'); render();
 }
 function closeOverlays(){ ['intro','end','goals','tut','burger'].forEach(i=>document.getElementById(i).classList.remove('on')); }
@@ -444,16 +456,18 @@ function saveGear(){ try{localStorage.setItem('menel_gear',JSON.stringify({has:S
 function ridePrice(id){ return RIDES[id].price-(S.ride&&id==='rowerwozek'?RIDES[S.ride].price:0); }
 function ridesOffered(){ return S.ride==='rowerwozek'?[]:S.ride?['rowerwozek']:Object.keys(RIDES); }
 /* ===== PLANSZA ===== */
-const COLS=24, ROWS=8;
+/* dwa ekrany po SW kolumn obok siebie: 0 = wsie (kolumny 0-17), 1 = Pobiedziska (18-35); między nimi tylko strzałka */
+const SW=18, COLS=36, ROWS=8;
+const screenOf=c=>c<SW?0:1;
 const GRID=[
- "RRGFFFWWWGFFGGGFWWWFFFFF",
- "WRRRGFWWGGRRRRRGGWWGFFFF",
- "WWGRRGWGRRHRHRHRGWWGFFFF",
- "FFGGRRRRRRRRRRRRRRRRRRRR",
- "FFGGGFGRHRHRHRHRHGGGFFFF",
- "FFFGGGRRRRRRRRRRRFFGFFFF",
- "FFFFFGRGRGGGRGGGRGGFFFFF",
- "FFFFFFRGRRRRRRRRRFFFFFFF"];
+ "FRRFFFFFFFFFFFFGGGWWWGFFGGGFWWWFFFFF",
+ "FFRRRFFFFFFGGGGGGGWWGGRRRRRGGWWGFFFF",
+ "FFFFRRRGGGGGGGGGGGWGRRHRHRHRGWWGFFFF",
+ "FWWWWFRRRHGGGGGGGGRRRRRRRRRRRRRRRRRR",
+ "FFWWWWFGRRRRGGGGGGGRHRHRHRHRHGGGFFFF",
+ "FFFFFFFGWWWRRRRRGGRRRRRRRRRRRFFGFFFF",
+ "FFFFFFFFWWWGGRGHGGRGRGGGRGGGRGGFFFFF",
+ "FFFFFFFFFFFFWWGGGGRGRRRRRRRRRFFFFFFF"];
 /* t = minut na pole, e = siły na pole (pieszo); ok = można wejść */
 const TERR={
  R:{n:'ulica',   t:5,  e:.5, fill:'#2b2831', ok:1},
@@ -462,9 +476,9 @@ const TERR={
  W:{n:'woda',    fill:'#10202e', ok:0},
  H:{n:'budynki', fill:'#0f0e12', ok:0},
 };
-const PLACES={lawka:[12,7],sklep:[12,6],rynek:[11,3],michal:[11,2],duch:[9,2],kazimierz:[13,2],pkp:[6,5],letnisko:[6,7],okis:[15,4],dobre:[16,2],biezdruchowo:[8,1],skansen:[23,3],zlotniczki:[4,2],wronczyn:[2,1],steszewko:[0,0],szuwarek:[2,2],czapka:[4,1]};
-const SHORT={lawka:'Ławka',sklep:'Sklep',rynek:'Rynek',michal:'Michał',duch:'Duch',kazimierz:'Pomnik',pkp:'PKP',letnisko:'Letn.',okis:'OKiS',dobre:'Dobre',biezdruchowo:'Biezdr.',skansen:'Skansen',zlotniczki:'Złotn.',wronczyn:'Wron.',steszewko:'Stęsz.',szuwarek:'Kajaki',czapka:'Czapka'};
-const ICON={lawka:'🏠',sklep:'🏪',rynek:'⛲',michal:'⛪',duch:'⛪',kazimierz:'🗿',pkp:'🚉',letnisko:'🚏',okis:'🏟',dobre:'🎣',biezdruchowo:'🏖',skansen:'🏰',zlotniczki:'⛺',wronczyn:'🏫',steszewko:'🌲',szuwarek:'🛶',czapka:'🧢'};
+const PLACES={lawka:[24,7],sklep:[24,6],rynek:[23,3],michal:[23,2],duch:[21,2],kazimierz:[25,2],pkp:[18,5],letnisko:[18,7],okis:[27,4],dobre:[28,2],biezdruchowo:[20,1],skansen:[35,3],zlotniczki:[14,5],wronczyn:[8,3],steszewko:[1,0],szuwarek:[13,6],czapka:[15,5],maciejowa:[15,4]};
+const SHORT={lawka:'Ławka',sklep:'Sklep',rynek:'Rynek',michal:'Michał',duch:'Duch',kazimierz:'Pomnik',pkp:'PKP',letnisko:'Letn.',okis:'OKiS',dobre:'Dobre',biezdruchowo:'Biezdr.',skansen:'Skansen',zlotniczki:'Złotn.',wronczyn:'Wron.',steszewko:'Stęsz.',szuwarek:'Kajaki',czapka:'Czapka',maciejowa:'Chata'};
+const ICON={lawka:'🏠',sklep:'🏪',rynek:'⛲',michal:'⛪',duch:'⛪',kazimierz:'🗿',pkp:'🚉',letnisko:'🚏',okis:'🏟',dobre:'🎣',biezdruchowo:'🏖',skansen:'🏰',zlotniczki:'⛺',wronczyn:'🏫',steszewko:'🌲',szuwarek:'🛶',czapka:'🧢',maciejowa:'🛖'};
 const PLACE_AT={};
 LOCS.forEach(l=>{ [l.c,l.r]=PLACES[l.id]; PLACE_AT[l.c+','+l.r]=l.id; });
 function walkable(c,r){return c>=0&&r>=0&&c<COLS&&r<ROWS&&!!TERR[GRID[r][c]].ok}
@@ -482,7 +496,7 @@ function findPath(c0,r0,c1,r1){
     if(u<0||u===key(c1,r1))break; done[u]=true;
     const uc=u%COLS, ur=(u/COLS)|0;
     [[1,0],[-1,0],[0,1],[0,-1]].forEach(([dc,dr])=>{
-      const c=uc+dc, r=ur+dr; if(!walkable(c,r))return;
+      const c=uc+dc, r=ur+dr; if(!walkable(c,r)||screenOf(c)!==screenOf(uc))return;
       const T=TERR[GRID[r][c]], k=key(c,r), w=T.e+T.t*0.001;
       if(dist[u]+w<dist[k]){dist[k]=dist[u]+w;prev[k]=u}
     });
@@ -495,7 +509,7 @@ function newState(inf){
   const pools={};
   ALL.forEach(l=>pools[l.id]={p:Math.round(l.p+rnd(0,2)), g:Math.round(l.g+rnd(0,2)), searched:0});
   const gear=loadGear();
-  return {inf:!!inf, day:1, goals:{}, live:false, sleeping:false, t:7*60, at:'lawka', cash:0, hp:80, bagP:0, bagG:0, pos:{c:PLACES.lawka[0],r:PLACES.lawka[1]}, acc:0, faints:0, cap:BASE_CAP+Object.keys(BAGS).reduce((c,k)=>c+(gear.has[k]?BAGS[k].cap:0),0)+(gear.ride?RIDES[gear.ride].cap:0), has:gear.has, ride:gear.ride, kit:loadKit(), kitLost:false, pools,
+  return {v:2, inf:!!inf, day:1, goals:{}, live:false, sleeping:false, t:7*60, at:'lawka', cash:0, hp:80, bagP:0, bagG:0, pos:{c:PLACES.lawka[0],r:PLACES.lawka[1]}, acc:0, faints:0, cap:BASE_CAP+Object.keys(BAGS).reduce((c,k)=>c+(gear.has[k]?BAGS[k].cap:0),0)+(gear.ride?RIDES[gear.ride].cap:0), has:gear.has, ride:gear.ride, kit:loadKit(), kitLost:false, pools,
     totalP:0,totalG:0, searches:0, walked:0, over:false, log:[]};
 }
 function rnd(a,b){return a+Math.random()*(b-a)}
@@ -577,8 +591,8 @@ function buy(item){
     if(S.cash<pr)return log(`Brakuje na: ${r.n.toLowerCase()}.`,'bad');
     S.cash-=pr; S.ride=item; saveGear(); recalcCap(); passTime(10);
     sfx('buy'); log(`Kupujesz: ${r.n.toLowerCase()}. Pojemność ${S.cap}.`,'good'); }
-  if(FOOD[item]&&S.at==='czapka'){ const j=FOOD[item]; if(S.cash<j.price)return log(`Brakuje na: ${j.n.toLowerCase()}.`,'bad');
-    S.cash-=j.price; S.hp=Math.min(100,S.hp+j.hp); passTime(j.min); sfx('eat'); log(`${j.n} z Czapki. +${j.hp} sił`,'good'); }
+  if(MENU[S.at]&&MENU[S.at][item]){ const j=MENU[S.at][item]; if(S.cash<j.price)return log(`Brakuje na: ${j.n.toLowerCase()}.`,'bad');
+    S.cash-=j.price; S.hp=Math.min(100,S.hp+j.hp); passTime(j.min); sfx('eat'); log(`${j.n}${S.at==='czapka'?' z Czapki':' w Maciejowej Chacie'}. +${j.hp} sił`,'good'); }
   if(item==='piwo'){ if(S.cash<4)return log('Brakuje.','bad'); S.cash-=4; S.hp=Math.min(100,S.hp+35); S.bagG++; passTime(15); sfx('drink'); log('Piwo na ławce przed sklepem. +35 sił i jedna butelka więcej do zwrotu.','good'); }
   render();
 }
@@ -733,6 +747,7 @@ function cityFor(id,t){
     steszewko:()=>`${[...Array(10)].map((_,i)=>`<path d="M${i*62-5} 260L${i*62+20} ${110+(i%3)*22}L${i*62+45} 260z" fill="#090d0a"/>`).join('')}<path d="M240 260v-50l55-35 55 35v50z" fill="#16141a"/>${win(285,225)}`,
     szuwarek:()=>`<rect x="0" y="220" width="600" height="40" fill="#101820"/><path d="M120 232q80 22 160 0zM330 244q70 20 140 0z" fill="#0d0c10"/>${[...Array(12)].map((_,i)=>`<rect x="${i*11+10}" y="${190+(i%3)*9}" width="2" height="40" fill="#0d0c10"/>`).join('')}`,
     czapka:()=>`<path d="M150 160h210v80H150zM360 185h50l30 30v25h-80z" fill="#0d0c10"/><circle cx="200" cy="244" r="15" fill="#16141a"/><circle cx="390" cy="244" r="15" fill="#16141a"/><rect x="185" y="180" width="130" height="30" fill="${night?'#e8b45a':'#2a2530'}" opacity=".8"/>`,
+    maciejowa:()=>`<path d="M160 260v-80h280v80zM140 185l160-80 160 80z" fill="#0d0c10"/>${win(200,200)}${win(270,200)}${win(370,200)}<rect x="385" y="115" width="18" height="40" fill="#0d0c10"/>`,
     skansen:()=>`${[...Array(8)].map((_,i)=>`<path d="M${40+i*70} 260v-${30+(i%3)*12}l20 -15 20 15v${30+(i%3)*12}z" fill="#0d0c10"/>`).join('')}<path d="M0 230c150-40 400-40 600 0v30H0z" fill="#0d0c10"/>`,
   };
   b=(sil[id]||sil.lawka)();
@@ -768,7 +783,7 @@ function render(){
         ${Object.keys(BAGS).filter(k=>!S.has[k]).map(k=>`<button class="btn" onclick="buy('${k}')" ${o&&S.cash>=BAGS[k].price?'':'disabled'}><b>${BAGS[k].ic} ${BAGS[k].n}</b><small>${zl(BAGS[k].price)} · +${BAGS[k].cap} miejsca</small></button>`).join('')}
         ${ridesOffered().map(k=>`<button class="btn" onclick="buy('${k}')" ${o&&S.cash>=ridePrice(k)?'':'disabled'}><b>${RIDES[k].ic} ${RIDES[k].n}</b><small>${zl(ridePrice(k))}${S.ride&&k==='rowerwozek'?' (dopłata)':''} · +${RIDES[k].cap} miejsca · ${RIDES[k].note}</small></button>`).join('')}`;
   }
-  if(l.id==='czapka') a+=Object.keys(FOOD).map(k=>`<button class="btn" onclick="buy('${k}')" ${S.cash>=FOOD[k].price?'':'disabled'}><b>${FOOD[k].ic} ${FOOD[k].n}</b><small>${zl(FOOD[k].price)} · +${FOOD[k].hp} sił</small></button>`).join('');
+  const m=MENU[l.id]; if(m) a+=Object.keys(m).map(k=>`<button class="btn" onclick="buy('${k}')" ${S.cash>=m[k].price?'':'disabled'}><b>${m[k].ic} ${m[k].n}</b><small>${zl(m[k].price)} · +${m[k].hp} sił</small></button>`).join('');
   if(l.sleep){
     const kn=S.kit.p+S.kit.g;
     a+=`<button class="btn" onclick="stash()" ${(S.bagP+S.bagG)&&kn<KIT_CAP?'':'disabled'}><b>📦 Przykitraj butelki</b><small>5 min · kitrunek ${kn}/${KIT_CAP}</small></button>
@@ -804,8 +819,9 @@ function drawBoard(){
   const onPath={}, cum={}; let acc=0;
   if(SEL) SEL.path.forEach(([c,r])=>{acc+=stepCost(c,r).e; onPath[c+','+r]=1; cum[c+','+r]=acc;});
   let o='';
-  for(let r=0;r<ROWS;r++) for(let c=0;c<COLS;c++){
-    const ch=GRID[r][c], T=TERR[ch], x=OX+c*TS, y=OY+r*TS, k=c+','+r, id=PLACE_AT[k], w=TS-2;
+  const scr=screenOf(S.pos.c), c0=scr*SW;
+  for(let r=0;r<ROWS;r++) for(let c=c0;c<c0+SW;c++){
+    const ch=GRID[r][c], T=TERR[ch], x=OX+(c-c0)*TS, y=OY+r*TS, k=c+','+r, id=PLACE_AT[k], w=TS-2;
     o+=`<g class="tile${T.ok?' ok':''}" onclick="tapTile(${c},${r})"><rect x="${x}" y="${y}" width="${w}" height="${w}" rx="4" fill="${T.fill}"/>`;
     if(ch==='H') o+=`<path d="M${x+9} ${y+w-8}V${y+20}L${x+w/2} ${y+9}L${x+w-9} ${y+20}V${y+w-8}z" fill="#1c1a21"/>`;
     if(ch==='W') o+=`<path d="M${x+6} ${y+16}q8 -6 16 0t16 0M${x+6} ${y+30}q8 -6 16 0t16 0" stroke="#1d3a52" fill="none" stroke-width="2"/>`;
@@ -825,7 +841,12 @@ function drawBoard(){
     if(SEL&&SEL.c===c&&SEL.r===r) o+=`<rect x="${x}" y="${y}" width="${w}" height="${w}" rx="4" fill="none" stroke="#ffcf7a" stroke-width="2.5"/>`;
     o+=`</g>`;
   }
-  const px=OX+S.pos.c*TS+(TS-2)/2, py=OY+S.pos.r*TS+(TS-2)/2;
+  /* strzałka na drugi ekran: z miasta w lewo, ze wsi w prawo */
+  const ax=scr?-42:OX+SW*TS, ay=OY+(scr?EXIT[1]:PLACES.zlotniczki[1])*TS-TS;
+  o+=`<g class="tile ok" onclick="tapArrow()"><rect x="${ax}" y="${ay}" width="38" height="${TS*3-2}" rx="6" fill="#2b2831" stroke="#e8a33d" stroke-width="${SEL&&SEL.cross?3:1.5}"/>
+    <text x="${ax+19}" y="${ay+TS*1.5+8}" text-anchor="middle" font-size="26" fill="#ffcf7a">${scr?'◀':'▶'}</text>
+    <text class="pl" x="${ax+19}" y="${ay+TS*3-10}">${scr?'Wsie':'Miasto'}</text></g>`;
+  const px=OX+(S.pos.c-c0)*TS+(TS-2)/2, py=OY+S.pos.r*TS+(TS-2)/2;
   o+=`<g pointer-events="none"><circle cx="${px}" cy="${py}" r="10" fill="#e8a33d" stroke="#fff" stroke-width="2"/><text x="${px}" y="${py+4}" text-anchor="middle" font-size="11" font-weight="bold" fill="#000">Ty</text></g>`;
   document.getElementById('mapsvg').innerHTML=o;
 }
@@ -840,6 +861,34 @@ function tapTile(c,r){
   if(SEL&&SEL.c===c&&SEL.r===r){confirmWalk();return}
   SEL=planTo(c,r); drawBoard(); updateBar();
 }
+/* przejście: Pobiedziska <-> Złotniczki; ze wsi najpierw dojście do Złotniczek */
+const EXIT=[SW,3];
+function crossCost(){
+  const bike=S.ride==='rower'||S.ride==='rowerwozek';
+  return {t:own('auto')?10:bike?30:60, e:6*rideE()*(own('buty')?0.85:1)};
+}
+function tapArrow(){
+  if(WALKING||S.over)return;
+  if(SEL&&SEL.cross){confirmWalk();return}
+  const q=crossCost(), back=!screenOf(S.pos.c);
+  const lead=back?planTo(...PLACES.zlotniczki):null;
+  SEL={cross:true, path:lead?lead.path:[], t:q.t+(lead?lead.t:0), e:q.e+(lead?lead.e:0)};
+  drawBoard(); updateBar();
+}
+function cross(){
+  if(S.over)return;
+  const toTown=!screenOf(S.pos.c), q=crossCost(), f0=S.faints||0;
+  S.hp-=q.e;
+  if(S.hp<=0){faint()}
+  else{
+    S.walked+=q.t; passTime(q.t);
+    if(!S.over&&(S.faints||0)===f0){
+      const [c,r]=toTown?EXIT:PLACES.zlotniczki; S.pos={c,r}; S.at=atFor(c,r);
+      log(toTown?'Jesteś z powrotem w Pobiedziskach.':`Docierasz: ${L[S.at].name}.`);
+    }
+  }
+  render(); if(document.getElementById('map').classList.contains('on')){updateBar();drawBoard();}
+}
 function updateBar(){
   const info=document.getElementById('mapinfo'), go=document.getElementById('mapgo');
   if(!SEL){
@@ -848,16 +897,21 @@ function updateBar(){
     return;
   }
   const t=Math.round(SEL.t), drain=(SEL.t/5)*(isNight(S.t)?0.5:0.3), total=SEL.e+drain, after=Math.round(S.hp-total);
-  const id=PLACE_AT[SEL.c+','+SEL.r], l=id?L[id]:null, arr=S.t+SEL.t;
+  const id=SEL.cross?null:PLACE_AT[SEL.c+','+SEL.r], l=id?L[id]:null, arr=S.t+SEL.t;
   let warn='';
   if(total>=S.hp) warn+=' <span style="color:var(--blood)">⚠ zemdlejesz po drodze</span>';
   if(l&&l.open&&!isOpen(l,arr)) warn+=' <span style="color:var(--blood)">⚠ będzie zamknięte</span>';
   if(arr>=END) warn+=' <span style="color:var(--blood)">⚠ nie zdążysz przed północą</span>';
-  info.innerHTML=`<b style="color:var(--sodium2)">${l?l.name:TERR[GRID[SEL.r][SEL.c]].n}</b> · ${SEL.path.length} pól · ${t} min · ruch ⚡${fE(SEL.e)}<br>Siły: ${Math.round(S.hp)} → ${Math.max(0,after)} (z upływem czasu) · przyjdziesz o ${fmt(arr)}${warn}`;
+  info.innerHTML=`<b style="color:var(--sodium2)">${SEL.cross?(screenOf(S.pos.c)?'Do Złotniczek':'Do Pobiedzisk'):l?l.name:TERR[GRID[SEL.r][SEL.c]].n}</b>${SEL.cross?'':` · ${SEL.path.length} pól`} · ${t} min · ruch ⚡${fE(SEL.e)}<br>Siły: ${Math.round(S.hp)} → ${Math.max(0,after)} (z upływem czasu) · przyjdziesz o ${fmt(arr)}${warn}`;
   go.style.display='';
 }
-function confirmWalk(){ if(!SEL)return; const p=SEL.path; SEL=null; walkPath(p,true); }
-function walkPath(path,closeMap){
+function confirmWalk(){
+  if(!SEL)return; const p=SEL.path, x=SEL.cross; SEL=null;
+  if(!x)return walkPath(p,true);
+  if(!p.length)return cross();
+  walkPath(p,false,cross);
+}
+function walkPath(path,closeMap,then){
   if(WALKING||S.over||!path.length)return;
   WALKING=true; const f0=S.faints||0; let i=0, wasAt=S.at;
   const mapOpen=()=>document.getElementById('map').classList.contains('on');
@@ -882,12 +936,13 @@ function walkPath(path,closeMap){
     if(!S.over&&PLACE_AT[S.pos.c+','+S.pos.r]&&S.at!==wasAt){log(`Docierasz: ${L[S.at].name}.`);}
     if(closeMap)toggleMap(false);
     render(); if(mapOpen()){updateBar();drawBoard();}
+    if(then&&i>=path.length&&S.pos.c===path[i-1][0]&&S.pos.r===path[i-1][1]&&(S.faints||0)===f0)then();
   }
 }
 addEventListener('keydown',e=>{
   const d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0]}[e.key];
   if(!d||WALKING||!S||S.over||document.querySelector('.ov.on'))return;
-  const c=S.pos.c+d[0], r=S.pos.r+d[1]; if(!walkable(c,r))return;
+  const c=S.pos.c+d[0], r=S.pos.r+d[1]; if(!walkable(c,r)||screenOf(c)!==screenOf(S.pos.c))return;
   e.preventDefault(); SEL=null; walkPath([[c,r]],false);
 });
 /* pierwsze stuknięcie pyta, drugie kasuje */
@@ -908,7 +963,7 @@ function startGame(inf){
   if(!seen)showTut();
 }
 /* ten sam numer co WERSJA w sw.js */
-document.getElementById('ver').textContent='v22';
+document.getElementById('ver').textContent='v23';
 S=newState(); render(); soundIcon(); drawMenu();
 addEventListener('pagehide',saveGame);
 </script>

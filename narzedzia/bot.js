@@ -46,6 +46,7 @@ function bot(strategiaSprzetu) {
       if(S.t>=22*60&&n) { goFull('lawka'); stash(); }
       let best=null,bs=-1;
       for(const l of LOCS){
+        if(screenOf(PLACES[l.id][0])!==screenOf(S.pos.c))continue; // bot nie chodzi na wsie
         if(l.open&&!isOpen(l,S.t+cost(l.id).t))continue;
         const pl=S.pools[l.id], luck=Math.max(.15,.85-pl.searched*.3);
         const ev=luck*(pl.p*PLASTIC+pl.g*GLASS), q=cost(l.id);
