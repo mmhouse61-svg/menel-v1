@@ -95,7 +95,7 @@ button{font:inherit;color:inherit}
 .ov p{color:var(--txt);line-height:1.45;font-size:14px;margin:6px 0}
 .ov .big{font-size:34px;color:var(--sodium2)}
 .ov .reset{margin-left:8px}
-.ov .reset b{color:var(--dim)}
+.ov .reset b,.btn.reset b{color:var(--dim)}
 #intro.ov .btn{margin-top:6px;padding:8px 18px}
 .ov .btn{display:inline-block;text-align:center;margin-top:12px;padding:12px 26px}
 #rotate{z-index:20}
@@ -133,9 +133,7 @@ button{font:inherit;color:inherit}
     <span class="st">Siły <span class="bar"><i id="hp"></i></span></span>
     <span class="sp"></span>
     <span class="st rec" style="color:var(--dim)">rekord: <b id="best">0,00 zł</b></span>
-    <button class="hb" onclick="openMenu()" aria-label="Zapisz i menu">💾</button>
-    <button class="hb" id="snd" onclick="toggleSound()" aria-label="Dźwięk">🔊</button>
-    <button class="hb" onclick="showTut()" aria-label="Pomoc">?</button>
+    <button class="hb" onclick="showBurger()" aria-label="Menu">☰</button>
   </div>
   <div id="main">
     <div id="scene">
@@ -168,7 +166,6 @@ button{font:inherit;color:inherit}
   <button class="btn" id="continf" onclick="loadGame('inf')" style="display:none"><b>▶ Wczytaj ♾</b><small></small></button>
   <br><button class="btn" onclick="newGame(this,'day')"><b>☀ Jeden dzień</b><small>do północy, na rekord</small></button>
   <button class="btn" onclick="newGame(this,'inf')"><b>♾ Bez końca</b><small>zbierasz na auto i kawalerkę</small></button><br>
-  <button class="btn reset" onclick="resetAll(this)"><b>Zacznij od zera</b><small>kasuje zapisy, sprzęt, kitrunek i rekord</small></button>
 </div></div>
 
 <div class="ov" id="tut"><div class="box bubble">
@@ -194,6 +191,15 @@ button{font:inherit;color:inherit}
   <p id="goalcash"></p>
   <div id="goallist"></div>
   <button class="btn" onclick="closeGoals()"><b>Wróć</b></button>
+</div></div>
+
+<div class="ov" id="burger"><div class="box">
+  <h2>MENU</h2>
+  <button class="btn" onclick="openMenu()"><b>💾 Zapisz i wyjdź</b><small>do ekranu startowego</small></button>
+  <button class="btn" onclick="toggleSound()"><b id="snd">🔊 Dźwięk</b><small>włącz / wyłącz</small></button>
+  <button class="btn" onclick="closeBurger();showTut()"><b>? Pomoc</b><small>jak grać</small></button>
+  <button class="btn reset" onclick="resetAll(this)"><b>Zacznij od zera</b><small>kasuje zapisy, sprzęt, kitrunek i rekord</small></button>
+  <br><button class="btn" onclick="closeBurger()"><b>Wróć do gry</b></button>
 </div></div>
 
 <div class="ov" id="rotate"><div class="box"><h2>↻</h2><p>Obróć telefon poziomo.</p></div></div>
@@ -293,7 +299,7 @@ function sfx(name){
     });
   }catch(e){}
 }
-function soundIcon(){ document.getElementById('snd').textContent=MUTE?'🔇':'🔊'; }
+function soundIcon(){ document.getElementById('snd').textContent=MUTE?'🔇 Dźwięk':'🔊 Dźwięk'; }
 function toggleSound(){ MUTE=!MUTE; try{localStorage.setItem('menel_mute',MUTE?'1':'0')}catch(e){} soundIcon(); sfx('buy'); }
 
 /* ===== SAMOUCZEK (raz, potem pod „?”) ===== */
@@ -369,13 +375,15 @@ function loadGame(m){
   S=Object.assign(fresh,z,{pools:Object.assign(fresh.pools,z.pools), has:fresh.has, ride:fresh.ride, kit:fresh.kit, sleeping:false, live:true, over:false});
   recalcCap(); closeOverlays(); log('Wczytano zapis.'); render();
 }
-function closeOverlays(){ ['intro','end','goals','tut'].forEach(i=>document.getElementById(i).classList.remove('on')); }
+function closeOverlays(){ ['intro','end','goals','tut','burger'].forEach(i=>document.getElementById(i).classList.remove('on')); }
 function drawMenu(){
   const d=readSave('day'), i=readSave('inf'), c=(id,z,txt)=>{const b=document.getElementById(id); b.style.display=z?'':'none'; if(z)b.querySelector('small').textContent=txt};
   c('contday',d,d?`${fmtDay(d.t)} · ${zl(d.cash)}`:'');
   c('continf',i,i?`dzień ${Math.floor(i.t/END)+1} · ${zl(i.cash)}`:'');
 }
 const fmtDay=t=>String(Math.floor(t/60)%24).padStart(2,'0')+':'+String(t%60|0).padStart(2,'0');
+function showBurger(){ if(!WALKING)document.getElementById('burger').classList.add('on'); }
+function closeBurger(){ document.getElementById('burger').classList.remove('on'); }
 function openMenu(){
   if(WALKING)return;
   if(saveGame())log('💾 Gra zapisana.','good');
@@ -850,7 +858,7 @@ function startGame(inf){
   if(!seen)showTut();
 }
 /* ten sam numer co WERSJA w sw.js */
-document.getElementById('ver').textContent='v17';
+document.getElementById('ver').textContent='v18';
 S=newState(); render(); soundIcon(); drawMenu();
 addEventListener('pagehide',saveGame);
 </script>

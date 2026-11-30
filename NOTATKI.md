@@ -7,10 +7,10 @@ Stan na 26.11.2026.
 - Prywatny podgląd (artefakt Claude): https://claude.ai/artifact/ASws1XGExkBbT2i19uRbNs
 - Hosting: GitHub Pages (workflow `.github/workflows/pages.yml` publikuje `public/`): https://mmhouse61-svg.github.io/menel-v1/
 - Cloudflare: odrzucone 24.11 (`wrangler.jsonc` zostaje w repo, nieużywany).
-- PWA: `public/manifest.json`, `sw.js` (przy każdej zmianie gry podbij `WERSJA`, teraz v17; ten sam numer w `index.html`, widoczny w pasku), ikony.
+- PWA: `public/manifest.json`, `sw.js` (przy każdej zmianie gry podbij `WERSJA`, teraz v18; ten sam numer w `index.html`, widoczny w pasku), ikony.
 
 ## Tryb „Bez końca” i zapis (30.11, v17)
-- Menu (przycisk 💾 w pasku zapisuje i otwiera): „Jeden dzień” (jak dotąd, do północy, rekord) albo „Bez końca”.
+- Menu (☰ w pasku: zapisz i wyjdź, dźwięk, pomoc, zacznij od zera; ze startowego wybór): „Jeden dzień” (jak dotąd, do północy, rekord) albo „Bez końca”.
 - Bez końca: czas płynie dniami, kasa się zbiera, na ławce od 20:00 do 5:00 „Śpij do rana” (7:00). O północy 15% ryzyka kitrunku.
 - Cele (tylko Bez końca): ciepłe buty 40 zł (droga −15% sił), śpiwór 100 zł (sen i drzemka +), auto 600 zł (+40 miejsca, czas ×0,35, siły ×0,15), kawalerka 2000 zł (pełne siły po śnie). Ceny na oko, niesprawdzone graniem.
 - Zapis automatyczny po każdej akcji, osobny dla każdego trybu (`menel_save_day`, `menel_save_inf`). Sprzęt i kitrunek wspólne dla trybów.
