@@ -226,10 +226,10 @@ const LOCS = [
   desc:'Jezioro Jerzyńskie, łowisko Jerzyn, pole namiotowe. Po biwakach zostaje szkło.',
   p:2, g:3.5, peak:[12,20]},
  {id:'szuwarek', name:'Kajaki Szuwarek', real:true,
-  desc:'Kajaki w Złotniczkach. Po spływach w koszach i trzcinach zostają butelki.',
+  desc:'Wypożyczalnia kajaków w Złotniczkach. Po spływach w koszach i trzcinach zostają butelki.',
   p:3, g:2, peak:[11,18]},
  {id:'czapka', name:'Czapka by Mcwik', real:true,
-  desc:'Miejscówka w Złotniczkach. Posiedzieli, wypili, coś zostało.',
+  desc:'Food truck w Złotniczkach. Ludzie jedzą, popijają i zostawiają butelki.',
   p:2, g:2.5, peak:[17,23]},
  {id:'wronczyn', name:'Wronczyn', real:true,
   desc:'Kościół św. Stanisława, szkoła, sklep spożywczy i dwa Jeziora Wronczyńskie na skraju Puszczy Zielonki.',
@@ -569,7 +569,7 @@ function cityFor(id,t){
     wronczyn:()=>`<rect x="60" y="170" width="200" height="90" fill="#0d0c10"/>${win(90,195)}${win(150,195)}${win(210,195)}<path d="M330 260V150l60-40 60 40v110zM375 115V60l15-25 15 25v55z" fill="#0d0c10"/>`,
     steszewko:()=>`${[...Array(10)].map((_,i)=>`<path d="M${i*62-5} 260L${i*62+20} ${110+(i%3)*22}L${i*62+45} 260z" fill="#090d0a"/>`).join('')}<path d="M240 260v-50l55-35 55 35v50z" fill="#16141a"/>${win(285,225)}`,
     szuwarek:()=>`<rect x="0" y="220" width="600" height="40" fill="#101820"/><path d="M120 232q80 22 160 0zM330 244q70 20 140 0z" fill="#0d0c10"/>${[...Array(12)].map((_,i)=>`<rect x="${i*11+10}" y="${190+(i%3)*9}" width="2" height="40" fill="#0d0c10"/>`).join('')}`,
-    czapka:()=>`<rect x="150" y="170" width="220" height="90" fill="#0d0c10"/><path d="M140 170l120-45 120 45z" fill="#0d0c10"/>${win(180,200)}${win(320,200)}`,
+    czapka:()=>`<path d="M150 160h210v80H150zM360 185h50l30 30v25h-80z" fill="#0d0c10"/><circle cx="200" cy="244" r="15" fill="#16141a"/><circle cx="390" cy="244" r="15" fill="#16141a"/><rect x="185" y="180" width="130" height="30" fill="${night?'#e8b45a':'#2a2530'}" opacity=".8"/>`,
     skansen:()=>`${[...Array(8)].map((_,i)=>`<path d="M${40+i*70} 260v-${30+(i%3)*12}l20 -15 20 15v${30+(i%3)*12}z" fill="#0d0c10"/>`).join('')}<path d="M0 230c150-40 400-40 600 0v30H0z" fill="#0d0c10"/>`,
   };
   b=(sil[id]||sil.lawka)();
@@ -739,7 +739,7 @@ function startGame(){
   if(!seen)showTut();
 }
 /* ten sam numer co WERSJA w sw.js */
-document.getElementById('ver').textContent='v14';
+document.getElementById('ver').textContent='v15';
 S=newState(); render(); soundIcon();
 </script>
 <script>if ('serviceWorker' in navigator) {   // PWA: działa offline po pierwszym wejściu
