@@ -61,4 +61,5 @@ Wymyślone: „Ławka pod blokiem” (start), „Sklep z punktem zwrotu” (godz
 - v26: sezony z prawdziwej daty, tylko jeziora (Dobre, Biezdruchowo, Złotniczki, Szuwarek, Eco): VI–VIII ×1,5, XI–III ×0,5, reszta ×1.
 - v27: pogoda losowana na dzień gry: deszcz 25% (butelki ×0,6, siły ×1,25), upał 20% tylko V–IX (butelki ×1,4, siły ×1,35). Liczby na oko.
 - v28: zlecenia (popup): Zbychu na Letnisku (8 szklanych → 11 zł), starsza pani na Rynku (zakupy ze sklepu w 4 h → 5 zł, +30 sił), Pan z działki przy OKiS (klucz znad Biezdruchowa → 10 zł). Naraz jedno, postać raz dziennie. Kwoty na oko.
-- v29: Poznań etap 1 (ekran 2, kolumny 36-53): Dworzec i Żabka 24 h. Odblokowanie: torba, worek, rower z wózkiem. Bilet 50 zł, gapa 30% złapania (mandat 100 zł, koniec w Pobiedziskach), 40 min jazdy.
+- v29: Poznań etap 1 (ekran 2, kolumny 36-53): Dworzec, Żabka 24 h i 4 miejsca w centrum (v30). Odblokowanie: torba, worek, rower z wózkiem. Bilet 50 zł, gapa 30% złapania (mandat 100 zł, koniec w Pobiedziskach), 40 min jazdy.
+- v30: dzielnice (ekrany 3-6): Wilda, Piątkowo, Jeżyce, Rataje, po 8 miejsc i Żabka (na Dworcu też 8 i Żabka) 6–23; przejście strzałką 30 min pieszo / 15 rower. Układ ulic i liczby butelek na oko.

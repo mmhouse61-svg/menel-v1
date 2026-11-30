@@ -289,6 +289,135 @@ const LOCS = [
  {id:'zabkap', name:'Żabka na Dworcu', real:true,
   desc:'Całodobowa Żabka. Zwrot butelek, bułka, hot dog i kawa o każdej porze.',
   p:2, g:1, peak:[18,24], shop:true, nogear:true, open:[0,24]},
+ {id:'zabkaw', name:'Żabka (Wilda)', real:true,
+  desc:'Żabka na dzielnicy. Zwrot butelek, bułka, hot dog i kawa. Czynna 6–23.',
+  p:2, g:1, peak:[18,23], shop:true, nogear:true, open:[6,23]},
+ {id:'wildarynek', name:'Rynek Wildecki', real:true,
+  desc:'Stragany od rana, po południu butelki przy ławkach.',
+  p:4, g:3, peak:[7,14]},
+ {id:'wildapark', name:'Park Jana Pawła II', real:true,
+  desc:'Trawniki nad Wartą, wieczorami dużo szkła.',
+  p:3, g:5, peak:[17,24]},
+ {id:'zabkapi', name:'Żabka (Piątkowo)', real:true,
+  desc:'Żabka na dzielnicy. Zwrot butelek, bułka, hot dog i kawa. Czynna 6–23.',
+  p:2, g:1, peak:[18,23], shop:true, nogear:true, open:[6,23]},
+ {id:'pst', name:'Pętla PST', real:true,
+  desc:'Przesiadki i kosze przy peronach.',
+  p:5, g:2, peak:[6,10]},
+ {id:'bloki', name:'Blokowisko', real:true,
+  desc:'Śmietniki między blokami z wielkiej płyty.',
+  p:4, g:4, peak:[16,23]},
+ {id:'zabkaj', name:'Żabka (Jeżyce)', real:true,
+  desc:'Żabka na dzielnicy. Zwrot butelek, bułka, hot dog i kawa. Czynna 6–23.',
+  p:2, g:1, peak:[18,23], shop:true, nogear:true, open:[6,23]},
+ {id:'jezrynek', name:'Rynek Jeżycki', real:true,
+  desc:'Targ i knajpki dookoła.',
+  p:4, g:3, peak:[8,15]},
+ {id:'zoo', name:'Stare Zoo', real:true,
+  desc:'Rodziny z dziećmi zostawiają mnóstwo plastiku.',
+  p:6, g:1, peak:[11,17]},
+ {id:'zabkara', name:'Żabka (Rataje)', real:true,
+  desc:'Żabka na dzielnicy. Zwrot butelek, bułka, hot dog i kawa. Czynna 6–23.',
+  p:2, g:1, peak:[18,23], shop:true, nogear:true, open:[6,23]},
+ {id:'malta', name:'Jezioro Maltańskie', real:true,
+  desc:'Spacerowicze, regaty i kosze nad wodą.',
+  p:5, g:4, peak:[12,20]},
+ {id:'posnania', name:'Posnania', real:true,
+  desc:'Wielka galeria, kosze przy wejściach.',
+  p:6, g:2, peak:[14,21]},
+ {id:'cegielski', name:'Zakłady Cegielskiego', real:true,
+  desc:'Po zmianie robotnicy zostawiają szkło przy bramie.',
+  p:2, g:6, peak:[14,18]},
+ {id:'debina', name:'Łęgi Dębińskie', real:true,
+  desc:'Ogniska nad Wartą, butelki w trawie.',
+  p:3, g:5, peak:[18,24]},
+ {id:'wieza', name:'Wieża na Piątkowie', real:true,
+  desc:'Spacerowicze pod masztem, w krzakach sporo puszek.',
+  p:3, g:3, peak:[16,21]},
+ {id:'morasko', name:'Kampus Morasko', real:true,
+  desc:'Studenci i ich butelki po wykładach.',
+  p:5, g:5, peak:[15,23]},
+ {id:'rusalka', name:'Jezioro Rusałka', real:true,
+  desc:'Plażowicze i biegacze, kosze przy wodzie.',
+  p:5, g:4, peak:[12,20]},
+ {id:'teatr', name:'Teatr Nowy', real:true,
+  desc:'Po spektaklu kilka butelek przy wejściu.',
+  p:3, g:3, peak:[20,24]},
+ {id:'termy', name:'Termy Maltańskie', real:true,
+  desc:'Po basenie każdy wyrzuca butelkę po wodzie.',
+  p:7, g:1, peak:[10,20]},
+ {id:'politechnika', name:'Politechnika (Piotrowo)', real:true,
+  desc:'Kampus nad Wartą, w piątki dużo szkła.',
+  p:3, g:6, peak:[17,24]},
+ {id:'staryrynek', name:'Stary Rynek', real:true,
+  desc:'Koziołki w południe, ogródki do nocy i pełno szkła.',
+  p:5, g:6, peak:[18,24]},
+ {id:'browar', name:'Stary Browar', real:true,
+  desc:'Galeria i park, kosze pełne plastiku.',
+  p:6, g:2, peak:[13,20]},
+ {id:'zamek', name:'Zamek Cesarski', real:true,
+  desc:'Przed koncertami ludzie siedzą na schodach z butelkami.',
+  p:3, g:4, peak:[18,23]},
+ {id:'wolnosci', name:'Plac Wolności', real:true,
+  desc:'Fontanna, ławki i spotkania po pracy.',
+  p:4, g:4, peak:[16,22]},
+ {id:'okraglak', name:'Okrąglak', real:true,
+  desc:'Okrąglak. Ludzie coś tu zostawiają, warto zajrzeć do koszy.',
+  p:6, g:2, peak:[12,20]},
+ {id:'tumski', name:'Ostrów Tumski', real:true,
+  desc:'Ostrów Tumski. Ludzie coś tu zostawiają, warto zajrzeć do koszy.',
+  p:2, g:4, peak:[12,20]},
+ {id:'cytadela', name:'Park Cytadela', real:true,
+  desc:'Park Cytadela. Ludzie coś tu zostawiają, warto zajrzeć do koszy.',
+  p:3, g:5, peak:[12,20]},
+ {id:'szyca', name:'Stadion Szyca', real:true,
+  desc:'Stadion Szyca. Ludzie coś tu zostawiają, warto zajrzeć do koszy.',
+  p:2, g:5, peak:[12,20]},
+ {id:'wartostrada', name:'Wartostrada', real:true,
+  desc:'Wartostrada. Ludzie coś tu zostawiają, warto zajrzeć do koszy.',
+  p:4, g:4, peak:[12,20]},
+ {id:'bema', name:'Giełda na Bema', real:true,
+  desc:'Giełda na Bema. Ludzie coś tu zostawiają, warto zajrzeć do koszy.',
+  p:3, g:5, peak:[12,20]},
+ {id:'hetmanska', name:'Wiadukt na Hetmańskiej', real:true,
+  desc:'Wiadukt na Hetmańskiej. Ludzie coś tu zostawiają, warto zajrzeć do koszy.',
+  p:1, g:5, peak:[12,20]},
+ {id:'batorego', name:'Osiedle Batorego', real:true,
+  desc:'Osiedle Batorego. Ludzie coś tu zostawiają, warto zajrzeć do koszy.',
+  p:4, g:4, peak:[12,20]},
+ {id:'sobieskiego', name:'Osiedle Sobieskiego', real:true,
+  desc:'Osiedle Sobieskiego. Ludzie coś tu zostawiają, warto zajrzeć do koszy.',
+  p:5, g:3, peak:[12,20]},
+ {id:'zurawiniec', name:'Rezerwat Żurawiniec', real:true,
+  desc:'Rezerwat Żurawiniec. Ludzie coś tu zostawiają, warto zajrzeć do koszy.',
+  p:1, g:5, peak:[12,20]},
+ {id:'fort', name:'Fort V', real:true,
+  desc:'Fort V. Ludzie coś tu zostawiają, warto zajrzeć do koszy.',
+  p:2, g:5, peak:[12,20]},
+ {id:'rialto', name:'Kino Rialto', real:true,
+  desc:'Kino Rialto. Ludzie coś tu zostawiają, warto zajrzeć do koszy.',
+  p:3, g:3, peak:[12,20]},
+ {id:'botanik', name:'Ogród Botaniczny', real:true,
+  desc:'Ogród Botaniczny. Ludzie coś tu zostawiają, warto zajrzeć do koszy.',
+  p:2, g:2, peak:[12,20]},
+ {id:'golecin', name:'Stadion na Golęcinie', real:true,
+  desc:'Stadion na Golęcinie. Ludzie coś tu zostawiają, warto zajrzeć do koszy.',
+  p:3, g:4, peak:[12,20]},
+ {id:'solacz', name:'Park Sołacki', real:true,
+  desc:'Park Sołacki. Ludzie coś tu zostawiają, warto zajrzeć do koszy.',
+  p:2, g:4, peak:[12,20]},
+ {id:'nowezoo', name:'Nowe Zoo', real:true,
+  desc:'Nowe Zoo. Ludzie coś tu zostawiają, warto zajrzeć do koszy.',
+  p:5, g:1, peak:[12,20]},
+ {id:'kopiec', name:'Kopiec Wolności', real:true,
+  desc:'Kopiec Wolności. Ludzie coś tu zostawiają, warto zajrzeć do koszy.',
+  p:2, g:4, peak:[12,20]},
+ {id:'rondorataje', name:'Rondo Rataje', real:true,
+  desc:'Rondo Rataje. Ludzie coś tu zostawiają, warto zajrzeć do koszy.',
+  p:4, g:3, peak:[12,20]},
+ {id:'parkrataje', name:'Park Rataje', real:true,
+  desc:'Park Rataje. Ludzie coś tu zostawiają, warto zajrzeć do koszy.',
+  p:3, g:4, peak:[12,20]},
 ];
 /* pola między miejscami: przeszukiwalne, ale ubogie */
 const TLOCS = [
@@ -404,8 +533,8 @@ const ZABKA={
   hotdog:{n:'Hot dog', ic:'🌭', price:6, hp:35, min:5},
   kawa:  {n:'Kawa',    ic:'☕', price:5, hp:20, min:5},
 };
-const MENU={czapka:FOOD, maciejowa:CHATA, ryj:ZAJAZD, zabkap:ZABKA};
-const WHERE={czapka:'z Czapki', maciejowa:'w Maciejowej Chacie', ryj:'w Zajeździe', zabkap:'z Żabki'};
+const MENU={czapka:FOOD, maciejowa:CHATA, ryj:ZAJAZD, zabkap:ZABKA, zabkaw:ZABKA, zabkapi:ZABKA, zabkaj:ZABKA, zabkara:ZABKA};
+const WHERE={czapka:'z Czapki', maciejowa:'w Maciejowej Chacie', ryj:'w Zajeździe', zabkap:'z Żabki', zabkaw:'z Żabki', zabkapi:'z Żabki', zabkaj:'z Żabki', zabkara:'z Żabki'};
 /* ===== CELE (tylko tryb bez końca, kasa się zbiera przez dni) ===== */
 const GOALS={
   buty:     {n:'Ciepłe buty',      ic:'🥾', price:40,   note:'droga męczy o 15% mniej'},
@@ -499,17 +628,17 @@ function ridePrice(id){ return RIDES[id].price-(S.ride&&id==='rowerwozek'?RIDES[
 function ridesOffered(){ return S.ride==='rowerwozek'?[]:S.ride?['rowerwozek']:Object.keys(RIDES); }
 /* ===== PLANSZA ===== */
 /* dwa ekrany po SW kolumn obok siebie: 0 = wsie (kolumny 0-17), 1 = Pobiedziska (18-35); między nimi tylko strzałka */
-const SW=18, COLS=54, ROWS=8;
-const screenOf=c=>c<SW?0:c<2*SW?1:2;   // 2 = Poznań, dojazd tylko pociągiem
+const SW=18, COLS=126, ROWS=8;
+const screenOf=c=>(c/SW)|0;   // 2 = Poznań Główny (dojazd pociągiem), 3-6 = dzielnice
 const GRID=[
-"FRRFFFFFFFFFFFFGGGFFFFRGGWWWGRGRGGGGHHRHHHHHRHHHHHRHHH",
-"FFRRRFFFFFFGGGGGGGFGGGGRGWWWRRGRGRRRRRRRRRRRRRRRRRRRRR",
-"FFFFRRRGGGGGGGGGGGFFGGGGRRGWRHRRRRGGHHRHHGGGRHHHHHRHGG",
-"FWWWWFRRRGGGGGGGGGRRRRGGGRRRRRRRHGFFRRRRRRRRRRRRRRRRRR",
-"FFWWWWFGRRRRGGGGGGGWWRGGRRRHRHRRGGGFHHRHHHHHRHHHHHRHHH",
-"FFFFFFFGWWWRRRRRGGRRRRRRRHRRRRWRRRRRRRRRRRRRRRRRRRRRRR",
-"FFFFFFFFWWWGGRGHGGGRGGGGRRHRHRGWRGGFGGRHHHRHHHRHHHRGGF",
-"FFFFFFFFFFFFWWGGGGFRRRRRRGGGRRGWRFFFGGRRRRRRRRRRRRRGFF"];
+"FRRFFFFFFFFFFFFGGGFFFFRGGWWWGRGRGGGGHHRHHHHHRHHHHHRHHHHHHRHHHHHRHHHHHRHHHHRHHHHHRHHHHHRHHHHHHRHHHHHRHHHHHRHHHHRHHHHHRHHHHHRHHH",
+"FFRRRFFFFFFGGGGGGGFGGGGRGWWWRRGRGRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+"FFFFRRRGGGGGGGGGGGFFGGGGRRGWRHRRRRGGHHRHHGGGRHHHHHRHGGGGHRHHHHHRGGGHHRHHHHRHHGGGRHHHHHRHGGGGHRHHHHHRGGGHHRHHHHRHHGGGRHHHHHRHGG",
+"FWWWWFRRRGGGGGGGGGRRRRGGGRRRRRRRHGFFRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+"FFWWWWFGRRRRGGGGGGGWWRGGRRRHRHRRGGGFHHRHHHHHRHHHHHRHHHHHHRHHHHHRHHHHHRHHHHRHHHHHRHHHHHRHHHHHHRHHHHHRHHHHHRHHHHRHHHHHRHHHHHRHHH",
+"FFFFFFFGWWWRRRRRGGRRRRRRRHRRRRWRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+"FFFFFFFFWWWGGRGHGGGRGGGGRRHRHRGWRGGFGGRHHHRHHHRHHHRGGFFGGRHHHRHHHRHHHRGGGGRHHHRHHHRHHHRGGFFGGRHHHRHHHRHHHRGGGGRHHHRHHHRHHHRGGF",
+"FFFFFFFFFFFFWWGGGGFRRRRRRGGGRRGWRFFFGGRRRRRRRRRRRRRGFFFFGRRRRRRRRRRRRRGGGGRRRRRRRRRRRRRGFFFFGRRRRRRRRRRRRRGGGGRRRRRRRRRRRRRGFF"];
 /* t = minut na pole, e = siły na pole (pieszo); ok = można wejść */
 const TERR={
  R:{n:'ulica',   t:5,  e:.5, fill:'#2b2831', ok:1},
@@ -518,9 +647,9 @@ const TERR={
  W:{n:'woda',    fill:'#10202e', ok:0},
  H:{n:'budynki', fill:'#0f0e12', ok:0},
 };
-const PLACES={lawka:[28,5],sklep:[27,5],rynek:[30,4],michal:[31,3],duch:[31,2],kazimierz:[29,3],pkp:[27,3],letnisko:[18,5],okis:[29,6],dobre:[32,6],biezdruchowo:[28,1],skansen:[21,4],zlotniczki:[14,5],wronczyn:[8,3],steszewko:[1,0],szuwarek:[13,6],czapka:[14,6],maciejowa:[15,4],kosciolw:[9,3],sklepw:[7,3],eco:[2,0],ryj:[4,2],dworzecp:[44,3],zabkap:[46,3]};
-const SHORT={lawka:'Ławka',sklep:'Sklep',rynek:'Rynek',michal:'Michał',duch:'Duch',kazimierz:'Pomnik',pkp:'PKP',letnisko:'Letn.',okis:'OKiS',dobre:'Dobre',biezdruchowo:'Biezdr.',skansen:'Skansen',zlotniczki:'Złotn.',wronczyn:'Wron.',steszewko:'Stęsz.',szuwarek:'Kajaki',czapka:'Czapka',maciejowa:'Chata',kosciolw:'Kościół',sklepw:'Sklep',eco:'Eco',ryj:'Ryj',dworzecp:'Dworzec',zabkap:'Żabka'};
-const ICON={lawka:'🏠',sklep:'🏪',rynek:'⛲',michal:'⛪',duch:'⛪',kazimierz:'🗿',pkp:'🚉',letnisko:'🚏',okis:'🏟',dobre:'🎣',biezdruchowo:'🏖',skansen:'🏰',zlotniczki:'⛺',wronczyn:'🏫',steszewko:'🌲',szuwarek:'🛶',czapka:'🧢',maciejowa:'🛖',kosciolw:'⛪',sklepw:'🏪',eco:'🏖',ryj:'🐷',dworzecp:'🚉',zabkap:'🐸'};
+const PLACES={lawka:[28,5],sklep:[27,5],rynek:[30,4],michal:[31,3],duch:[31,2],kazimierz:[29,3],pkp:[27,3],letnisko:[18,5],okis:[29,6],dobre:[32,6],biezdruchowo:[28,1],skansen:[21,4],zlotniczki:[14,5],wronczyn:[8,3],steszewko:[1,0],szuwarek:[13,6],czapka:[14,6],maciejowa:[15,4],kosciolw:[9,3],sklepw:[7,3],eco:[2,0],ryj:[4,2],dworzecp:[44,3],zabkap:[46,3],zabkaw:[63,3],wildarynek:[60,3],wildapark:[66,5],zabkapi:[81,3],pst:[77,1],bloki:[83,5],zabkaj:[99,3],jezrynek:[96,3],zoo:[102,1],zabkara:[117,3],malta:[114,5],posnania:[120,3],cegielski:[58,1],debina:[68,1],wieza:[85,1],morasko:[76,5],rusalka:[93,5],teatr:[105,5],termy:[112,1],politechnika:[121,1],staryrynek:[49,5],browar:[40,5],zamek:[40,1],wolnosci:[49,1],okraglak:[37,3],tumski:[52,3],cytadela:[43,7],szyca:[55,5],wartostrada:[58,7],bema:[69,7],hetmanska:[70,3],batorego:[88,5],sobieskiego:[73,3],zurawiniec:[79,7],fort:[74,7],rialto:[91,1],botanik:[101,7],golecin:[106,1],solacz:[95,7],nowezoo:[124,5],kopiec:[110,7],rondorataje:[109,3],parkrataje:[118,7]};
+const SHORT={lawka:'Ławka',sklep:'Sklep',rynek:'Rynek',michal:'Michał',duch:'Duch',kazimierz:'Pomnik',pkp:'PKP',letnisko:'Letn.',okis:'OKiS',dobre:'Dobre',biezdruchowo:'Biezdr.',skansen:'Skansen',zlotniczki:'Złotn.',wronczyn:'Wron.',steszewko:'Stęsz.',szuwarek:'Kajaki',czapka:'Czapka',maciejowa:'Chata',kosciolw:'Kościół',sklepw:'Sklep',eco:'Eco',ryj:'Ryj',dworzecp:'Dworzec',zabkap:'Żabka',zabkaw:'Żabka',wildarynek:'Rynek',wildapark:'Park',zabkapi:'Żabka',pst:'PST',bloki:'Bloki',zabkaj:'Żabka',jezrynek:'Rynek',zoo:'Zoo',zabkara:'Żabka',malta:'Malta',posnania:'Galeria',cegielski:'HCP',debina:'Łęgi',wieza:'Wieża',morasko:'Morasko',rusalka:'Rusałka',teatr:'Teatr',termy:'Termy',politechnika:'Polibuda',staryrynek:'Rynek',browar:'Browar',zamek:'Zamek',wolnosci:'Plac',okraglak:'Okrąg.',tumski:'Tumski',cytadela:'Cytad.',szyca:'Szyca',wartostrada:'Warta',bema:'Giełda',hetmanska:'Wiadukt',batorego:'Batory',sobieskiego:'Sobies.',zurawiniec:'Żuraw.',fort:'Fort V',rialto:'Rialto',botanik:'Botanik',golecin:'Golęcin',solacz:'Sołacz',nowezoo:'Zoo',kopiec:'Kopiec',rondorataje:'Rondo',parkrataje:'Park'};
+const ICON={lawka:'🏠',sklep:'🏪',rynek:'⛲',michal:'⛪',duch:'⛪',kazimierz:'🗿',pkp:'🚉',letnisko:'🚏',okis:'🏟',dobre:'🎣',biezdruchowo:'🏖',skansen:'🏰',zlotniczki:'⛺',wronczyn:'🏫',steszewko:'🌲',szuwarek:'🛶',czapka:'🧢',maciejowa:'🛖',kosciolw:'⛪',sklepw:'🏪',eco:'🏖',ryj:'🐷',dworzecp:'🚉',zabkap:'🐸',zabkaw:'🐸',wildarynek:'🛒',wildapark:'🌳',zabkapi:'🐸',pst:'🚊',bloki:'🏢',zabkaj:'🐸',jezrynek:'🥕',zoo:'🦒',zabkara:'🐸',malta:'🚣',posnania:'🛍',cegielski:'🏭',debina:'🌲',wieza:'🗼',morasko:'🎓',rusalka:'🏊',teatr:'🎭',termy:'🛁',politechnika:'📐',staryrynek:'🐐',browar:'🛍',zamek:'🏰',wolnosci:'⛲',okraglak:'🏬',tumski:'⛪',cytadela:'🌳',szyca:'🏟',wartostrada:'🚴',bema:'📦',hetmanska:'🌉',batorego:'🏘',sobieskiego:'🏘',zurawiniec:'🐸',fort:'🧱',rialto:'🎬',botanik:'🌺',golecin:'🥅',solacz:'🦆',nowezoo:'🐘',kopiec:'⛰',rondorataje:'🚋',parkrataje:'🌳'};
 const PLACE_AT={};
 LOCS.forEach(l=>{ [l.c,l.r]=PLACES[l.id]; PLACE_AT[l.c+','+l.r]=l.id; });
 function walkable(c,r){return c>=0&&r>=0&&c<COLS&&r<ROWS&&!!TERR[GRID[r][c]].ok}
@@ -880,7 +1009,7 @@ function cityFor(id,t){
     maciejowa:()=>`<path d="M160 260v-80h280v80zM140 185l160-80 160 80z" fill="#0d0c10"/>${win(200,200)}${win(270,200)}${win(370,200)}<rect x="385" y="115" width="18" height="40" fill="#0d0c10"/>`,
     skansen:()=>`${[...Array(8)].map((_,i)=>`<path d="M${40+i*70} 260v-${30+(i%3)*12}l20 -15 20 15v${30+(i%3)*12}z" fill="#0d0c10"/>`).join('')}<path d="M0 230c150-40 400-40 600 0v30H0z" fill="#0d0c10"/>`,
   };
-  b=(sil[{kosciolw:'michal',sklepw:'sklep',eco:'biezdruchowo',ryj:'maciejowa',dworzecp:'pkp',zabkap:'sklep'}[id]||id]||sil.lawka)();
+  b=(sil[{kosciolw:'michal',sklepw:'sklep',eco:'biezdruchowo',ryj:'maciejowa',dworzecp:'pkp',zabkap:'sklep',zabkaw:'sklep',wildarynek:'rynek',wildapark:'steszewko',zabkapi:'sklep',pst:'pkp',bloki:'lawka',zabkaj:'sklep',jezrynek:'rynek',zoo:'steszewko',zabkara:'sklep',malta:'dobre',posnania:'okis',cegielski:'pkp',debina:'steszewko',wieza:'michal',morasko:'okis',rusalka:'dobre',teatr:'skansen',termy:'okis',politechnika:'pkp',staryrynek:'rynek',browar:'okis',zamek:'michal',wolnosci:'rynek',okraglak:'okis',tumski:'michal',cytadela:'steszewko',szyca:'okis',wartostrada:'dobre',bema:'rynek',hetmanska:'pkp',batorego:'lawka',sobieskiego:'lawka',zurawiniec:'steszewko',fort:'michal',rialto:'skansen',botanik:'steszewko',golecin:'okis',solacz:'dobre',nowezoo:'steszewko',kopiec:'skansen',rondorataje:'pkp',parkrataje:'steszewko'}[id]||id]||sil.lawka)();
   return `<defs>${glow}</defs>${g}<path d="M0 260V200c80-20 160 10 260-5s220 10 340-10v75z" fill="#08070a"/>${b}
    <rect x="468" y="120" width="4" height="140" fill="#1a181e"/><rect x="460" y="116" width="22" height="6" fill="#1a181e"/><circle cx="476" cy="124" r="4" fill="${lamp}"/>
    <rect x="0" y="257" width="600" height="3" fill="#000"/>`;
@@ -988,13 +1117,15 @@ function drawBoard(){
     <text class="pl" x="${ax+19}" y="${ay+TS*3-10}">${scr?'Wsie':'Miasto'}</text></g>`;
   /* pociąg: w mieście pod strzałką na wsie, w Poznaniu powrót */
   if(scr===2||(scr===1&&pozOpen())){
-    const ty=OY+(scr===2?2:5)*TS;
+    const ty=OY+5*TS;
     o+=`<g class="tile ok" onclick="tapTrain()"><rect x="-42" y="${ty}" width="38" height="${TS*3-2}" rx="6" fill="#2b2831" stroke="#e8a33d" stroke-width="${SEL&&SEL.train?3:1.5}"/>
       <text x="-23" y="${ty+TS*1.5+8}" text-anchor="middle" font-size="22">🚆</text>
       <text class="pl" x="-23" y="${ty+TS*3-10}">${scr===2?'Powrót':'Poznań'}</text></g>`;
   }
   const px=OX+(S.pos.c-c0)*TS+(TS-2)/2, py=OY+S.pos.r*TS+(TS-2)/2;
   o+=`<g pointer-events="none"><circle cx="${px}" cy="${py}" r="10" fill="#e8a33d" stroke="#fff" stroke-width="2"/><text x="${px}" y="${py+4}" text-anchor="middle" font-size="11" font-weight="bold" fill="#000">Ty</text></g>`;
+  o+=linkArrows(scr);
+  document.getElementById('mapsvg').setAttribute('viewBox',scr<2?'-44 0 888 360':'-44 -34 888 426');
   document.getElementById('mapsvg').innerHTML=o;
 }
 function planTo(c,r){
@@ -1039,6 +1170,52 @@ function ride(paid){
   render();
 }
 
+/* ===== DZIELNICE: strzałki z Dworca i z powrotem; [ekran, kolumna, wiersz] wyjścia ===== */
+const DNAME={2:'Dworzec',3:'Wilda',4:'Piątkowo',5:'Jeżyce',6:'Rataje'};
+const LINKS={
+  2:{left:3, right:4, up:5, down:6},
+  3:{right:2}, 4:{left:2}, 5:{down:2}, 6:{up:2},
+};
+const OPP={left:'right',right:'left',up:'down',down:'up'};
+function edge(scr,dir){
+  if(dir==='left'||dir==='right') return [scr*SW+(dir==='left'?0:SW-1),3];
+  const r=dir==='up'?0:ROWS-1;
+  const c=[8,9,7,10,6,11,5,12,2,14].find(x=>walkable(scr*SW+x,r));
+  return [scr*SW+c,r];
+}
+function linkCost(){ const q=crossCost(); return {t:q.t/2, e:q.e/2}; }
+function tapLink(dir){
+  if(WALKING||S.over)return;
+  if(SEL&&SEL.link===dir){confirmWalk();return}
+  const lead=planTo(...edge(screenOf(S.pos.c),dir)); if(!lead)return;
+  const q=linkCost();
+  SEL={link:dir, path:lead.path, t:q.t+lead.t, e:q.e+lead.e};
+  drawBoard(); updateBar();
+}
+function goLink(dir){
+  if(S.over)return;
+  const to=LINKS[screenOf(S.pos.c)][dir], q=linkCost(), f0=S.faints||0;
+  S.hp-=q.e;
+  if(S.hp<=0){faint()}
+  else{
+    S.walked+=q.t; passTime(q.t);
+    if(!S.over&&(S.faints||0)===f0){
+      const [c,r]=edge(to,OPP[dir]); S.pos={c,r}; S.at=atFor(c,r);
+      log(`${DNAME[to]}.`);
+    }
+  }
+  render(); if(document.getElementById('map').classList.contains('on')){updateBar();drawBoard();}
+}
+function linkArrows(scr){
+  const A={left:[-42,OY+2*TS,38,TS*3-2,'◀'], right:[OX+SW*TS,OY+2*TS,38,TS*3-2,'▶'], up:[OX+6*TS,-32,TS*6,30,'▲'], down:[OX+6*TS,OY+ROWS*TS+2,TS*6,30,'▼']};
+  return Object.entries(LINKS[scr]||{}).map(([dir,to])=>{
+    const [x,y,w,h,ic]=A[dir], side=h>w;
+    return `<g class="tile ok" onclick="tapLink('${dir}')"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#2b2831" stroke="#e8a33d" stroke-width="${SEL&&SEL.link===dir?3:1.5}"/>
+      <text x="${side?x+w/2:x+22}" y="${side?y+h/2+8:y+21}" text-anchor="middle" font-size="${side?24:16}" fill="#ffcf7a">${ic}</text>
+      <text class="pl" x="${x+w/2+(side?0:8)}" y="${side?y+h-8:y+19}">${DNAME[to]}</text></g>`;
+  }).join('');
+}
+
 /* przejście: Pobiedziska <-> Złotniczki; ze wsi najpierw dojście do Złotniczek */
 const EXIT=[SW,3];
 function crossCost(){
@@ -1075,16 +1252,17 @@ function updateBar(){
     return;
   }
   const t=Math.round(SEL.t), drain=(SEL.t/5)*drainRate(), total=SEL.e+drain, after=Math.round(S.hp-total);
-  const id=SEL.cross?null:PLACE_AT[SEL.c+','+SEL.r], l=id?L[id]:null, arr=S.t+SEL.t;
+  const id=SEL.cross||SEL.link?null:PLACE_AT[SEL.c+','+SEL.r], l=id?L[id]:null, arr=S.t+SEL.t;
   let warn='';
   if(total>=S.hp) warn+=' <span style="color:var(--blood)">⚠ zemdlejesz po drodze</span>';
   if(l&&l.open&&!isOpen(l,arr)) warn+=' <span style="color:var(--blood)">⚠ będzie zamknięte</span>';
   if(arr>=END) warn+=' <span style="color:var(--blood)">⚠ nie zdążysz przed północą</span>';
-  info.innerHTML=`<b style="color:var(--sodium2)">${SEL.train?'Na pociąg: ':''}${SEL.cross?(screenOf(S.pos.c)?'Do Złotniczek':'Do Pobiedzisk'):l?l.name:TERR[GRID[SEL.r][SEL.c]].n}</b>${SEL.cross?'':` · ${SEL.path.length} pól`} · ${t} min · ruch ⚡${fE(SEL.e)}<br>Siły: ${Math.round(S.hp)} → ${Math.max(0,after)} (z upływem czasu) · przyjdziesz o ${fmt(arr)}${warn}`;
+  info.innerHTML=`<b style="color:var(--sodium2)">${SEL.train?'Na pociąg: ':''}${SEL.link?'Do dzielnicy: '+DNAME[LINKS[screenOf(S.pos.c)][SEL.link]]:''}${SEL.cross?(screenOf(S.pos.c)?'Do Złotniczek':'Do Pobiedzisk'):l?l.name:SEL.link?'':TERR[GRID[SEL.r][SEL.c]].n}</b>${SEL.cross||SEL.link?'':` · ${SEL.path.length} pól`} · ${t} min · ruch ⚡${fE(SEL.e)}<br>Siły: ${Math.round(S.hp)} → ${Math.max(0,after)} (z upływem czasu) · przyjdziesz o ${fmt(arr)}${warn}`;
   go.style.display='';
 }
 function confirmWalk(){
-  if(!SEL)return; const p=SEL.path, x=SEL.cross, tr=SEL.train; SEL=null;
+  if(!SEL)return; const p=SEL.path, x=SEL.cross, tr=SEL.train, ln=SEL.link; SEL=null;
+  if(ln)return p.length?walkPath(p,false,()=>goLink(ln)):goLink(ln);
   if(tr)return walkPath(p,true,trainPopup);
   if(!x)return walkPath(p,true);
   if(!p.length)return cross();
@@ -1143,7 +1321,7 @@ function startGame(inf){
   if(!seen)showTut();
 }
 /* ten sam numer co WERSJA w sw.js */
-document.getElementById('ver').textContent='v29';
+document.getElementById('ver').textContent='v30';
 S=newState(); render(); soundIcon(); drawMenu();
 addEventListener('pagehide',saveGame);
 </script>
