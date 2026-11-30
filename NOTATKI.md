@@ -16,14 +16,14 @@ Stan na 26.11.2026.
 - Zapis automatyczny po każdej akcji, osobny dla każdego trybu (`menel_save_day`, `menel_save_inf`). Sprzęt i kitrunek wspólne dla trybów.
 
 ## Zmiany 26.11 (SW v6)
-- Balans cen (zastępuje liczby niżej): torba 3 zł, worek 6 zł, wózek 8 zł (czas ×1,15), rower 12 zł, rower+wózek 18 zł (+35, czas ×0,5).
+- Balans cen (zastępuje liczby niżej): torba 6 zł, worek 12 zł, wózek 32 zł (czas ×1,15), rower 60 zł, rower+wózek 90 zł (+35, czas ×0,5).
 - Progi oceny dnia: 95 zł świetny, 60 zł przeżyłeś.
 - Dźwięki syntezowane + wibracja (przycisk 🔊), samouczek 3 dymki (przycisk ?), większe napisy.
 - Bot do balansu: `node narzedzia/bot.js 600`. Średnio: bez sprzętu 70 zł, z różnym sprzętem 80–89 zł.
 
 ## Mechanika (stan 24.11, SW v5)
 - Plansza 18×8 pól zamiast mapy: ulica 5 min/⚡0,5, trawnik 10/1, zarośla 15/1,5; woda i budynki nieprzechodnie. Podgląd trasy i kosztu, drugie stuknięcie = idź, strzałki/WASD.
-- Sprzęt w sklepie: mocna torba 3 zł (+10), duży worek 6 zł (+15), wózek 8 zł (+30, czas ×1,15), rower 12 zł (+5, czas ×0,5, siły ×0,3), rower+wózek 18 zł (+35, czas ×0,5, siły ×0,3; dopłata różnicy). Zostaje na kolejne dni (localStorage `menel_gear`). „Zacznij od zera” kasuje sprzęt, kitrunek i rekord.
+- Sprzęt w sklepie: mocna torba 6 zł (+10), duży worek 12 zł (+15), wózek 32 zł (+30, czas ×1,15), rower 60 zł (+5, czas ×0,5, siły ×0,3), rower+wózek 90 zł (+35, czas ×0,5, siły ×0,3; dopłata różnicy). Zostaje na kolejne dni (localStorage `menel_gear`). „Zacznij od zera” kasuje sprzęt, kitrunek i rekord.
 - Food truck Czapka: corndog 4 zł (+40 sił), burger z szarpaną wieprzowiną 7 zł (+70 sił).
 - Kitrunek na ławce: schowek na 40 butelek, przechodzi na kolejny dzień (localStorage `menel_kit`), 15% szans, że w nocy ktoś zabierze połowę.
 - Układ responsywny na komputer; „obróć telefon” tylko na telefonie.
@@ -32,7 +32,7 @@ Stan na 26.11.2026.
 - Start 7:00 na ławce, koniec 24:00.
 - Plastik 0,50 zł, szkło po piwie 1,00 zł. Reklamówka 15 szt. (mocna torba +10 za 4 zł).
 - Przejście 10–60 min (mapa schematyczna), przeszukanie 20 min, oddanie butelek w sklepie (czynny 6–22).
-- Siły spadają z czasem; 0 = omdlenie (−2 h, kradną połowę butelek). Bułka 2 zł, piwo 4 zł, drzemka 60 min.
+- Siły spadają z czasem; 0 = omdlenie (−3 h, kradną połowę butelek, w 50% także połowę gotówki). Bułka 2 zł, piwo 4 zł, drzemka 60 min.
 - Pule butelek odnawiają się z czasem, każde miejsce ma swoje godziny szczytu. Zdarzenia losowe (straż miejska, pies, Zbychu z Letniska).
 - Butelki w torbie o północy przepadają. Rekord w localStorage.
 

@@ -349,14 +349,14 @@ let S;
 const PLASTIC=0.5, GLASS=1.0, SEARCH_MIN=20, END=24*60, BASE_CAP=15;
 /* ===== SPRZĘT (sklep) ===== */
 const BAGS={
-  torba:{n:'Mocna torba', ic:'👜', price:3, cap:10},
-  worek:{n:'Duży worek',  ic:'🛍', price:6, cap:15},
+  torba:{n:'Mocna torba', ic:'👜', price:6, cap:10},
+  worek:{n:'Duży worek',  ic:'🛍', price:12, cap:15},
 };
 /* time = mnożnik czasu przejścia (mniej = szybciej); effort = mnożnik sił (domyślnie jak time); cap = dodatkowe miejsce na butelki */
 const RIDES={
-  wozek:     {n:'Wózek sklepowy', ic:'🛒',   price:8,  cap:30, time:1.15, note:'wolniej, ale dużo miejsca'},
-  rower:     {n:'Rower',          ic:'🚲',   price:12, cap:5,  time:0.5,  effort:0.3,  note:'2× szybciej, sił starcza na długie trasy'},
-  rowerwozek:{n:'Rower + wózek',  ic:'🚲🛒', price:18, cap:35, time:0.5, effort:0.3, note:'szybko i dużo miejsca'},
+  wozek:     {n:'Wózek sklepowy', ic:'🛒',   price:32, cap:30, time:1.15, note:'wolniej, ale dużo miejsca'},
+  rower:     {n:'Rower',          ic:'🚲',   price:60, cap:5,  time:0.5,  effort:0.3,  note:'2× szybciej, sił starcza na długie trasy'},
+  rowerwozek:{n:'Rower + wózek',  ic:'🚲🛒', price:90, cap:35, time:0.5, effort:0.3, note:'szybko i dużo miejsca'},
 };
 /* ===== FOOD TRUCK CZAPKA ===== */
 const FOOD={
@@ -620,13 +620,17 @@ function sleepNight(){
   S.hp=Math.max(S.hp,hp); sfx('wake'); log(`Dzień dobry. ${own('kawalerka')?'Własne łóżko':'Ławka pod blokiem'}, siły ${Math.round(S.hp)}.`,'good');
   render();
 }
+const FAINT_ROB=0.5;
 function faint(){
   sfx('faint'); LAST.bad=Date.now()+1000;
   log('Ciemność. Odpływasz na chodniku...','bad');
   const stolen=Math.ceil((S.bagP+S.bagG)/2);
-  S.hp=35; S.t+=120; S.faints=(S.faints||0)+1;
+  S.hp=35; S.t+=180; S.faints=(S.faints||0)+1;
   let s=stolen; while(s>0&&(S.bagP||S.bagG)){ if(S.bagG){S.bagG--}else{S.bagP--} s--; }
-  log(`Budzisz się 2 godziny później. Ktoś podprowadził ${stolen} butelek.`,'bad');
+  /* butelki giną zawsze, gotówka z kieszeni czasem */
+  const money=Math.random()<FAINT_ROB?Math.ceil(S.cash*50)/100:0; S.cash=Math.round((S.cash-money)*100)/100;
+  const took=[stolen?`${stolen} butelek`:'',money?zl(money):''].filter(Boolean).join(' i ');
+  log(`Budzisz się 3 godziny później.${took?` Ktoś cię okradł: ${took}.`:' Nic nie zginęło.'}`,'bad');
   newDay();
   if(S.t>=endT()){endGame();return}
   render();
@@ -871,7 +875,7 @@ function walkPath(path,closeMap){
     }
     render(); if(mapOpen())drawBoard();
     if(stop||S.over){ finish(); return }
-    setTimeout(step,130);
+    setTimeout(step,260);
   })();
   function finish(){
     WALKING=false;
@@ -904,7 +908,7 @@ function startGame(inf){
   if(!seen)showTut();
 }
 /* ten sam numer co WERSJA w sw.js */
-document.getElementById('ver').textContent='v21';
+document.getElementById('ver').textContent='v22';
 S=newState(); render(); soundIcon(); drawMenu();
 addEventListener('pagehide',saveGame);
 </script>
