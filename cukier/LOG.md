@@ -32,3 +32,10 @@
 - Decyzje: nagrane dźwięki zamiast syntezatora; wsie na własnym ekranie (prośba Marcina); ceny torby ×2, wózek ×4, rower ×5.
 - Niedokończone / ryzyka: dźwięków i nowych ekranów Claude nie testował na telefonie; bot chodzi tylko po mieście; w „Jednym dniu” rower praktycznie nieosiągalny; dania, siły i modlitwa dobrane na oko.
 - Następny krok: pograć w v24 w „Bez końca” i spisać 3 rzeczy, które wkurzają.
+
+## 2026-11-30 17:22 — Menel: godziny sklepu, mapa miasta, sezony (v25–v26)
+- Zrobione: sklep we Wronczynie pon.–sob. 7–22, niedz. 8–20 i dzień tygodnia w grze; miasto przerysowane wg mapy Google; sezony nad jeziorami. Online v26.
+- Zmienione pliki: public/index.html, public/sw.js, NOTATKI.md, BACKLOG.md, cukier/.
+- Decyzje: sezony wyjęte z „czekamy na granie” (prośba Marcina), tylko jeziora: VI–VIII ×1,5, XI–III ×0,5; prawdziwej pogody na razie nie dodajemy.
+- Niedokończone / ryzyka: nic z v25–v26 nietestowane na telefonie przez Claude; zimą bot zarabia ok. 10% mniej (z wózkiem ok. 18%); wsie niezmierzone; kościół Ducha na mapie na oko.
+- Następny krok: pograć w v26 w „Bez końca” i spisać 3 rzeczy, które wkurzają.
