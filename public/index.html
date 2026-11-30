@@ -276,7 +276,17 @@ let MUTE=false; try{MUTE=localStorage.getItem('menel_mute')==='1'}catch(e){}
 let AC=null; const LAST={};
 /* nuta: [częstotliwość Hz, start s, długość s] */
 const SFX={
-  step:  {w:'triangle', v:.04, n:[[110,0,.05]]},
+  step:  {w:'noise',    v:.12, n:[[450,0,.05]]},
+  ride:  {w:'noise',    v:.07, n:[[2500,0,.03],[2500,.05,.03]]},
+  rummage:{w:'noise',   v:.22, n:[[1800,0,.07],[900,.08,.08],[2600,.17,.06]]},
+  bottles:{w:'sine',    v:.12, n:[[2637,0,.05],[2093,.09,.05],[2794,.18,.06]]},
+  eat:   {w:'noise',    v:.3,  n:[[1200,0,.06],[800,.13,.06],[1100,.26,.07]], vib:20},
+  drink: {w:'sine',     v:.18, n:[[330,0,.07],[392,.13,.07],[294,.26,.1]]},
+  stash: {w:'noise',    v:.2,  n:[[700,0,.12],[500,.14,.14]], vib:20},
+  rest:  {w:'sine',     v:.12, n:[[392,0,.2],[330,.22,.35]]},
+  wake:  {w:'triangle', v:.12, n:[[523,0,.12],[659,.13,.12],[784,.26,.3]]},
+  luck:  {w:'sine',     v:.14, n:[[784,0,.08],[1047,.09,.18]], vib:30},
+  bike:  {w:'square',   v:.07, n:[[2093,0,.08],[2093,.12,.08],[1047,.28,.25]], vib:[80,50,80]},
   find:  {w:'triangle', v:.18, n:[[1568,0,.08],[2093,.07,.14]], vib:30},
   empty: {w:'sine',     v:.14, n:[[220,0,.12],[165,.1,.18]]},
   cash:  {w:'square',   v:.08, n:[[988,0,.07],[1319,.08,.07],[1760,.16,.22]], vib:[30,40,30]},
@@ -285,17 +295,22 @@ const SFX={
   faint: {w:'sawtooth', v:.1,  n:[[220,0,.25],[165,.25,.25],[110,.5,.5]], vib:[200,100,300]},
   end:   {w:'triangle', v:.15, n:[[523,0,.18],[392,.18,.18],[262,.36,.5]], vib:80},
 };
-function sfx(name){
+let NOISE;
+function sfx(name,delay=0){
   const d=SFX[name], now=Date.now(); if(!d||MUTE||now-(LAST[name]||0)<120)return; LAST[name]=now;
   try{
     if(d.vib&&navigator.vibrate)navigator.vibrate(d.vib);
     const C=window.AudioContext||window.webkitAudioContext; if(!C)return;
     AC=AC||new C(); if(AC.state==='suspended')AC.resume();
     d.n.forEach(([f,t,len])=>{
-      const o=AC.createOscillator(), g=AC.createGain(), a=AC.currentTime+t;
-      o.type=d.w; o.frequency.value=f;
+      const g=AC.createGain(), a=AC.currentTime+delay+t; let o,src;
+      if(d.w==='noise'){ /* szum przez filtr: kroki, szelest, chrupanie */
+        if(!NOISE){ NOISE=AC.createBuffer(1,AC.sampleRate,AC.sampleRate); const b=NOISE.getChannelData(0); for(let i=0;i<b.length;i++)b[i]=Math.random()*2-1; }
+        o=AC.createBufferSource(); o.buffer=NOISE;
+        src=AC.createBiquadFilter(); src.type='bandpass'; src.frequency.value=f; o.connect(src);
+      } else { o=src=AC.createOscillator(); o.type=d.w; o.frequency.value=f; }
       g.gain.setValueAtTime(d.v,a); g.gain.exponentialRampToValueAtTime(.001,a+len);
-      o.connect(g).connect(AC.destination); o.start(a); o.stop(a+len);
+      src.connect(g).connect(AC.destination); o.start(a); o.stop(a+len);
     });
   }catch(e){}
 }
@@ -524,7 +539,7 @@ function search(){
   if(fp+fg>room){ lost=fp+fg-room; const k=room/(fp+fg); const keepG=Math.min(fg,Math.ceil(fg*k)); fg=keepG; fp=Math.max(0,room-fg); }
   pl.p-=fp; pl.g-=fg; pl.searched++;
   S.bagP+=fp; S.bagG+=fg;
-  sfx(fp+fg?'find':'empty');
+  sfx('rummage'); sfx(fp+fg?'find':'empty',.3);
   if(fp+fg===0) log(pick(['Nic. Ktoś był tu przed tobą.','Same kapsle i pety.','Pusto. Tylko kot patrzy z pogardą.']));
   else log(`Znalazłeś: ${fp?fp+'× plastik ':''}${fg?fg+'× szkło':''}.${lost?` Nie zmieściłeś ${lost} szt., torba pełna.`:''}`,'good');
   if(!bikeTheft()&&Math.random()<0.18) searchEvent();
@@ -537,13 +552,13 @@ function cashIn(){
   passTime(Math.max(5,Math.ceil(n/5)*5)); if(S.over)return;
   const v=S.bagP*PLASTIC+S.bagG*GLASS;
   S.cash+=v; S.totalP+=S.bagP; S.totalG+=S.bagG;
-  sfx('cash');
+  sfx('bottles'); sfx('cash',.35);
   log(`Automat połknął ${S.bagP} plastik i ${S.bagG} szkło. +${zl(v)}`,'good');
   S.bagP=0;S.bagG=0; render();
 }
 function buy(item){
   const l=L[S.at]; if(!isOpen(l,S.t)){log('Zamknięte.','bad');return}
-  if(item==='bulka'){ if(S.cash<2)return log('Brakuje na bułkę.','bad'); S.cash-=2; S.hp=Math.min(100,S.hp+20); passTime(5); sfx('buy'); log('Bułka z pasztetem. Lepiej. +20 sił','good'); }
+  if(item==='bulka'){ if(S.cash<2)return log('Brakuje na bułkę.','bad'); S.cash-=2; S.hp=Math.min(100,S.hp+20); passTime(5); sfx('eat'); log('Bułka z pasztetem. Lepiej. +20 sił','good'); }
   if(BAGS[item]){ const b=BAGS[item]; if(S.has[item])return;
     if(S.cash<b.price)return log(`Brakuje na: ${b.n.toLowerCase()}.`,'bad');
     S.cash-=b.price; S.has[item]=true; saveGear(); recalcCap(); passTime(5);
@@ -553,8 +568,8 @@ function buy(item){
     S.cash-=pr; S.ride=item; saveGear(); recalcCap(); passTime(10);
     sfx('buy'); log(`Kupujesz: ${r.n.toLowerCase()}. Pojemność ${S.cap}.`,'good'); }
   if(FOOD[item]&&S.at==='czapka'){ const j=FOOD[item]; if(S.cash<j.price)return log(`Brakuje na: ${j.n.toLowerCase()}.`,'bad');
-    S.cash-=j.price; S.hp=Math.min(100,S.hp+j.hp); passTime(j.min); sfx('buy'); log(`${j.n} z Czapki. +${j.hp} sił`,'good'); }
-  if(item==='piwo'){ if(S.cash<4)return log('Brakuje.','bad'); S.cash-=4; S.hp=Math.min(100,S.hp+35); S.bagG++; passTime(15); sfx('buy'); log('Piwo na ławce przed sklepem. +35 sił i jedna butelka więcej do zwrotu.','good'); }
+    S.cash-=j.price; S.hp=Math.min(100,S.hp+j.hp); passTime(j.min); sfx('eat'); log(`${j.n} z Czapki. +${j.hp} sił`,'good'); }
+  if(item==='piwo'){ if(S.cash<4)return log('Brakuje.','bad'); S.cash-=4; S.hp=Math.min(100,S.hp+35); S.bagG++; passTime(15); sfx('drink'); log('Piwo na ławce przed sklepem. +35 sił i jedna butelka więcej do zwrotu.','good'); }
   render();
 }
 function stash(){
@@ -564,7 +579,7 @@ function stash(){
   if(room<=0)return log('Kitrunek pełny. Więcej się nie zmieści.','bad');
   let g=Math.min(S.bagG,room), p=Math.min(S.bagP,room-g);
   S.bagG-=g; S.bagP-=p; S.kit.g+=g; S.kit.p+=p; saveKit(); passTime(5); if(S.over)return;
-  sfx('buy');
+  sfx('stash');
   log(`Chowasz za wiatą: ${p} plastik, ${g} szkło. Czeka do jutra.${S.bagP+S.bagG?' Reszta się nie zmieściła.':''}`,'good');
   render();
 }
@@ -574,12 +589,14 @@ function unstash(){
   if(!n)return; if(room<=0)return log('Torba pełna.','bad');
   let g=Math.min(S.kit.g,room), p=Math.min(S.kit.p,room-g);
   S.kit.g-=g; S.kit.p-=p; S.bagG+=g; S.bagP+=p; saveKit(); passTime(5); if(S.over)return;
+  sfx('bottles');
   log(`Bierzesz z kitrunku: ${p} plastik, ${g} szkło.`,'good');
   render();
 }
 function rest(){
   passTime(60); if(S.over)return;
   const g=restGain();
+  sfx('rest');
   S.hp=Math.min(100,S.hp+g);
   log(L[S.at].sleep?`Godzina drzemki ${own('kawalerka')?'w kawalerce':'na swojej ławce'}. +${g} sił`:`Siedzisz godzinę na krawężniku. +${g} sił`);
   render();
@@ -590,7 +607,7 @@ function sleepNight(){
   if(!canSleep())return;
   S.sleeping=true; passTime((((7*60-S.t%END)+END)%END)); S.sleeping=false;
   const hp=own('kawalerka')?100:own('spiwor')?90:70;
-  S.hp=Math.max(S.hp,hp); log(`Dzień dobry. ${own('kawalerka')?'Własne łóżko':'Ławka pod blokiem'}, siły ${Math.round(S.hp)}.`,'good');
+  S.hp=Math.max(S.hp,hp); sfx('wake'); log(`Dzień dobry. ${own('kawalerka')?'Własne łóżko':'Ławka pod blokiem'}, siły ${Math.round(S.hp)}.`,'good');
   render();
 }
 function faint(){
@@ -613,7 +630,7 @@ const THEFT_DAY=0.004, THEFT_NIGHT=0.02;
 function bikeTheft(){
   if(own('auto')||(S.ride!=='rower'&&S.ride!=='rowerwozek')||L[S.at].sleep)return false;
   if(Math.random()>=(isNight(S.t)?THEFT_NIGHT:THEFT_DAY))return false;
-  S.ride=S.ride==='rowerwozek'?'wozek':null; saveGear(); recalcCap();
+  S.ride=S.ride==='rowerwozek'?'wozek':null; saveGear(); recalcCap(); sfx('bike'); LAST.bad=Date.now()+1000;
   let over=S.bagP+S.bagG-S.cap, lost=Math.max(0,over);
   while(over-->0){ if(S.bagP)S.bagP--; else S.bagG--; }
   log(`Ktoś zwinął ci rower, kiedy grzebałeś w koszu!${S.ride?' Wózek został.':''}${lost?` Przepadło ${lost} butelek z bagażnika.`:''}`,'bad');
@@ -621,17 +638,17 @@ function bikeTheft(){
 }
 function travelEvent(){
   const e=pick([
-    ()=>{S.cash+=2;log('Na chodniku leży dwuzłotówka. +2 zł','good')},
+    ()=>{S.cash+=2;log('Na chodniku leży dwuzłotówka. +2 zł','luck')},
     ()=>{passTime(20);log('Straż miejska spisuje cię za siedzenie na murku. -20 min','bad')},
-    ()=>{log(addBottles('bagG',1)?'Ktoś wystawił pustą butelkę na parapet. +1 szkło':'Butelka na parapecie, ale nie masz już miejsca.','good')},
-    ()=>{const n=addBottles('bagP',3);log(n?`Resztki po grillu przy płocie. +${n} plastik`:'Resztki po grillu, ale torba pełna.','good')},
-    ()=>{const n=addBottles('bagG',2);log(n?`W rowie leży reklamówka z butelkami. +${n} szkło`:'Reklamówka w rowie, ale torba pełna.','good')},
-    ()=>{passTime(20);if(S.over)return;S.cash+=5;log('Pan z działki płaci za pomoc przy węglu. 20 min, +5 zł','good')},
-    ()=>{S.hp=Math.min(100,S.hp+15);log('Starsza pani nalewa ci zupy przez płot. +15 sił','good')},
+    ()=>{log(addBottles('bagG',1)?'Ktoś wystawił pustą butelkę na parapet. +1 szkło':'Butelka na parapecie, ale nie masz już miejsca.','luck')},
+    ()=>{const n=addBottles('bagP',3);log(n?`Resztki po grillu przy płocie. +${n} plastik`:'Resztki po grillu, ale torba pełna.','luck')},
+    ()=>{const n=addBottles('bagG',2);log(n?`W rowie leży reklamówka z butelkami. +${n} szkło`:'Reklamówka w rowie, ale torba pełna.','luck')},
+    ()=>{passTime(20);if(S.over)return;S.cash+=5;log('Pan z działki płaci za pomoc przy węglu. 20 min, +5 zł','luck')},
+    ()=>{S.hp=Math.min(100,S.hp+15);log('Starsza pani nalewa ci zupy przez płot. +15 sił','luck')},
     ()=>{S.hp-=6;log('Wdepnąłeś w kałużę po kostki. -6 sił','bad')},
     ()=>{const v=Math.min(1,S.cash);S.cash-=v;log(v?`Dziura w kieszeni. Zgubione ${zl(v)}`:'Dziura w kieszeni. Na szczęście i tak pusta.',v?'bad':'')},
     ()=>{S.hp-=8;log('Pies z posesji rzuca się na płot. Uciekasz. -8 sił','bad')},
-    ()=>{S.hp=Math.min(100,S.hp+10);log('Znajoma z piekarni daje wczorajszego drożdżowca. +10 sił','good')},
+    ()=>{S.hp=Math.min(100,S.hp+10);log('Znajoma z piekarni daje wczorajszego drożdżowca. +10 sił','luck')},
     ()=>{const n=Math.min(6,S.bagG);S.bagG-=n;
       log(n?`Gang kukuriniarzy przejeżdża obok na tylnym kole. Odskakujesz i wypada Ci ${n} ${n===1?'szklana butelka':n<5?'szklane butelki':'szklanych butelek'}.`:'Gang kukuriniarzy przejeżdża obok na tylnym kole. Nie masz szkła, nic nie wypada.',n?'bad':'')},
   ]); e();
@@ -639,13 +656,13 @@ function travelEvent(){
 function searchEvent(){
   const e=pick([
     ()=>{const pl=S.pools[S.at]; pl.p=0;pl.g=0; log('Zbychu z Letniska już tu był i wyczyścił wszystko na dziś.','bad')},
-    ()=>{if(S.bagP+S.bagG<S.cap){S.bagG+=1;S.hp=Math.min(100,S.hp+5);log('Niedopite piwo w krzakach. Dopijasz. +5 sił, +1 szkło','good')}},
+    ()=>{if(S.bagP+S.bagG<S.cap){S.bagG+=1;S.hp=Math.min(100,S.hp+5);log('Niedopite piwo w krzakach. Dopijasz. +5 sił, +1 szkło','luck')}},
     ()=>{const n=Math.min(2,S.bagP);S.bagP-=n;log(`Dziura w reklamówce. Wypadło ${n} plastik.`,'bad')},
     ()=>{S.hp-=5;log('Skaleczenie o stłuczkę. -5 sił','bad')},
   ]); e();
 }
 function pick(a){return a[Math.floor(Math.random()*a.length)]}
-function log(t,c=''){ if(c==='bad')sfx('bad');S.log.unshift({t:`[${fmt(S.t)}] ${t}`,c}); S.log=S.log.slice(0,6); }
+function log(t,c=''){ if(c==='bad')sfx('bad'); if(c==='luck'){sfx('luck',.35);c='good'}S.log.unshift({t:`[${fmt(S.t)}] ${t}`,c}); S.log=S.log.slice(0,6); }
 
 /* ===== KONIEC ===== */
 function endGame(){
@@ -834,7 +851,7 @@ function walkPath(path,closeMap){
     if(S.over){WALKING=false; if(closeMap)toggleMap(false); render(); return}
     if(i>=path.length){ finish(); return }
     const [c,r]=path[i++], q=stepCost(c,r);
-    sfx('step'); S.pos={c,r}; S.at=atFor(c,r); S.walked+=q.t; S.hp-=q.e;
+    sfx(S.ride||own('auto')?'ride':'step'); S.pos={c,r}; S.at=atFor(c,r); S.walked+=q.t; S.hp-=q.e;
     let stop=false;
     if(S.hp<=0){faint();stop=true}
     else{
@@ -877,7 +894,7 @@ function startGame(inf){
   if(!seen)showTut();
 }
 /* ten sam numer co WERSJA w sw.js */
-document.getElementById('ver').textContent='v19';
+document.getElementById('ver').textContent='v20';
 S=newState(); render(); soundIcon(); drawMenu();
 addEventListener('pagehide',saveGame);
 </script>
