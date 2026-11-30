@@ -681,6 +681,7 @@ const GOALS={
   buty:     {n:'Ciepłe buty',      ic:'🥾', price:40,   note:'droga męczy o 15% mniej'},
   spiwor:   {n:'Śpiwór',           ic:'🛌', price:100,  note:'sen i drzemka dają więcej sił'},
   auto:     {n:'Auto (stary Golf)',ic:'🚗', price:600,  note:'+40 miejsca, jeździsz dużo szybciej'},
+  hulajnoga:{n:'Hulajnoga KuKirin',ic:'🛴', price:1000, note:'szybka jazda, nogi prawie nie bolą'},
   kawalerka:{n:'Kawalerka',        ic:'🏢', price:2000, note:'własny kąt: sen daje pełne siły'},
 };
 const own=k=>!!(S&&S.goals&&S.goals[k]);
@@ -796,8 +797,8 @@ const PLACE_AT={};
 LOCS.forEach(l=>{ [l.c,l.r]=PLACES[l.id]; PLACE_AT[l.c+','+l.r]=l.id; });
 function walkable(c,r){return c>=0&&r>=0&&c<COLS&&r<ROWS&&!!TERR[GRID[r][c]].ok}
 function atFor(c,r){return PLACE_AT[c+','+r]||({R:'ulica',G:'trawnik',F:'las'})[GRID[r][c]]}
-function rideT(){return own('auto')?0.35:S&&S.ride?RIDES[S.ride].time:1}
-function rideE(){return own('auto')?0.15:S&&S.ride?RIDES[S.ride].effort||RIDES[S.ride].time:1}
+function rideT(){return own('auto')?0.35:own('hulajnoga')?0.4:S&&S.ride?RIDES[S.ride].time:1}
+function rideE(){return own('hulajnoga')?0.05:own('auto')?0.15:S&&S.ride?RIDES[S.ride].effort||RIDES[S.ride].time:1}
 function stepCost(c,r){const T=TERR[GRID[r][c]];return {t:T.t*rideT(), e:T.e*rideE()*(own('buty')?0.85:1)*weather().e}}
 function fE(x){return (Math.round(x*100)/100).toString().replace('.',',')}
 /* najtańsza (pod względem sił) trasa po polach */
@@ -1161,9 +1162,11 @@ function cityFor(id,t){
 }
 const ART={lawka:'lawka',sklep:'sklep',rynek:'rynek',pkp:'dworzec',michal:'kosciol',czapka:'czapka',szuwarek:'szuwarek',skansen:'skansen',biezdruchowo:'biezdruchowo',kazimierz:'kazimierz',maciejowa:'maciejowa',letnisko:'letnisko',duch:'duch',okis:'okis',dobre:'dobre',zlotniczki:'zlotniczki',wronczyn:'wronczyn',kosciolw:'kosciolw',eco:'eco',steszewko:'steszewko',ryj:'zajazd',sklepw:'sklepw'};
 let heroUntil=0;
+/* auto i hulajnoga z celów: pokazujemy to, co kupione później */
+function wheels(){ const a=own('auto'), h=own('hulajnoga'); return a&&h?(S.goals.hulajnoga>=S.goals.auto?'hulajnoga':'auto'):a?'auto':h?'hulajnoga':''; }
 function heroPose(){ const h=document.getElementById('hero'), p=Date.now()<heroUntil?'szuka':'stoi';
   h.className=p==='szuka'?'szuka':''; 
-  const g=S.ride||(S.has.worek?'worek':S.has.torba?'torba':''), f=p+(g?'-'+g:''); // pojazd przed workiem i torbą
+  const g=wheels()||S.ride||(S.has.worek?'worek':S.has.torba?'torba':''), f=p+(g?'-'+g:''); // pojazd przed workiem i torbą
   if(h.dataset.p!==f){h.dataset.p=f; h.src=`img/bohater-${f}.webp`;} }
 function render(){
   questExpire();
@@ -1220,12 +1223,12 @@ function render(){
   if(l.id==='skansen'&&!isOpen(l,S.t)) a+=`<button class="btn wide" disabled><b>Skansen zamknięty</b><small>czynny 8:00–20:00</small></button>`;
   document.getElementById('actions').innerHTML=ico(a);
   const n=S.bagP+S.bagG;
-  const [gi,gn]=own('auto')?['auto','Auto']:S.ride?(S.ride==='rower'?['rower','Rower']:S.ride==='wozek'?['wozek','Wózek']:['rower','Rower+wózek']):S.has.worek?['worek','Worek']:S.has.torba?['torba','Torba']:['reklamowka','Reklamówka'];
+  const [gi,gn]=wheels()==='auto'?['auto','Auto']:wheels()?['hulajnoga','Hulajnoga']:S.ride?(S.ride==='rower'?['rower','Rower']:S.ride==='wozek'?['wozek','Wózek']:['rower','Rower+wózek']):S.has.worek?['worek','Worek']:S.has.torba?['torba','Torba']:['reklamowka','Reklamówka'];
   document.getElementById('bag').innerHTML=`<div class="it">${img('plastik')} Plastik × <em>${S.bagP}</em></div><div class="it">${img('szklo')} Szkło × <em>${S.bagG}</em></div><div class="it">${img(gi)} ${gn} <em>${n}/${S.cap}</em></div>`;
   saveGame();
 }
 /* rysowane ikony zamiast emotek w prawym panelu */
-const ICONS={'🔍':'szukaj','🗺':'mapa','♻':'oddaj','🥖':'bulka','🍺':'piwo','👜':'torba','🛍':'worek','🛒':'wozek','🚲':'rower','🌭':'hotdog','🍔':'burger','🍲':'rosol','🍽':'schabowy','🥣':'zurek','🍖':'golonka','☕':'kawa','📦':'schowaj','🎒':'plecak','❗':'wykrzyknik','🚆':'pociag','🙏':'modlitwa','💤':'odpocznij','🌙':'spij','🎯':'cele','🥾':'buty','🛶':'kajak','🛌':'spiwor','🚗':'auto','🏢':'kawalerka'};
+const ICONS={'🔍':'szukaj','🗺':'mapa','♻':'oddaj','🥖':'bulka','🍺':'piwo','👜':'torba','🛍':'worek','🛒':'wozek','🚲':'rower','🌭':'hotdog','🍔':'burger','🍲':'rosol','🍽':'schabowy','🥣':'zurek','🍖':'golonka','☕':'kawa','📦':'schowaj','🎒':'plecak','❗':'wykrzyknik','🚆':'pociag','🙏':'modlitwa','💤':'odpocznij','🌙':'spij','🎯':'cele','🥾':'buty','🛶':'kajak','🛌':'spiwor','🚗':'auto','🛴':'hulajnoga','🏢':'kawalerka'};
 const img=n=>`<img class="ic" src="img/i/${n}.png" alt="">`;
 const ico=h=>h.replace(/🌭(?= Corndog)/g,img('corndog')).replace(new RegExp('('+Object.keys(ICONS).join('|')+')\uFE0F?','gu'),(m,e)=>img(ICONS[e]));
 /* ===== PLANSZA: rysowanie i ruch ===== */
@@ -1473,7 +1476,7 @@ function startGame(inf){
   if(!seen)showTut();
 }
 /* ten sam numer co WERSJA w sw.js */
-document.getElementById('ver').textContent='v48';
+document.getElementById('ver').textContent='v49';
 S=newState(); render(); soundIcon(); drawMenu();
 addEventListener('pagehide',saveGame);
 </script>
