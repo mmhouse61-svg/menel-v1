@@ -176,6 +176,8 @@ html,body{font-family:'Baloo',system-ui,sans-serif;font-weight:600}
 #scene.art #tag,#scene.art #locname p{display:table}
 #scene.art #locname p{max-width:75%;background:#2a0d4dd9;border-radius:8px;padding:3px 8px}
 #tag,#scene.art #tag{display:none}
+.ic{height:1.7em;width:1.7em;vertical-align:middle;margin:-.35em .1em -.3em 0}
+.btn b .ic{height:2em;width:2em;margin:-.3em .2em 0 -.1em}
 </style>
 </head>
 <body>
@@ -1093,7 +1095,8 @@ function render(){
   document.querySelector('#hud .rec').style.display=S.inf?'none':'';
   document.getElementById('sky').style.background=skyFor(S.t);
   document.getElementById('city').innerHTML=cityFor(l.id,S.t);
-  const art=l.tile?({trawnik:'trawnik',las:'zarosla'}[l.id]||(screenOf(S.pos.c)?'ulica':'szosa')):ART[l.id] /* ekran 0 = wsie */, sc=document.getElementById('scene');
+  const wies=!screenOf(S.pos.c); /* ekran 0 = wsie */
+  const art=l.tile?(l.id==='ulica'?(wies?'szosa':'ulica'):(l.id==='las'?'zarosla':'trawnik')+(wies?'-wies':'')):ART[l.id], sc=document.getElementById('scene');
   sc.classList.toggle('art',!!art); sc.style.backgroundImage=art?`url(img/${art}.jpg)`:'';
   heroPose();
   const home=l.id==='lawka'&&own('kawalerka');
@@ -1122,7 +1125,7 @@ function render(){
   if(l.id==='ryj') a+=`<button class="btn" onclick="buy('piwo')" ${S.cash>=4?'':'disabled'}><b>🍺 Piwo</b><small>4 zł · +35 sił</small></button>`;
   const qid=questHere();
   if(qid&&(S.q?S.q.id===qid:!questDone(qid))) a+=`<button class="btn" onclick="questTalk()"><b>❗ ${QUESTS[qid].who}</b><small>${questReady(qid)?'odbierz nagrodę':'porozmawiaj'}</small></button>`;
-  if(l.id==='sklep'&&S.q&&S.q.id==='pani'&&!S.q.got) a+=`<button class="btn" onclick="questTalk()" ${isOpen(l,S.t)?'':'disabled'}><b>🛍 Weź zakupy</b><small>dla starszej pani</small></button>`;
+  if(l.id==='sklep'&&S.q&&S.q.id==='pani'&&!S.q.got) a+=`<button class="btn" onclick="questTalk()" ${isOpen(l,S.t)?'':'disabled'}><b>👜 Weź zakupy</b><small>dla starszej pani</small></button>`;
   if(l.id==='dworzecp'||(l.id==='pkp'&&pozOpen())) a+=`<button class="btn" onclick="trainPopup()"><b>🚆 Pociąg</b><small>${l.id==='pkp'?'do Poznania':'do Pobiedzisk'}</small></button>`;
   if(l.id==='kosciolw') a+=`<button class="btn" onclick="pray()" ${S.prayed===dayNo()?'disabled':''}><b>🙏 Pomódl się</b><small>${S.prayed===dayNo()?'dziś już byłeś':`15 min · +${PRAY_HP} sił`}</small></button>`;
   a+=`<button class="btn" onclick="rest()"><b>💤 Odpocznij</b><small>60 min · +${restGain()} sił</small></button>`;
@@ -1130,13 +1133,17 @@ function render(){
   if(S.inf){const nx=Object.keys(GOALS).find(k=>!own(k));
     a+=`<button class="btn wide" onclick="showGoals()"><b>🎯 Cele</b><small>${nx?`${GOALS[nx].ic} ${GOALS[nx].n}: ${zl(S.cash)} / ${zl(GOALS[nx].price)}`:'wszystko zdobyte'}</small>${nx?`<span class="gbar"><i style="width:${Math.min(100,S.cash/GOALS[nx].price*100)}%"></i></span>`:''}</button>`;}
   if(l.id==='skansen'&&!isOpen(l,S.t)) a+=`<button class="btn wide" disabled><b>Skansen zamknięty</b><small>czynny 8:00–20:00</small></button>`;
-  document.getElementById('actions').innerHTML=a;
+  document.getElementById('actions').innerHTML=ico(a);
   const n=S.bagP+S.bagG;
-  document.getElementById('bag').innerHTML=`<div class="row"><span>${gearLabel()}</span><span>${n}/${S.cap}</span></div>
+  document.getElementById('bag').innerHTML=ico(`<div class="row"><span>${img('reklamowka')} ${gearLabel()}</span><span>${n}/${S.cap}</span></div>
     ${L[S.at].sleep&&(S.kit.p+S.kit.g)?`<div class="row" style="color:var(--sodium)"><span>📦 kitrunek</span><span>${S.kit.p} plastik · ${S.kit.g} szkło</span></div>`:''}
-    <div class="row"><span class="p">plastik × ${S.bagP}</span><span class="g">szkło × ${S.bagG}</span><span>= ${zl(S.bagP*PLASTIC+S.bagG*GLASS)}</span></div>`;
+    <div class="row"><span class="p">${img('plastik')} plastik × ${S.bagP}</span><span class="g">${img('szklo')} szkło × ${S.bagG}</span><span>= ${zl(S.bagP*PLASTIC+S.bagG*GLASS)}</span></div>`);
   saveGame();
 }
+/* rysowane ikony zamiast emotek w prawym panelu */
+const ICONS={'🔍':'szukaj','🗺':'mapa','♻':'oddaj','🥖':'bulka','🍺':'piwo','👜':'torba','🛍':'worek','🛒':'wozek','🚲':'rower','🌭':'hotdog','🍔':'burger','🍲':'rosol','🍽':'schabowy','🥣':'zurek','🍖':'golonka','☕':'kawa','📦':'schowaj','🎒':'plecak','❗':'wykrzyknik','🚆':'pociag','🙏':'modlitwa','💤':'odpocznij','🌙':'spij','🎯':'cele','🥾':'buty','🛌':'spiwor','🚗':'auto','🏢':'kawalerka'};
+const img=n=>`<img class="ic" src="img/i/${n}.png" alt="">`;
+const ico=h=>h.replace(/🌭(?= Corndog)/g,img('corndog')).replace(new RegExp('('+Object.keys(ICONS).join('|')+')\uFE0F?','gu'),(m,e)=>img(ICONS[e]));
 function gearLabel(){
   const p=['Reklamówka'];
   Object.keys(BAGS).forEach(k=>{if(S.has[k])p.push(BAGS[k].ic+' '+BAGS[k].n.toLowerCase())});
@@ -1389,7 +1396,7 @@ function startGame(inf){
   if(!seen)showTut();
 }
 /* ten sam numer co WERSJA w sw.js */
-document.getElementById('ver').textContent='v37';
+document.getElementById('ver').textContent='v39';
 S=newState(); render(); soundIcon(); drawMenu();
 addEventListener('pagehide',saveGame);
 </script>

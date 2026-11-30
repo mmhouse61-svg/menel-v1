@@ -71,3 +71,5 @@ Wymyślone: „Ławka pod blokiem” (start), „Sklep z punktem zwrotu” (godz
 - v35 (30.11): bohater ze sprzętem (torba, worek, wózek, rower, rower+wózek; stoi i szuka), 5 kajaków na Szuwarku, napis „Wronczyn” na tablicy.
 - v36 (30.11): tło sklepu we Wronczynie z pełnym banerem (bez numeru telefonu), ze zrzutów Street View od Marcina. Pobiedziska i okolice mają komplet teł.
 - v37 (30.11): tła pól po drodze: trawnik i zarośla; na ekranie wsi ulica to szosa wśród pól i lasu.
+- v38 (30.11): wiejskie wersje trawnika i zarośli (ekran wsi), bez zabudowań.
+- v39 (30.11): rysowane ikony (public/img/i, 32 szt.) zamiast emotek w prawym panelu; mapowanie w ICONS.
