@@ -5,7 +5,7 @@ Zaktualizowano: 2026-12-01 10:57
 Przeglądarkowa gra na telefon (poziomo) o zbieraniu butelek z kaucją w Pobiedziskach; tryby „Jeden dzień” (7:00–24:00) i „Bez końca” z celami. Prototyp dla siebie, hostowany jak gry Łucji i Róży. Bez planu biznesowego, cel: grywalna, zbalansowana wersja.
 
 ## Gdzie jesteśmy
-- Online **v55** (poprawiony świt; v54: noc od 19; v53: graffiti Huraganu; v52: 6 chmur, ruch wody; v51: krótsze rowery): https://mmhouse61-svg.github.io/menel-v1/ (repo mmhouse61-svg/menel-v1; push do `main` = wdrożenie, po „wrzuć” od Marcina). Wersja i tryb w menu ☰.
+- Online **v56** (więcej miejsca; v55: poprawiony świt; v54: noc od 19; v53: graffiti Huraganu; v52: 6 chmur, ruch wody; v51: krótsze rowery): https://mmhouse61-svg.github.io/menel-v1/ (repo mmhouse61-svg/menel-v1; push do `main` = wdrożenie, po „wrzuć” od Marcina). Wersja i tryb w menu ☰.
 - v51: nowe obrazki z rowerem (`design/styl3/rower2/`). „Szuka, rower+wózek” po 4 przeróbkach ma pełne koło i wózek 2-kołowy, ale rower nadal długawy. Na telefonie nieoceniony.
 - Układ jak wariant 1 w kolorach stylu 3: panel w 1 kolumnie, dolny pasek, Titan One.
 - v50: nowa mapa (asfalt, medaliony z teł, drzewa i domki `public/img/t/`, chmury, bohater obraca się), więcej ulic i rozsunięte miejsca w mieście, deszcz w oknach czasowych.
@@ -15,7 +15,7 @@ Przeglądarkowa gra na telefon (poziomo) o zbieraniu butelek z kaucją w Pobiedz
 - Kod: `public/index.html` + `public/sw.js` (podbij wersję w obu, nowe pliki do PLIKI). [NOTATKI.md](../NOTATKI.md), [BACKLOG.md](../BACKLOG.md).
 
 ## Następny krok
-1. Pograć w v55 na telefonie i spisać 3 rzeczy, które wkurzają (zwłaszcza: długość tras i zmęczenie po rozsunięciu miejsc, częstość deszczu, kratka z ulic, czytelność mapy).
+1. Pograć w v56 na telefonie i spisać 3 rzeczy, które wkurzają (zwłaszcza: długość tras i zmęczenie po rozsunięciu miejsc, częstość deszczu, kratka z ulic, czytelność mapy).
 2. Poprawki z tej listy.
 3. Bohater: idzie, śpi, je, pije.
 4. Potem etap 3: misje w Poznaniu.
@@ -61,6 +61,8 @@ Przeglądarkowa gra na telefon (poziomo) o zbieraniu butelek z kaucją w Pobiedz
 - 2026-12-01 — Plansza: ciągła rysowana mapa z asfaltem (w Pobiedziskach nie ma bruku na ulicach); odpadły kafle z teksturami (wariant 3). Nie przerabiamy bez uwag z grania.
 - 2026-12-01 — Deszcz w losowych oknach czasowych, są dni suche (prośba Marcina).
 - 2026-12-01 — Noc jako nakładka w v54: ściemnia się od 18, noc 19–5, plansza jaśniejsza niż miejsca (zastępuje odłożenie na parking).
+
+- 2026-12-01 — Miejsca: rower +30, wózek +30, rower+wózek +60, auto +100 (prośba Marcina); ocenić po graniu, czy nie za łatwo.
 
 ## Parking pomysłów
 - Tła Poznania (po sprawdzeniu stylu na telefonie); osobne nocne tła niepotrzebne (noc i deszcz załatwione nakładką).

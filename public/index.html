@@ -668,8 +668,8 @@ const BAGS={
 /* time = mnożnik czasu przejścia (mniej = szybciej); effort = mnożnik sił (domyślnie jak time); cap = dodatkowe miejsce na butelki */
 const RIDES={
   wozek:     {n:'Wózek sklepowy', ic:'🛒',   price:32, cap:30, time:1.15, note:'wolniej, ale dużo miejsca'},
-  rower:     {n:'Rower',          ic:'🚲',   price:60, cap:5,  time:0.5,  effort:0.3,  note:'2× szybciej, sił starcza na długie trasy'},
-  rowerwozek:{n:'Rower + wózek',  ic:'🚲🛒', price:90, cap:35, time:0.5, effort:0.3, note:'szybko i dużo miejsca'},
+  rower:     {n:'Rower',          ic:'🚲',   price:60, cap:30, time:0.5,  effort:0.3,  note:'2× szybciej, sił starcza na długie trasy'},
+  rowerwozek:{n:'Rower + wózek',  ic:'🚲🛒', price:90, cap:60, time:0.5, effort:0.3, note:'szybko i dużo miejsca'},
 };
 /* ===== FOOD TRUCK CZAPKA ===== */
 const FOOD={
@@ -695,7 +695,7 @@ const WHERE={czapka:'z Czapki', maciejowa:'w Maciejowej Chacie', ryj:'w Zajeźdz
 const GOALS={
   buty:     {n:'Ciepłe buty',      ic:'🥾', price:40,   note:'droga męczy o 15% mniej'},
   spiwor:   {n:'Śpiwór',           ic:'🛌', price:100,  note:'sen i drzemka dają więcej sił'},
-  auto:     {n:'Auto (stary Golf)',ic:'🚗', price:600,  note:'+40 miejsca, jeździsz dużo szybciej'},
+  auto:     {n:'Auto (stary Golf)',ic:'🚗', price:600,  note:'+100 miejsc, jeździsz dużo szybciej'},
   hulajnoga:{n:'Hulajnoga KuKirin',ic:'🛴', price:1000, note:'szybka jazda, nogi prawie nie bolą'},
   kawalerka:{n:'Kawalerka',        ic:'🏢', price:2000, note:'własny kąt: sen daje pełne siły'},
 };
@@ -769,7 +769,7 @@ const KIT_CAP=40, KIT_RISK=0.15;
 function loadKit(){ try{const k=JSON.parse(localStorage.getItem('menel_kit')||'null'); if(k&&k.p>=0&&k.g>=0)return {p:k.p|0,g:k.g|0}}catch(e){} return {p:0,g:0}; }
 function saveKit(){ try{localStorage.setItem('menel_kit',JSON.stringify(S.kit))}catch(e){} }
 function capFor(has,ride){
-  return BASE_CAP+Object.keys(BAGS).reduce((c,k)=>c+(has[k]?BAGS[k].cap:0),0)+(ride?RIDES[ride].cap:0)+(own('auto')?40:0);
+  return BASE_CAP+Object.keys(BAGS).reduce((c,k)=>c+(has[k]?BAGS[k].cap:0),0)+(ride?RIDES[ride].cap:0)+(own('auto')?100:0);
 }
 function recalcCap(){ S.cap=capFor(S.has,S.ride); }
 /* sprzęt zostaje na kolejne dni */
@@ -1546,7 +1546,7 @@ function startGame(inf){
   if(!seen)showTut();
 }
 /* ten sam numer co WERSJA w sw.js */
-document.getElementById('ver').textContent='v55';
+document.getElementById('ver').textContent='v56';
 S=newState(); render(); soundIcon(); drawMenu();
 addEventListener('pagehide',saveGame);
 </script>
