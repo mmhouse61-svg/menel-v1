@@ -175,6 +175,13 @@ html,body{font-family:'Baloo',system-ui,sans-serif;font-weight:600}
 #map{background:#1d0b36} #mapbar{background:#2e0f55} .ov{background:#1d0b36f2}
 #hero{display:none;position:absolute;left:4%;bottom:5%;height:66%;max-width:70%;object-fit:contain;object-position:left bottom;pointer-events:none;filter:drop-shadow(0 6px 4px #0008)}
 #hero.szuka{height:55%}
+/* noc na ekranach miejsc: siłę (0–1) ustawia render() w --noc */
+#night{display:none;position:absolute;inset:0;pointer-events:none;opacity:var(--noc,0)}
+#scene.art #night{display:block}
+#night div{position:absolute;inset:0;background:linear-gradient(#4a579c,#6e77ae 60%,#7c80aa);mix-blend-mode:multiply}
+#night b{position:absolute;right:6%;top:6%;width:30px;height:30px;border-radius:50%;box-shadow:-8px 5px 0 0 #ffeeb0;filter:drop-shadow(0 0 8px #ffeeb0)}
+#night i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 4px #fff}
+#scene.art #hero{filter:brightness(calc(1 - .2*var(--noc,0))) drop-shadow(0 6px 4px #0008)}
 #scene.art{background-size:cover;background-position:60% 100%}
 #scene.art #hero{display:block}
 #scene.art #sky,#scene.art svg.city,#scene.art #vign,#scene.art #grain{display:none}
@@ -261,6 +268,7 @@ html,body{font-family:'Baloo',system-ui,sans-serif;font-weight:600}
       <div id="sky"></div>
       <svg class="city" id="city" viewBox="0 0 600 260" preserveAspectRatio="xMidYMax slice"></svg>
       <div id="vign"></div><div id="grain"></div>
+      <div id="night"><div></div><b></b><i style="left:8%;top:26%"></i><i style="left:19%;top:14%"></i><i style="left:34%;top:5%"></i><i style="left:57%;top:17%"></i><i style="left:70%;top:4%"></i><i style="left:78%;top:24%"></i><i style="left:96%;top:16%"></i></div>
       <img id="hero" alt="">
       <div id="rain"></div>
       <div id="locname"><h1 id="lname"></h1><p id="ldesc"></p><span id="tag"></span></div>
@@ -1187,7 +1195,10 @@ function heroPose(){ const h=document.getElementById('hero'), p=Date.now()<heroU
   h.className=p==='szuka'?'szuka':''; 
   const g=wheels()||S.ride||(S.has.worek?'worek':S.has.torba?'torba':''), f=p+(g?'-'+g:''); // pojazd przed workiem i torbą
   if(h.dataset.p!==f){h.dataset.p=f; h.src=`img/bohater-${f}.webp`;} }
+/* zmierzch 18–19, noc 19–5, świt 5–7 */
+function nightLevel(t){ const h=(t%1440)/60; return h>=19||h<5?1:h>=18?h-18:h<7?(7-h)/2:0; }
 function render(){
+  document.getElementById('scene').style.setProperty('--noc',nightLevel(S.t));
   questExpire();
   const l=L[S.at];
   document.getElementById('clock').textContent=fmt(S.t);
@@ -1298,11 +1309,12 @@ function drawBoard(){
   /* trasa */
   if(SEL){ const pts=[[S.pos.c,S.pos.r],...SEL.path].filter(([c])=>c>=c0&&c<c0+SW).map(([c,r])=>`${OX+(c-c0)*TS+TS/2},${OY+r*TS+TS/2}`).join(' ');
     for(const [col,wd,d] of [[ink,8,''],['#ffd23f',4.5,'7 6']]) o+=`<polyline points="${pts}" fill="none" stroke="${col}" stroke-width="${wd}" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="${d}"/>`; }
-  const top=[], labels=[];
+  const top=[], labels=[], lights=[];
   each((c,r,ch,x,y,id)=>{
     const T=TERR[ch], k=c+','+r;
     o+=`<g class="tile${T.ok?' ok':''}" onclick="tapTile(${c},${r})"><rect x="${x}" y="${y}" width="${TS}" height="${TS}" fill="transparent"/></g>`;
     if(id){ const open=!L[id].open||isOpen(L[id],S.t), art=ART[id], cx=x+TS/2, cy=y+19, sel=SEL&&SEL.c===c&&SEL.r===r;
+      if(open) lights.push([cx,cy]);
       let g=`<g class="tile ok" onclick="tapTile(${c},${r})"><clipPath id="p${c}_${r}"><circle cx="${cx}" cy="${cy}" r="21"/></clipPath><circle cx="${cx+2}" cy="${cy+3}" r="23" fill="#000" opacity=".3"/><circle cx="${cx}" cy="${cy}" r="23.5" fill="${ink}"/><circle cx="${cx}" cy="${cy}" r="22" fill="${sel?'#fff':open?'#ffd23f':'#8a8590'}"/><circle cx="${cx}" cy="${cy}" r="20" fill="#4a2672"/>`;
       g+=art?`<image href="img/${art}.jpg" x="${cx-21}" y="${cy-21}" width="42" height="42" preserveAspectRatio="xMidYMid slice" clip-path="url(#p${c}_${r})" opacity="${open?1:.4}"/>`:`<text x="${cx}" y="${cy+7}" text-anchor="middle" font-size="19">${ICON[id]}</text>`;
       const lw=SHORT[id].length*6+10;
@@ -1329,6 +1341,8 @@ function drawBoard(){
   if(LASTC!==null&&S.pos.c!==LASTC) FACE=S.pos.c<LASTC?-1:1;
   LASTC=S.pos.c;
   o+=`<g pointer-events="none"><ellipse cx="${px-17}" cy="${py+5}" rx="9" ry="4" fill="#000" opacity=".35"/><image transform="translate(${FACE<0?2*(px-17):0} 0) scale(${FACE} 1)" href="img/bohater-stoi.webp" x="${px-30}" y="${py-30}" width="26" height="36"/></g>`;
+  const noc=nightLevel(S.t);
+  if(noc) o+=`<g pointer-events="none" opacity="${noc}"><rect x="${OX}" y="${OY}" width="${W}" height="${H}" rx="10" fill="#0b1550" opacity=".34"/><radialGradient id="nocglow"><stop offset="0" stop-color="#ffd070" stop-opacity=".55"/><stop offset=".55" stop-color="#ffa02a" stop-opacity=".25"/><stop offset="1" stop-color="#ffa02a" stop-opacity="0"/></radialGradient>${lights.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="38" fill="url(#nocglow)" style="mix-blend-mode:screen"/>`).join('')}</g>`;
   const now=Date.now()/1000;
   [[10,1,90,0],[150,.7,120,40],[255,1.25,105,70],[80,.55,140,100],[205,.85,62,25],[40,.65,185,130]].forEach(([y,k,dur,off])=>{
     o+=`<g class="cloud" style="animation-duration:${dur}s;animation-delay:-${((now+off)%dur).toFixed(2)}s"><g transform="translate(0 ${y}) scale(${k})"><path d="M20 40a18 18 0 0 1 12-30a26 26 0 0 1 46-4a20 20 0 0 1 30 12a14 14 0 0 1-4 27H26a8 8 0 0 1-6-5z" fill="#fff"/></g></g>`;
@@ -1530,7 +1544,7 @@ function startGame(inf){
   if(!seen)showTut();
 }
 /* ten sam numer co WERSJA w sw.js */
-document.getElementById('ver').textContent='v53';
+document.getElementById('ver').textContent='v54';
 S=newState(); render(); soundIcon(); drawMenu();
 addEventListener('pagehide',saveGame);
 </script>
