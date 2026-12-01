@@ -1,11 +1,12 @@
 # Stan projektu: Menel: Pobiedziska
-Zaktualizowano: 2026-12-01 00:19
+Zaktualizowano: 2026-12-01 10:57
 
 ## Kierunek
 Przeglądarkowa gra na telefon (poziomo) o zbieraniu butelek z kaucją w Pobiedziskach; tryby „Jeden dzień” (7:00–24:00) i „Bez końca” z celami. Prototyp dla siebie, hostowany jak gry Łucji i Róży. Bez planu biznesowego, cel: grywalna, zbalansowana wersja.
 
 ## Gdzie jesteśmy
-- Online **v50**: https://mmhouse61-svg.github.io/menel-v1/ (repo mmhouse61-svg/menel-v1; push do `main` = wdrożenie, po „wrzuć” od Marcina). Wersja i tryb w menu ☰.
+- Online **v51** (krótsze rowery, wózek 2-kołowy): https://mmhouse61-svg.github.io/menel-v1/ (repo mmhouse61-svg/menel-v1; push do `main` = wdrożenie, po „wrzuć” od Marcina). Wersja i tryb w menu ☰.
+- v51: nowe obrazki z rowerem (`design/styl3/rower2/`). „Szuka, rower+wózek” po 4 przeróbkach ma pełne koło i wózek 2-kołowy, ale rower nadal długawy. Na telefonie nieoceniony.
 - Układ jak wariant 1 w kolorach stylu 3: panel w 1 kolumnie, dolny pasek, Titan One.
 - v50: nowa mapa (asfalt, medaliony z teł, drzewa i domki `public/img/t/`, chmury, bohater obraca się), więcej ulic i rozsunięte miejsca w mieście, deszcz w oknach czasowych.
 - Mapę przed v50 Marcin zaakceptował („super pasuje”). Pogody w grze na telefonie jeszcze nie oglądał.
@@ -14,7 +15,7 @@ Przeglądarkowa gra na telefon (poziomo) o zbieraniu butelek z kaucją w Pobiedz
 - Kod: `public/index.html` + `public/sw.js` (podbij wersję w obu, nowe pliki do PLIKI). [NOTATKI.md](../NOTATKI.md), [BACKLOG.md](../BACKLOG.md).
 
 ## Następny krok
-1. Pograć w v50 na telefonie i spisać 3 rzeczy, które wkurzają (zwłaszcza: długość tras i zmęczenie po rozsunięciu miejsc, częstość deszczu, kratka z ulic, czytelność mapy).
+1. Pograć w v51 na telefonie i spisać 3 rzeczy, które wkurzają (zwłaszcza: długość tras i zmęczenie po rozsunięciu miejsc, częstość deszczu, kratka z ulic, czytelność mapy).
 2. Poprawki z tej listy.
 3. Bohater: idzie, śpi, je, pije.
 4. Potem etap 3: misje w Poznaniu.
@@ -59,13 +60,16 @@ Przeglądarkowa gra na telefon (poziomo) o zbieraniu butelek z kaucją w Pobiedz
 
 - 2026-12-01 — Plansza: ciągła rysowana mapa z asfaltem (w Pobiedziskach nie ma bruku na ulicach); odpadły kafle z teksturami (wariant 3). Nie przerabiamy bez uwag z grania.
 - 2026-12-01 — Deszcz w losowych oknach czasowych, są dni suche (prośba Marcina).
+- 2026-12-01 — Noc w miastach odłożona na parking po demie (decyzja Marcina).
 
 ## Parking pomysłów
+- Noc w miastach (1.12, po demie `design/demo-noc/porownanie.png`): nakładka multiply + księżyc + gwiazdy + światła na mapie. Przy wdrożeniu: księżyc w prawo, ok. 15% jaśniej, światła tylko przy otwartych miejscach, ocenić namalowane słońce.
 - Tła Poznania (po sprawdzeniu stylu na telefonie); wariant nocny teł (deszcz załatwiony nakładką).
 Wszystkie pomysły są w [BACKLOG.md](../BACKLOG.md).
 - Prawdziwa pogoda z Open-Meteo z wpływem na butelki (część punktu „Pogoda”).
 
 ## Blokery / pytania do użytkownika
+- Strażnik (1.12, druga sesja): rower i demo nocy zamiast grania; lista 3 uwag nadal nie powstała.
 - Strażnik: znów cała sesja to wygląd i dodatki (nowa mapa, chmury, pogoda), a zapisany krok „3 uwagi z grania” nie powstał; kolejne funkcje dopiero po tej liście.
 - Do oceny Marcina: rozpoznawalność teł (OKiS zwłaszcza; Maciejowa, Letnisko, Rynek).
 - Prawdziwy sklep w Pobiedziskach i jego godziny: czeka na zrzut.

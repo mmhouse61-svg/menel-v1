@@ -74,3 +74,10 @@
 - Decyzje: asfalt zamiast bruku; kafle odrzucone na rzecz ciągłej mapy.
 - Niedokończone / ryzyka: balans po zmianie tras nieograny; pogoda nieoglądana na telefonie; 4 dzielnice Poznania nieobejrzane; drobna kratka z ulic.
 - Następny krok: pograć w v50 i spisać 3 rzeczy, które wkurzają.
+
+## 2026-12-01 10:57 — Menel: rowery bohatera (v51) i demo nocy
+- Zrobione: 4 obrazki z rowerem przerobione przez codex (krótsze ramy, poprawki koła i wózka); v51 online. Demo nocy (sceny i mapa).
+- Zmienione pliki: public/img/bohater-*rower*.webp, public/index.html, public/sw.js, NOTATKI.md, cukier/; design/ (rower2, demo-noc) lokalnie.
+- Decyzje: noc na parking.
+- Niedokończone / ryzyka: rower w „szuka, rower+wózek” nadal długawy; NOTATKI.md i cukier/ niezacommitowane.
+- Następny krok: pograć w v51 i spisać 3 rzeczy, które wkurzają.
