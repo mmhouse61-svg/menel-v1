@@ -87,3 +87,4 @@ Wymyślone: „Ławka pod blokiem” (start), „Sklep z punktem zwrotu” (godz
 - v50 (1.12): plansza jako ciągła mapa (asfalt, medaliony miejsc, obrazki drzew i domków w public/img/t/, chmury, bohater obraca się przy ruchu w lewo); w mieście więcej ulic i miejsca rozsunięte. Pogoda: słońce/upał na dzień + okna deszczu (35% bez, 25% 30 min, 15% 3 h, 25% dwa razy 10–20 min). Zastępuje deszcz całodzienny z v27 i planszę z kafli.
 - v51 (1.12): nowe obrazki bohatera z rowerem i rower+wózek (krótsze ramy, wózek 2-kołowy); oryginały w design/styl3/rower2/.
 - v52 (1.12): 6 chmur w różnym tempie, animowane fale na wodzie planszy.
+- v53 (1.12): graffiti „Huragan Pobiedziska” na ścianie sklepu (img/sklep.jpg; źródło design/styl3/tlo-sklep-huragan2.png).
