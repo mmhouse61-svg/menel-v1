@@ -100,3 +100,4 @@ Wymyślone: „Ławka pod blokiem” (start), „Sklep z punktem zwrotu” (godz
 - v63 (1.12): tła Wildy (7), autorzy w menu; Giełda na Bema czeka na zdjęcie.
 - v64 (1.12): tła Piątkowa (8), autorzy w menu; zostały Jeżyce i Rataje.
 - v65 (1.12): tła Jeżyc i Ratajów (16); w Poznaniu bez tła została Giełda na Bema (brak zdjęcia).
+- v66 (1.12): tło Giełdy na Bema (zdjęcie od Marcina). Wszystkie 45 teł Poznania gotowe.

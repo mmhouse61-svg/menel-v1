@@ -1269,7 +1269,7 @@ function cityFor(id,t){
    <rect x="468" y="120" width="4" height="140" fill="#1a181e"/><rect x="460" y="116" width="22" height="6" fill="#1a181e"/><circle cx="476" cy="124" r="4" fill="${lamp}"/>
    <rect x="0" y="257" width="600" height="3" fill="#000"/>`;
 }
-const ART={lawka:'lawka',sklep:'sklep',rynek:'rynek',pkp:'dworzec',michal:'kosciol',czapka:'czapka',szuwarek:'szuwarek',skansen:'skansen',biezdruchowo:'biezdruchowo',kazimierz:'kazimierz',maciejowa:'maciejowa',letnisko:'letnisko',duch:'duch',okis:'okis',dobre:'dobre',zlotniczki:'zlotniczki',wronczyn:'wronczyn',kosciolw:'kosciolw',eco:'eco',steszewko:'steszewko',ryj:'zajazd',sklepw:'sklepw',dworzecp:'dworzecp',staryrynek:'staryrynek',browar:'browar',zamek:'zamek',wolnosci:'wolnosci',okraglak:'okraglak',tumski:'tumski',cytadela:'cytadela',zabkap:'zabka',zabkaw:'zabka',zabkapi:'zabka',zabkaj:'zabka',zabkara:'zabka',wildarynek:'wildarynek',wildapark:'wildapark',cegielski:'cegielski',debina:'debina',szyca:'szyca',wartostrada:'wartostrada',hetmanska:'hetmanska',pst:'pst',bloki:'bloki',wieza:'wieza',morasko:'morasko',batorego:'batorego',sobieskiego:'sobieskiego',zurawiniec:'zurawiniec',fort:'fort',jezrynek:'jezrynek',zoo:'zoo',rusalka:'rusalka',teatr:'teatr',rialto:'rialto',botanik:'botanik',golecin:'golecin',solacz:'solacz',malta:'malta',posnania:'posnania',termy:'termy',politechnika:'politechnika',nowezoo:'nowezoo',kopiec:'kopiec',rondorataje:'rondorataje',parkrataje:'parkrataje'};
+const ART={lawka:'lawka',sklep:'sklep',rynek:'rynek',pkp:'dworzec',michal:'kosciol',czapka:'czapka',szuwarek:'szuwarek',skansen:'skansen',biezdruchowo:'biezdruchowo',kazimierz:'kazimierz',maciejowa:'maciejowa',letnisko:'letnisko',duch:'duch',okis:'okis',dobre:'dobre',zlotniczki:'zlotniczki',wronczyn:'wronczyn',kosciolw:'kosciolw',eco:'eco',steszewko:'steszewko',ryj:'zajazd',sklepw:'sklepw',dworzecp:'dworzecp',staryrynek:'staryrynek',browar:'browar',zamek:'zamek',wolnosci:'wolnosci',okraglak:'okraglak',tumski:'tumski',cytadela:'cytadela',zabkap:'zabka',zabkaw:'zabka',zabkapi:'zabka',zabkaj:'zabka',zabkara:'zabka',wildarynek:'wildarynek',wildapark:'wildapark',cegielski:'cegielski',debina:'debina',szyca:'szyca',wartostrada:'wartostrada',hetmanska:'hetmanska',pst:'pst',bloki:'bloki',wieza:'wieza',morasko:'morasko',batorego:'batorego',sobieskiego:'sobieskiego',zurawiniec:'zurawiniec',fort:'fort',jezrynek:'jezrynek',zoo:'zoo',rusalka:'rusalka',teatr:'teatr',rialto:'rialto',botanik:'botanik',golecin:'golecin',solacz:'solacz',malta:'malta',posnania:'posnania',termy:'termy',politechnika:'politechnika',nowezoo:'nowezoo',kopiec:'kopiec',rondorataje:'rondorataje',parkrataje:'parkrataje',bema:'bema'};
 let heroUntil=0;
 /* auto i hulajnoga z celów: pokazujemy to, co kupione później */
 function wheels(){ const a=own('auto'), h=own('hulajnoga'); return a&&h?(S.goals.hulajnoga>=S.goals.auto?'hulajnoga':'auto'):a?'auto':h?'hulajnoga':''; }
@@ -1632,7 +1632,7 @@ function startGame(inf){
   if(!seen)showTut();
 }
 /* ten sam numer co WERSJA w sw.js */
-document.getElementById('ver').textContent='v65';
+document.getElementById('ver').textContent='v66';
 S=newState(); render(); soundIcon(); drawMenu();
 addEventListener('pagehide',saveGame);
 </script>
