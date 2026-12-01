@@ -89,3 +89,4 @@ Wymyślone: „Ławka pod blokiem” (start), „Sklep z punktem zwrotu” (godz
 - v52 (1.12): 6 chmur w różnym tempie, animowane fale na wodzie planszy.
 - v53 (1.12): graffiti „Huragan Pobiedziska” na ścianie sklepu (img/sklep.jpg; źródło design/styl3/tlo-sklep-huragan2.png).
 - v54 (1.12): noc według godziny w grze (zmierzch 18–19, noc 19–5, świt 5–7): nakładka z księżycem i gwiazdami na ekranach miejsc z tłem, na planszy lżejsze przyciemnienie i światła przy otwartych miejscach.
+- v55 (1.12): poprawka świtu i zmierzchu (opacity na warstwach zamiast na #night, bez mlecznej mgły).

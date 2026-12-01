@@ -176,7 +176,9 @@ html,body{font-family:'Baloo',system-ui,sans-serif;font-weight:600}
 #hero{display:none;position:absolute;left:4%;bottom:5%;height:66%;max-width:70%;object-fit:contain;object-position:left bottom;pointer-events:none;filter:drop-shadow(0 6px 4px #0008)}
 #hero.szuka{height:55%}
 /* noc na ekranach miejsc: siłę (0–1) ustawia render() w --noc */
-#night{display:none;position:absolute;inset:0;pointer-events:none;opacity:var(--noc,0)}
+#night{display:none;position:absolute;inset:0;pointer-events:none}
+/* siła na każdej warstwie osobno: opacity na #night odcięłoby multiply od tła i dało mleczną mgłę */
+#night>*{opacity:var(--noc,0)}
 #scene.art #night{display:block}
 #night div{position:absolute;inset:0;background:linear-gradient(#4a579c,#6e77ae 60%,#7c80aa);mix-blend-mode:multiply}
 #night b{position:absolute;right:6%;top:6%;width:30px;height:30px;border-radius:50%;box-shadow:-8px 5px 0 0 #ffeeb0;filter:drop-shadow(0 0 8px #ffeeb0)}
@@ -1544,7 +1546,7 @@ function startGame(inf){
   if(!seen)showTut();
 }
 /* ten sam numer co WERSJA w sw.js */
-document.getElementById('ver').textContent='v54';
+document.getElementById('ver').textContent='v55';
 S=newState(); render(); soundIcon(); drawMenu();
 addEventListener('pagehide',saveGame);
 </script>
