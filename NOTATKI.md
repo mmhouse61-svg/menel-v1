@@ -93,3 +93,4 @@ Wymyślone: „Ławka pod blokiem” (start), „Sklep z punktem zwrotu” (godz
 - v56 (1.12): miejsca: rower +30 (było +5), rower+wózek +60 (+35), auto +100 (+40).
 - v57 (1.12): bohater oddycha/kiwa się, pionek podskakuje; popup zlecenia jako pas z medalionem miejsca z animacją; muzyczki sfx/qstart.mp3 i qdone.mp3 (ElevenLabs).
 - v58 (1.12): panel zleceń w menu ☰ (aktywne albo do wzięcia); przypomnienie pokazuje nagrodę i termin.
+- v59 (1.12): modlitwa w 3 kościołach z popupem „Łaska spłynęła!” i sfx/angel.mp3; Szuwarek, kajak i Czapka 12–20.

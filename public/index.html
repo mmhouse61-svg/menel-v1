@@ -443,10 +443,10 @@ const LOCS = [
   p:2, g:3.5, peak:[12,20]},
  {id:'szuwarek', name:'Kajaki Szuwarek', real:true,
   desc:'Wypożyczalnia kajaków w Złotniczkach. Po spływach w koszach i trzcinach zostają butelki.',
-  p:3, g:2, peak:[11,18]},
+  p:3, g:2, peak:[11,18], open:[12,20]},
  {id:'czapka', name:'Czapka by Mcwik', real:true,
   desc:'Food truck w Złotniczkach. Ludzie jedzą, popijają i zostawiają butelki.',
-  p:2, g:2.5, peak:[17,23]},
+  p:2, g:2.5, peak:[17,23], open:[12,20]},
  {id:'maciejowa', name:'Maciejowa Chata', real:true,
   desc:'Agroturystyka w Złotniczkach. Domowy obiad, a po gościach zostają butelki.',
   p:2, g:2, peak:[13,20]},
@@ -637,11 +637,12 @@ const SFX={
   faint: {w:'sawtooth', v:.1,  n:[[220,0,.25],[165,.25,.25],[110,.5,.5]], vib:[200,100,300]},
   qstart:{w:'triangle', v:.12, n:[[523,0,.1],[659,.1,.1],[784,.2,.2]]},
   qdone: {w:'triangle', v:.15, n:[[523,0,.12],[784,.12,.12],[1047,.24,.35]], vib:60},
+  angel: {w:'sine', v:.12, n:[[523,0,.3],[659,.15,.3],[784,.3,.6]]},
   end:   {w:'triangle', v:.15, n:[[523,0,.18],[392,.18,.18],[262,.36,.5]], vib:80},
 };
 let NOISE;
 /* nagrania z ElevenLabs (public/sfx); syntezator z SFX to zapas, gdy plik się jeszcze nie wczytał */
-const FILES=['step','ride','rummage','find','empty','bottles','cash','eat','drink','stash','rest','wake','faint','bike','bad','luck','deszcz','muzyka','qstart','qdone'];
+const FILES=['step','ride','rummage','find','empty','bottles','cash','eat','drink','stash','rest','wake','faint','bike','bad','luck','deszcz','muzyka','qstart','qdone','angel'];
 const ALIAS={buy:'cash'}, VOL={step:.35,ride:.3,empty:1.6,bad:.6}, BUF={};
 function loadSfx(){
   FILES.forEach(n=>fetch(`sfx/${n}.mp3`).then(r=>r.arrayBuffer())
@@ -921,8 +922,8 @@ function isOpen(l,t){if(!l.open)return true;const h=hod(t),[a,b]=hoursOf(l,t);re
 /* sezon z prawdziwej daty: latem nad jeziorami więcej butelek, od listopada do marca mniej */
 const LAKES=['dobre','biezdruchowo','zlotniczki','szuwarek','eco'];
 const season=(m=new Date().getMonth()+1)=>m>=6&&m<=8?{k:1.5,txt:'☀ Lato: nad wodą tłumy i więcej butelek.'}:m>=11||m<=3?{k:.5,txt:'❄ Zimno: nad wodą pusto, butelek mało.'}:{k:1,txt:''};
-/* kajaki: tylko 9–19 w grze, cały rok */
-const kajakOpen=t=>hod(t)>=9&&hod(t)<19;
+/* kajaki: tylko 12–20 w grze, cały rok */
+const kajakOpen=t=>hod(t)>=12&&hod(t)<20;
 const seasonK=l=>LAKES.includes(l.id)?season().k:1;
 
 /* pogoda losowana na każdy dzień gry; upał tylko od maja do września. b = butelki, e = zużycie sił */
@@ -1025,7 +1026,7 @@ function buy(item){
     if(S.cash<pr)return log(`Brakuje na: ${r.n.toLowerCase()}.`,'bad');
     S.cash-=pr; S.ride=item; saveGear(); recalcCap(); passTime(10);
     sfx('buy'); log(`Kupujesz: ${r.n.toLowerCase()}. Pojemność ${S.cap}.`,'good'); }
-  if(MENU[S.at]&&MENU[S.at][item]){ const j=MENU[S.at][item]; if(item==='kajak'&&!kajakOpen(S.t))return log('Kajaki: czynne 9–19.','bad'); if(S.cash<j.price)return log(`Brakuje na: ${j.n.toLowerCase()}.`,'bad');
+  if(MENU[S.at]&&MENU[S.at][item]){ const j=MENU[S.at][item]; if(item==='kajak'&&!kajakOpen(S.t))return log('Kajaki: czynne 12–20.','bad'); if(S.cash<j.price)return log(`Brakuje na: ${j.n.toLowerCase()}.`,'bad');
     S.cash-=j.price; S.hp=Math.min(100,S.hp+j.hp); passTime(j.min); sfx(item==='kajak'?'rest':'eat'); log(item==='kajak'?`Godzina na kajaku, cisza i woda. +${j.hp} sił`:`${j.n} ${WHERE[S.at]}. +${j.hp} sił`,'good'); }
   if(item==='piwo'){ if(S.cash<4)return log('Brakuje.','bad'); S.cash-=4; S.hp=Math.min(100,S.hp+35); S.bagG++; passTime(15); sfx('drink'); log(`${S.at==='ryj'?'Piwo w zajeździe.':'Piwo na ławce przed sklepem.'} +35 sił i jedna butelka więcej do zwrotu.`,'good'); }
   render();
@@ -1051,12 +1052,14 @@ function unstash(){
   log(`Bierzesz z kitrunku: ${p} plastik, ${g} szkło.`,'good');
   render();
 }
-/* modlitwa w kościele we Wronczynie: raz dziennie, żeby nie zastąpiła jedzenia i snu */
+/* modlitwa w każdym kościele: raz dziennie łącznie, żeby nie zastąpiła jedzenia i snu */
+const CHURCHES=['michal','duch','kosciolw'];
 const PRAY_HP=25;
 function pray(){
-  if(S.at!=='kosciolw'||S.prayed===dayNo())return;
+  if(!CHURCHES.includes(S.at)||S.prayed===dayNo())return;
   S.prayed=dayNo(); passTime(15); if(S.over)return;
-  S.hp=Math.min(100,S.hp+PRAY_HP); sfx('luck'); log(`Chwila ciszy w ławce. Lżej na duszy. +${PRAY_HP} sił`,'good'); render();
+  S.hp=Math.min(100,S.hp+PRAY_HP); sfx('angel'); log(`Chwila ciszy w ławce. Lżej na duszy. +${PRAY_HP} sił`,'good'); render();
+  banner(ART[S.at],'ŁASKA SPŁYNĘŁA!',L[S.at].name,'„Anioł Stróż odhaczył cię na liście. Powiedział, że na dziś wystarczy, bo jeszcze zaczniesz unosić się nad ławką i kto pozbiera butelki? Wróć jutro.”',[`⚡ +${PRAY_HP} sił`,'⏳ następna jutro'],[['Amen!','closeQuest()']],true);
 }
 function rest(){
   passTime(60); if(S.over)return;
@@ -1116,9 +1119,13 @@ const questHere=()=>Object.keys(QUESTS).find(k=>QUESTS[k].at===S.at);
 const questDone=id=>S.qd&&S.qd[id]===dayNo();
 const questReady=id=>S.q&&S.q.id===id&&(id==='zbychu'?S.bagG>=GLASS_QUEST:!!S.q.got);
 function questPopup(id,title,txt,chips,btns,done){
-  const n=QUESTS[id], art=ART[n.at], q=document.getElementById('quest');
+  const n=QUESTS[id]; banner(ART[n.at],title,n.who,txt,chips,btns,done);
+}
+/* pas przez ekran: zlecenia i modlitwa */
+function banner(art,title,who,txt,chips,btns,done){
+  const q=document.getElementById('quest');
   document.getElementById('qtitle').textContent=title;
-  document.getElementById('qwho').textContent=n.who;
+  document.getElementById('qwho').textContent=who;
   document.getElementById('qtxt').innerHTML=txt;
   document.getElementById('qchips').innerHTML=chips.map(c=>`<span>${c}</span>`).join('');
   document.getElementById('qbtns').innerHTML=btns.map(([t,f])=>`<button class="btn" onclick="${f}"><b>${t}</b></button>`).join('');
@@ -1304,7 +1311,7 @@ function render(){
         ${(l.nogear?[]:Object.keys(BAGS)).filter(k=>!S.has[k]).map(k=>`<button class="btn" onclick="buy('${k}')" ${o&&S.cash>=BAGS[k].price?'':'disabled'}><b>${BAGS[k].ic} ${BAGS[k].n}</b><small>${zl(BAGS[k].price)} · +${BAGS[k].cap} miejsca</small></button>`).join('')}
         ${(l.nogear?[]:ridesOffered()).map(k=>`<button class="btn" onclick="buy('${k}')" ${o&&S.cash>=ridePrice(k)?'':'disabled'}><b>${RIDES[k].ic} ${RIDES[k].n}</b><small>${zl(ridePrice(k))}${S.ride&&k==='rowerwozek'?' (dopłata)':''} · +${RIDES[k].cap} miejsca · ${RIDES[k].note}</small></button>`).join('')}`;
   }
-  const m=MENU[l.id]; if(m) a+=Object.keys(m).map(k=>{const zamk=k==='kajak'&&!kajakOpen(S.t); return `<button class="btn" onclick="buy('${k}')" ${S.cash>=m[k].price&&!zamk?'':'disabled'}><b>${m[k].ic} ${m[k].n}</b><small>${zamk?'czynne 9–19':`${zl(m[k].price)} · +${m[k].hp} sił`}</small></button>`}).join('');
+  const m=MENU[l.id]; if(m) a+=Object.keys(m).map(k=>{const zamk=!isOpen(l,S.t); return `<button class="btn" onclick="buy('${k}')" ${S.cash>=m[k].price&&!zamk?'':'disabled'}><b>${m[k].ic} ${m[k].n}</b><small>${zamk?`czynne ${hoursTxt(l,S.t)}`:`${zl(m[k].price)} · +${m[k].hp} sił`}</small></button>`}).join('');
   if(l.sleep){
     const kn=S.kit.p+S.kit.g;
     a+=`<button class="btn" onclick="stash()" ${(S.bagP+S.bagG)&&kn<KIT_CAP?'':'disabled'}><b>📦 Przykitraj butelki</b><small>5 min · kitrunek ${kn}/${KIT_CAP}</small></button>
@@ -1315,7 +1322,7 @@ function render(){
   if(qid&&(S.q?S.q.id===qid:!questDone(qid))) a+=`<button class="btn" onclick="questTalk()"><b>❗ ${QUESTS[qid].who}</b><small>${questReady(qid)?'odbierz nagrodę':'porozmawiaj'}</small></button>`;
   if(l.id==='sklep'&&S.q&&S.q.id==='pani'&&!S.q.got) a+=`<button class="btn" onclick="questTalk()" ${isOpen(l,S.t)?'':'disabled'}><b>👜 Weź zakupy</b><small>dla starszej pani</small></button>`;
   if(l.id==='dworzecp'||(l.id==='pkp'&&pozOpen())) a+=`<button class="btn" onclick="trainPopup()"><b>🚆 Pociąg</b><small>${l.id==='pkp'?'do Poznania':'do Pobiedzisk'}</small></button>`;
-  if(l.id==='kosciolw') a+=`<button class="btn" onclick="pray()" ${S.prayed===dayNo()?'disabled':''}><b>🙏 Pomódl się</b><small>${S.prayed===dayNo()?'dziś już byłeś':`15 min · +${PRAY_HP} sił`}</small></button>`;
+  if(CHURCHES.includes(l.id)) a+=`<button class="btn" onclick="pray()" ${S.prayed===dayNo()?'disabled':''}><b>🙏 Pomódl się</b><small>${S.prayed===dayNo()?'dziś już byłeś':`15 min · +${PRAY_HP} sił`}</small></button>`;
   a+=`<button class="btn" onclick="rest()"><b>💤 Odpocznij</b><small>60 min · +${restGain()} sił</small></button>`;
   if(canSleep()) a+=`<button class="btn" onclick="sleepNight()"><b>🌙 Śpij do rana</b><small>pobudka 7:00</small></button>`;
   if(S.inf){const nx=Object.keys(GOALS).find(k=>!own(k));
@@ -1614,7 +1621,7 @@ function startGame(inf){
   if(!seen)showTut();
 }
 /* ten sam numer co WERSJA w sw.js */
-document.getElementById('ver').textContent='v58';
+document.getElementById('ver').textContent='v59';
 S=newState(); render(); soundIcon(); drawMenu();
 addEventListener('pagehide',saveGame);
 </script>
