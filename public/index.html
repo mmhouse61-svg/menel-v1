@@ -391,7 +391,7 @@ html,body{font-family:'Baloo',system-ui,sans-serif;font-weight:600}
   <button class="btn" onclick="closeBurger();showTut()"><b>? Pomoc</b><small>jak grać</small></button>
   <button class="btn reset" onclick="resetAll(this)"><b>Zacznij od zera</b><small>kasuje zapisy, sprzęt, kitrunek i rekord</small></button>
   <p style="font-size:11px;opacity:.75">Grafiki: tła rynku, dworca i kościoła to przerobione (AI) zdjęcia z Wikimedia Commons: Gorofil, Koefbac, Dariusz Sieczkowski (CC BY-SA 4.0), Wojciech Czombik (CC BY-SA 3.0). Te trzy przeróbki udostępniamy na CC BY-SA 4.0.</p>
-  <p style="font-size:11px;opacity:.75">Poznań (przeróbki AI zdjęć z Wikimedia Commons): Koefbac (dworzec), Michał Beim (Żabka), Diego Delso (Zamek) – CC BY-SA 4.0; Mains (Stary Rynek), Tomasta1 (Okrąglak), Magda Felis (Ostrów Tumski) – CC BY-SA 3.0 pl; A.Savin (Stary Browar) – CC BY-SA 3.0; Igor123121 (Plac Wolności) – CC BY 4.0; Mister No (Cytadela) – CC BY 3.0. Przeróbki udostępniamy na CC BY-SA 4.0.</p>
+  <p style="font-size:11px;opacity:.75">Poznań (przeróbki AI zdjęć z Wikimedia Commons): Koefbac (dworzec), Diego Delso (Zamek) – CC BY-SA 4.0; Mains (Stary Rynek), Tomasta1 (Okrąglak), Magda Felis (Ostrów Tumski) – CC BY-SA 3.0 pl; Tommy Jantarek (kamienica z Żabką), A.Savin (Stary Browar) – CC BY-SA 3.0; Igor123121 (Plac Wolności) – CC BY 4.0; Mister No (Cytadela) – CC BY 3.0. Przeróbki udostępniamy na CC BY-SA 4.0.</p>
   <br><button class="btn" onclick="closeBurger()"><b>Wróć do gry</b></button>
 </div></div>
 
@@ -1628,7 +1628,7 @@ function startGame(inf){
   if(!seen)showTut();
 }
 /* ten sam numer co WERSJA w sw.js */
-document.getElementById('ver').textContent='v61';
+document.getElementById('ver').textContent='v62';
 S=newState(); render(); soundIcon(); drawMenu();
 addEventListener('pagehide',saveGame);
 </script>
