@@ -173,8 +173,42 @@ html,body{font-family:'Baloo',system-ui,sans-serif;font-weight:600}
 #locname h1{text-shadow:0 2px 0 #2a0d4d,2px 0 0 #2a0d4d,-2px 0 0 #2a0d4d,0 -2px 0 #2a0d4d,0 4px 0 #2a0d4d}
 #tag{background:#35135ecc} #log div{background:#2a0d4de0}
 #map{background:#1d0b36} #mapbar{background:#2e0f55} .ov{background:#1d0b36f2}
+/* popup zlecenia: pas przez ekran z medalionem miejsca */
+#quest.ov{background:#1d0b36b8;padding:0;overflow:hidden;animation:qfade .2s both}
+#qband{position:relative;display:flex;align-items:center;gap:4vw;width:106vw;padding:18px 8vw;text-align:left;transform:rotate(-2deg);background:linear-gradient(#6a2bb0,#3a1266);border-top:6px solid #ffd23f;border-bottom:6px solid #ffd23f;box-shadow:0 0 0 5px #2a0d4d;animation:qband .38s cubic-bezier(.2,1.3,.4,1) both}
+#quest.done #qband{background:linear-gradient(#2f9e44,#14602a)}
+#qmed{flex:none;width:min(52vh,28vw);height:min(52vh,28vw);border-radius:50%;border:6px solid #2a0d4d;box-shadow:0 0 0 5px #ffd23f;background:#4a1c80 center/cover;animation:qmed .55s .2s cubic-bezier(.2,1.5,.4,1) both}
+#qbody{flex:1;min-width:0;max-width:600px}
+#quest h2{font-family:'Titan',sans-serif;font-weight:400;letter-spacing:0;color:#ffd23f;font-size:clamp(24px,8vh,40px);line-height:1.05;margin:0;text-shadow:0 3px 0 #2a0d4d,2px 0 0 #2a0d4d,-2px 0 0 #2a0d4d,0 -2px 0 #2a0d4d;animation:qslam .35s .3s cubic-bezier(.3,1.6,.5,1) both}
+#qwho{font-family:'Titan',sans-serif;color:#e6d4ff;margin-top:4px;animation:qup .3s .42s both}
+#quest p{color:#fff;font-weight:700;animation:qup .3s .5s both}
+#qchips{display:flex;flex-wrap:wrap;gap:6px}
+#qchips span{background:#1d0b36;border:2px solid #8a4fc4;border-radius:99px;padding:2px 12px;font-weight:800;font-size:14px;color:#fff;animation:qpop .3s both}
+#qchips span:nth-child(1){animation-delay:.6s}#qchips span:nth-child(2){animation-delay:.7s}#qchips span:nth-child(3){animation-delay:.8s}
+#qbtns{animation:qup .3s .75s both}
+#quest .btn{margin:10px 6px 0 0;padding:8px 22px}
+#quest .btn:first-child{background:linear-gradient(#ffe14d,#ffb81c);border-color:#2a0d4d;box-shadow:0 4px 0 #2a0d4d}
+#quest .btn:first-child b{color:#2a0d4d}
+#qrays{display:none;position:absolute;left:50%;top:50%;width:200vmax;height:200vmax;margin:-100vmax 0 0 -100vmax;background:repeating-conic-gradient(#ffd23f30 0 8deg,transparent 8deg 18deg);animation:qspin 24s linear infinite}
+#quest.done #qrays{display:block}
+@keyframes qfade{from{opacity:0}}
+@keyframes qband{from{transform:translateX(-110vw) rotate(-8deg)}}
+@keyframes qmed{from{transform:scale(0) rotate(-200deg)}}
+@keyframes qslam{from{transform:scale(2.4);opacity:0}}
+@keyframes qup{from{transform:translateY(12px);opacity:0}}
+@keyframes qpop{from{transform:scale(0)}}
+@keyframes qspin{to{transform:rotate(1turn)}}
+@media (prefers-reduced-motion:reduce){#quest *,#quest{animation:none!important}}
 #hero{display:none;position:absolute;left:4%;bottom:5%;height:66%;max-width:70%;object-fit:contain;object-position:left bottom;pointer-events:none;filter:drop-shadow(0 6px 4px #0008)}
 #hero.szuka{height:55%}
+/* ruch bohatera: oddycha stojąc, kiwa się przy grzebaniu; stopy zostają w miejscu */
+#hero{transform-origin:30% 100%;animation:oddech 3.2s ease-in-out infinite}
+#hero.szuka{animation:grzebie .38s ease-in-out infinite}
+@keyframes oddech{50%{transform:scale(.994,1.018)}}
+@keyframes grzebie{25%{transform:rotate(1.6deg)}75%{transform:rotate(-1.2deg) scale(1.01,.985)}}
+/* pionek na planszy podskakuje */
+.pawn{animation:kroki .9s ease-in-out infinite}
+@keyframes kroki{50%{transform:translateY(-2.5px)}}
 /* noc na ekranach miejsc: siłę (0–1) ustawia render() w --noc */
 #night{display:none;position:absolute;inset:0;pointer-events:none}
 /* siła na każdej warstwie osobno: opacity na #night odcięłoby multiply od tła i dało mleczną mgłę */
@@ -326,11 +360,13 @@ html,body{font-family:'Baloo',system-ui,sans-serif;font-weight:600}
   <button class="btn" onclick="closeGoals()"><b>Wróć</b></button>
 </div></div>
 
-<div class="ov" id="quest"><div class="box">
-  <h3 id="qtitle"></h3>
-  <p id="qtxt"></p>
-  <div id="qbtns"></div>
-</div></div>
+<div class="ov" id="quest">
+  <div id="qrays"></div>
+  <div id="qband">
+    <div id="qmed"></div>
+    <div id="qbody"><h2 id="qtitle"></h2><div id="qwho"></div><p id="qtxt"></p><div id="qchips"></div><div id="qbtns"></div></div>
+  </div>
+</div>
 
 <div class="ov" id="burger"><div class="box">
   <h2>MENU</h2>
@@ -586,11 +622,13 @@ const SFX={
   buy:   {w:'triangle', v:.15, n:[[523,0,.09],[784,.09,.16]], vib:20},
   bad:   {w:'sawtooth', v:.08, n:[[196,0,.14],[139,.14,.22]], vib:[60,40,60]},
   faint: {w:'sawtooth', v:.1,  n:[[220,0,.25],[165,.25,.25],[110,.5,.5]], vib:[200,100,300]},
+  qstart:{w:'triangle', v:.12, n:[[523,0,.1],[659,.1,.1],[784,.2,.2]]},
+  qdone: {w:'triangle', v:.15, n:[[523,0,.12],[784,.12,.12],[1047,.24,.35]], vib:60},
   end:   {w:'triangle', v:.15, n:[[523,0,.18],[392,.18,.18],[262,.36,.5]], vib:80},
 };
 let NOISE;
 /* nagrania z ElevenLabs (public/sfx); syntezator z SFX to zapas, gdy plik się jeszcze nie wczytał */
-const FILES=['step','ride','rummage','find','empty','bottles','cash','eat','drink','stash','rest','wake','faint','bike','bad','luck','deszcz','muzyka'];
+const FILES=['step','ride','rummage','find','empty','bottles','cash','eat','drink','stash','rest','wake','faint','bike','bad','luck','deszcz','muzyka','qstart','qdone'];
 const ALIAS={buy:'cash'}, VOL={step:.35,ride:.3,empty:1.6,bad:.6}, BUF={};
 function loadSfx(){
   FILES.forEach(n=>fetch(`sfx/${n}.mp3`).then(r=>r.arrayBuffer())
@@ -1053,11 +1091,16 @@ function questExpire(){
 const questHere=()=>Object.keys(QUESTS).find(k=>QUESTS[k].at===S.at);
 const questDone=id=>S.qd&&S.qd[id]===dayNo();
 const questReady=id=>S.q&&S.q.id===id&&(id==='zbychu'?S.bagG>=GLASS_QUEST:!!S.q.got);
-function questPopup(title,txt,btns){
+function questPopup(id,title,txt,chips,btns,done){
+  const n=QUESTS[id], art=ART[n.at], q=document.getElementById('quest');
   document.getElementById('qtitle').textContent=title;
+  document.getElementById('qwho').textContent=n.who;
   document.getElementById('qtxt').innerHTML=txt;
-  document.getElementById('qbtns').innerHTML=btns.map(([n,f])=>`<button class="btn" onclick="${f}"><b>${n}</b></button>`).join(' ');
-  document.getElementById('quest').classList.add('on');
+  document.getElementById('qchips').innerHTML=chips.map(c=>`<span>${c}</span>`).join('');
+  document.getElementById('qbtns').innerHTML=btns.map(([t,f])=>`<button class="btn" onclick="${f}"><b>${t}</b></button>`).join('');
+  document.getElementById('qmed').style.backgroundImage=art?`url(img/${art}.jpg)`:'';
+  q.classList.toggle('done',!!done);
+  q.classList.add('on');
 }
 function closeQuest(){ document.getElementById('quest').classList.remove('on'); }
 /* po dojściu na miejsce i spod przycisku „Porozmawiaj” */
@@ -1065,11 +1108,12 @@ function questTalk(){
   questExpire(); if(S.over)return;
   if(S.q&&S.q.id==='pani'&&!S.q.got&&S.at==='sklep'&&isOpen(L.sklep,S.t)){ S.q.got=true; sfx('buy'); log('Odbierasz zakupy dla starszej pani.','good'); render(); return; }
   const id=questHere(); if(!id)return; const n=QUESTS[id];
-  const pay=`${zl(n.pay)}${n.hp?` i +${n.hp} sił`:''}`;
-  if(questReady(id))return questPopup(n.who,`${n.thx}<br><b>+${pay}</b>`,[['Odbierz nagrodę','questFinish()']]);
-  if(S.q&&S.q.id===id)return questPopup(n.who,`„I jak?” Twoje zadanie: ${questStep().txt}.`,[['Jasne','closeQuest()']]);
+  const reward=[`💰 ${zl(n.pay)}`,...(n.hp?[`⚡ +${n.hp} sił`]:[])];
+  if(questReady(id)){ sfx('qdone'); return questPopup(id,'ZLECENIE WYKONANE!',n.thx,reward,[['Odbierz nagrodę','questFinish()']],true); }
+  if(S.q&&S.q.id===id)return questPopup(id,'I JAK TAM?',`Twoje zadanie: ${questStep().txt}.`,[],[['Jasne','closeQuest()']]);
   if(S.q||questDone(id))return;
-  questPopup(n.who,`${n.ask}<br>Nagroda: <b>${pay}</b> · ${n.time?`masz ${n.time/60} godziny`:'do północy'}`,[['Biorę',`questTake('${id}')`],['Nie teraz','closeQuest()']]);
+  sfx('qstart');
+  questPopup(id,'NOWE ZLECENIE',n.ask,[...reward,n.time?`⏳ ${n.time/60} godz.`:'⏳ do północy'],[['Biorę!',`questTake('${id}')`],['Nie teraz','closeQuest()']]);
 }
 function questTake(id){
   if(S.q||questDone(id))return closeQuest();
@@ -1342,7 +1386,7 @@ function drawBoard(){
   const px=OX+(S.pos.c-c0)*TS+(TS-2)/2, py=OY+S.pos.r*TS+(TS-2)/2;
   if(LASTC!==null&&S.pos.c!==LASTC) FACE=S.pos.c<LASTC?-1:1;
   LASTC=S.pos.c;
-  o+=`<g pointer-events="none"><ellipse cx="${px-17}" cy="${py+5}" rx="9" ry="4" fill="#000" opacity=".35"/><image transform="translate(${FACE<0?2*(px-17):0} 0) scale(${FACE} 1)" href="img/bohater-stoi.webp" x="${px-30}" y="${py-30}" width="26" height="36"/></g>`;
+  o+=`<g pointer-events="none"><ellipse cx="${px-17}" cy="${py+5}" rx="9" ry="4" fill="#000" opacity=".35"/><g class="pawn"><image transform="translate(${FACE<0?2*(px-17):0} 0) scale(${FACE} 1)" href="img/bohater-stoi.webp" x="${px-30}" y="${py-30}" width="26" height="36"/></g></g>`;
   const noc=nightLevel(S.t);
   if(noc) o+=`<g pointer-events="none" opacity="${noc}"><rect x="${OX}" y="${OY}" width="${W}" height="${H}" rx="10" fill="#0b1550" opacity=".34"/><radialGradient id="nocglow"><stop offset="0" stop-color="#ffd070" stop-opacity=".55"/><stop offset=".55" stop-color="#ffa02a" stop-opacity=".25"/><stop offset="1" stop-color="#ffa02a" stop-opacity="0"/></radialGradient>${lights.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="38" fill="url(#nocglow)" style="mix-blend-mode:screen"/>`).join('')}</g>`;
   const now=Date.now()/1000;
@@ -1546,7 +1590,7 @@ function startGame(inf){
   if(!seen)showTut();
 }
 /* ten sam numer co WERSJA w sw.js */
-document.getElementById('ver').textContent='v56';
+document.getElementById('ver').textContent='v57';
 S=newState(); render(); soundIcon(); drawMenu();
 addEventListener('pagehide',saveGame);
 </script>
