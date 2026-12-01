@@ -15,6 +15,7 @@ Przeglądarkowa gra na telefon (poziomo) o zbieraniu butelek z kaucją w Pobiedz
 - Kod: `public/index.html` + `public/sw.js` (podbij wersję w obu, nowe pliki do PLIKI). [NOTATKI.md](../NOTATKI.md), [BACKLOG.md](../BACKLOG.md).
 
 ## Następny krok
+0. Tła Poznania dzielnicami (decyzja 1.12): zacząć od „Dworzec i centrum”, lista w BACKLOG.md „Tła Poznania”.
 1. Pograć w v60 na telefonie i spisać 3 rzeczy, które wkurzają (zwłaszcza: długość tras i zmęczenie po rozsunięciu miejsc, częstość deszczu, kratka z ulic, czytelność mapy).
 2. Poprawki z tej listy.
 3. Bohater: idzie, śpi, je, pije.
