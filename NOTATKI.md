@@ -98,3 +98,4 @@ Wymyślone: „Ławka pod blokiem” (start), „Sklep z punktem zwrotu” (godz
 - v61 (1.12): tła Poznania „Dworzec i centrum” (8 miejsc + wspólna Żabka dla 5), autorzy w menu; źródła w design/poznan.
 - v62 (1.12): Żabka w Poznaniu to parter kamienicy Leitgebera, szyld po prawej (bohater stoi z lewej i nie zasłania).
 - v63 (1.12): tła Wildy (7), autorzy w menu; Giełda na Bema czeka na zdjęcie.
+- v64 (1.12): tła Piątkowa (8), autorzy w menu; zostały Jeżyce i Rataje.

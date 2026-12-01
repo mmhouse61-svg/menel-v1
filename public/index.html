@@ -393,6 +393,7 @@ html,body{font-family:'Baloo',system-ui,sans-serif;font-weight:600}
   <p style="font-size:11px;opacity:.75">Grafiki: tła rynku, dworca i kościoła to przerobione (AI) zdjęcia z Wikimedia Commons: Gorofil, Koefbac, Dariusz Sieczkowski (CC BY-SA 4.0), Wojciech Czombik (CC BY-SA 3.0). Te trzy przeróbki udostępniamy na CC BY-SA 4.0.</p>
   <p style="font-size:11px;opacity:.75">Poznań (przeróbki AI zdjęć z Wikimedia Commons): Koefbac (dworzec), Diego Delso (Zamek) – CC BY-SA 4.0; Mains (Stary Rynek), Tomasta1 (Okrąglak), Magda Felis (Ostrów Tumski) – CC BY-SA 3.0 pl; Tommy Jantarek (kamienica z Żabką), A.Savin (Stary Browar) – CC BY-SA 3.0; Igor123121 (Plac Wolności) – CC BY 4.0; Mister No (Cytadela) – CC BY 3.0. Przeróbki udostępniamy na CC BY-SA 4.0.</p>
   <p style="font-size:11px;opacity:.75">Wilda (przeróbki AI zdjęć z Wikimedia Commons): MOs810 (Rynek Wildecki, CC BY-SA 3.0); Koefbac (Park Jana Pawła II, CC BY-SA 4.0); Koefbac (Cegielski, CC BY-SA 4.0); MOs810 (Łęgi Dębińskie, CC BY-SA 4.0); Radomil (Stadion Szyca, CC BY-SA 3.0); MOs810 (Wartostrada, CC BY-SA 4.0); Andrzej Błaszczak (Hetmańska, CC BY-SA 4.0). Przeróbki udostępniamy na CC BY-SA 4.0.</p>
+  <p style="font-size:11px;opacity:.75">Piątkowo (przeróbki AI zdjęć z Wikimedia Commons): MOs810 (Pętla PST, CC BY-SA 4.0); Rzuwig (Blokowisko, Public domain); MOs810 (Wieża, CC BY-SA 4.0); Kapsuglan (Morasko, CC BY-SA 3.0); Kapsuglan (Os. Batorego, CC BY-SA 4.0); MOs810 (Os. Sobieskiego, CC BY-SA 4.0); MOs810 (Żurawiniec, CC BY-SA 4.0); Rzuwig (Fort V, Public domain). Przeróbki udostępniamy na CC BY-SA 4.0.</p>
   <br><button class="btn" onclick="closeBurger()"><b>Wróć do gry</b></button>
 </div></div>
 
@@ -1266,7 +1267,7 @@ function cityFor(id,t){
    <rect x="468" y="120" width="4" height="140" fill="#1a181e"/><rect x="460" y="116" width="22" height="6" fill="#1a181e"/><circle cx="476" cy="124" r="4" fill="${lamp}"/>
    <rect x="0" y="257" width="600" height="3" fill="#000"/>`;
 }
-const ART={lawka:'lawka',sklep:'sklep',rynek:'rynek',pkp:'dworzec',michal:'kosciol',czapka:'czapka',szuwarek:'szuwarek',skansen:'skansen',biezdruchowo:'biezdruchowo',kazimierz:'kazimierz',maciejowa:'maciejowa',letnisko:'letnisko',duch:'duch',okis:'okis',dobre:'dobre',zlotniczki:'zlotniczki',wronczyn:'wronczyn',kosciolw:'kosciolw',eco:'eco',steszewko:'steszewko',ryj:'zajazd',sklepw:'sklepw',dworzecp:'dworzecp',staryrynek:'staryrynek',browar:'browar',zamek:'zamek',wolnosci:'wolnosci',okraglak:'okraglak',tumski:'tumski',cytadela:'cytadela',zabkap:'zabka',zabkaw:'zabka',zabkapi:'zabka',zabkaj:'zabka',zabkara:'zabka',wildarynek:'wildarynek',wildapark:'wildapark',cegielski:'cegielski',debina:'debina',szyca:'szyca',wartostrada:'wartostrada',hetmanska:'hetmanska'};
+const ART={lawka:'lawka',sklep:'sklep',rynek:'rynek',pkp:'dworzec',michal:'kosciol',czapka:'czapka',szuwarek:'szuwarek',skansen:'skansen',biezdruchowo:'biezdruchowo',kazimierz:'kazimierz',maciejowa:'maciejowa',letnisko:'letnisko',duch:'duch',okis:'okis',dobre:'dobre',zlotniczki:'zlotniczki',wronczyn:'wronczyn',kosciolw:'kosciolw',eco:'eco',steszewko:'steszewko',ryj:'zajazd',sklepw:'sklepw',dworzecp:'dworzecp',staryrynek:'staryrynek',browar:'browar',zamek:'zamek',wolnosci:'wolnosci',okraglak:'okraglak',tumski:'tumski',cytadela:'cytadela',zabkap:'zabka',zabkaw:'zabka',zabkapi:'zabka',zabkaj:'zabka',zabkara:'zabka',wildarynek:'wildarynek',wildapark:'wildapark',cegielski:'cegielski',debina:'debina',szyca:'szyca',wartostrada:'wartostrada',hetmanska:'hetmanska',pst:'pst',bloki:'bloki',wieza:'wieza',morasko:'morasko',batorego:'batorego',sobieskiego:'sobieskiego',zurawiniec:'zurawiniec',fort:'fort'};
 let heroUntil=0;
 /* auto i hulajnoga z celów: pokazujemy to, co kupione później */
 function wheels(){ const a=own('auto'), h=own('hulajnoga'); return a&&h?(S.goals.hulajnoga>=S.goals.auto?'hulajnoga':'auto'):a?'auto':h?'hulajnoga':''; }
@@ -1629,7 +1630,7 @@ function startGame(inf){
   if(!seen)showTut();
 }
 /* ten sam numer co WERSJA w sw.js */
-document.getElementById('ver').textContent='v63';
+document.getElementById('ver').textContent='v64';
 S=newState(); render(); soundIcon(); drawMenu();
 addEventListener('pagehide',saveGame);
 </script>
