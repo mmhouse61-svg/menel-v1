@@ -79,5 +79,5 @@
 - Zrobione: 4 obrazki z rowerem przerobione przez codex (krótsze ramy, poprawki koła i wózka); v51 online. Demo nocy (sceny i mapa).
 - Zmienione pliki: public/img/bohater-*rower*.webp, public/index.html, public/sw.js, NOTATKI.md, cukier/; design/ (rower2, demo-noc) lokalnie.
 - Decyzje: noc na parking.
-- Niedokończone / ryzyka: rower w „szuka, rower+wózek” nadal długawy; NOTATKI.md i cukier/ niezacommitowane.
+- Niedokończone / ryzyka: rower w „szuka, rower+wózek” nadal długawy; commit stanu lokalny, bez push.
 - Następny krok: pograć w v51 i spisać 3 rzeczy, które wkurzają.
