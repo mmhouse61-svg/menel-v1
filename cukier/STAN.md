@@ -1,25 +1,23 @@
 # Stan projektu: Menel: Pobiedziska
-Zaktualizowano: 2026-12-01 10:57
+Zaktualizowano: 2026-12-01 18:57
 
 ## Kierunek
 Przeglądarkowa gra na telefon (poziomo) o zbieraniu butelek z kaucją w Pobiedziskach; tryby „Jeden dzień” (7:00–24:00) i „Bez końca” z celami. Prototyp dla siebie, hostowany jak gry Łucji i Róży. Bez planu biznesowego, cel: grywalna, zbalansowana wersja.
 
 ## Gdzie jesteśmy
-- Online **v60** (naprawiony pociąg; v59: modlitwa w 3 kościołach, godziny 12–20; v58: panel zleceń w menu; v57: animacje bohatera, nowy popup zleceń z muzyką; v56: więcej miejsca; v55: poprawiony świt; v54: noc od 19; v53: graffiti Huraganu; v52: 6 chmur, ruch wody; v51: krótsze rowery): https://mmhouse61-svg.github.io/menel-v1/ (repo mmhouse61-svg/menel-v1; push do `main` = wdrożenie, po „wrzuć” od Marcina). Wersja i tryb w menu ☰.
-- v51: nowe obrazki z rowerem (`design/styl3/rower2/`). „Szuka, rower+wózek” po 4 przeróbkach ma pełne koło i wózek 2-kołowy, ale rower nadal długawy. Na telefonie nieoceniony.
-- Układ jak wariant 1 w kolorach stylu 3: panel w 1 kolumnie, dolny pasek, Titan One.
-- v50: nowa mapa (asfalt, medaliony z teł, drzewa i domki `public/img/t/`, chmury, bohater obraca się), więcej ulic i rozsunięte miejsca w mieście, deszcz w oknach czasowych.
-- Mapę przed v50 Marcin zaakceptował („super pasuje”). Pogody w grze na telefonie jeszcze nie oglądał.
-- Obejrzane na zrzutach: miasto, wsie, Dworzec; 4 dzielnice Poznania nie. Poznań bez teł (emotki w medalionach).
-- Grafiki: `codex exec` (wycinanie ffmpeg, PNG; webp nie konwertuje, brak PIL); dźwięki ElevenLabs; źródła w `design/` poza gitem (kopia demo `design/demo-plansza3`, niepotrzebna).
-- Kod: `public/index.html` + `public/sw.js` (podbij wersję w obu, nowe pliki do PLIKI). [NOTATKI.md](../NOTATKI.md), [BACKLOG.md](../BACKLOG.md).
+- Online **v60**: https://mmhouse61-svg.github.io/menel-v1/ (repo mmhouse61-svg/menel-v1; push do `main` = wdrożenie, po „wrzuć” od Marcina). Wersja w menu ☰.
+- Od v51 do v60: krótsze rowery, 6 chmur i ruch wody, graffiti Huraganu, noc, więcej miejsca w pojazdach, animacje bohatera, popup-pas (zlecenia, modlitwa, pociąg) z dźwiękami, panel zleceń w menu, modlitwa w 3 kościołach, Szuwarek i Czapka 12–20, naprawiony pociąg.
+- Popup `banner()` jest wspólny dla zleceń, modlitwy i pociągu: po zmianie sprawdzić wszystkie trzy (od v57 do v59 pociąg nie działał).
+- Na telefonie Claude nic nie testował; zrzuty z headless Chrome (nagrania wymagają lokalnego serwera, nie file://).
+- Poznań: 45 miejsc bez teł (emotki). Plan 5 dzielnic po 9 w [BACKLOG.md](../BACKLOG.md) „Tła Poznania”.
+- Grafiki: `codex exec` (wycinanie ffmpeg, `cwebp`); dźwięki ElevenLabs (flow rZ9nVBSBpBzelH0yYYeb, ok. 17 kredytów za efekt); źródła w `design/` poza gitem.
+- Kod: `public/index.html` + `public/sw.js` (podbij wersję w obu, nowe pliki do listy w sw.js). [NOTATKI.md](../NOTATKI.md).
 
 ## Następny krok
-0. Tła Poznania dzielnicami (decyzja 1.12): zacząć od „Dworzec i centrum”, lista w BACKLOG.md „Tła Poznania”.
-1. Pograć w v60 na telefonie i spisać 3 rzeczy, które wkurzają (zwłaszcza: długość tras i zmęczenie po rozsunięciu miejsc, częstość deszczu, kratka z ulic, czytelność mapy).
-2. Poprawki z tej listy.
-3. Bohater: idzie, śpi, je, pije.
-4. Potem etap 3: misje w Poznaniu.
+1. **Tła Poznania, „Dworzec i centrum”** (9 miejsc): zdjęcia z Wikimedii, autorzy w menu ☰, wygenerować, pokazać, czekać na „wrzuć”.
+2. Kolejne dzielnice: Wilda, Piątkowo, Jeżyce, Rataje.
+3. Pograć na telefonie i spisać 3 rzeczy, które wkurzają (długość tras, balans po nowych pojemnościach, noc, czytelność).
+4. Misje z backlogu (10 propozycji) po uwagach z grania.
 
 ## Decyzje
 - 2026-11-30 — Cel „Hulajnoga KuKirin” 1000 zł: szybka jazda, prawie bez zmęczenia, bez miejsca na butelki; bohater pokazuje auto albo hulajnogę (kupione później).
@@ -66,13 +64,15 @@ Przeglądarkowa gra na telefon (poziomo) o zbieraniu butelek z kaucją w Pobiedz
 - 2026-12-01 — Miejsca: rower +30, wózek +30, rower+wózek +60, auto +100 (prośba Marcina); ocenić po graniu, czy nie za łatwo.
 - 2026-12-01 — Popup zlecenia w wariancie 3 (pas przez ekran z medalionem), z animacją i muzyką; 10 misji czeka w BACKLOG.md.
 - 2026-12-01 — Szuwarek, kajak i Czapka otwarte 12–20 (zastępuje kajak 9–19). Modlitwa w 3 kościołach, raz dziennie łącznie.
+- 2026-12-01 — Tła Poznania robimy teraz, dzielnicami, od centrum; Żabki mają jedną wspólną grafikę (zastępuje parking „po sprawdzeniu na telefonie”).
 
 ## Parking pomysłów
-- Tła Poznania (po sprawdzeniu stylu na telefonie); osobne nocne tła niepotrzebne (noc i deszcz załatwione nakładką).
+- Osobne nocne tła niepotrzebne (noc i deszcz załatwione nakładką).
 Wszystkie pomysły są w [BACKLOG.md](../BACKLOG.md).
 - Prawdziwa pogoda z Open-Meteo z wpływem na butelki (część punktu „Pogoda”).
 
 ## Blokery / pytania do użytkownika
+- Strażnik (1.12, cały dzień): v51–v60 to same dodatki, lista 3 uwag z grania nadal nie powstała, a przed nią rusza duża praca nad tłami Poznania.
 - Strażnik (1.12, druga sesja): rower i demo nocy zamiast grania; lista 3 uwag nadal nie powstała.
 - Strażnik: znów cała sesja to wygląd i dodatki (nowa mapa, chmury, pogoda), a zapisany krok „3 uwagi z grania” nie powstał; kolejne funkcje dopiero po tej liście.
 - Do oceny Marcina: rozpoznawalność teł (OKiS zwłaszcza; Maciejowa, Letnisko, Rynek).

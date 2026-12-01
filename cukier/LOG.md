@@ -81,3 +81,10 @@
 - Decyzje: noc na parking.
 - Niedokończone / ryzyka: rower w „szuka, rower+wózek” nadal długawy; commit stanu lokalny, bez push.
 - Następny krok: pograć w v51 i spisać 3 rzeczy, które wkurzają.
+
+## 2026-12-01 18:57 — Menel: dodatki v52–v60 i plan teł Poznania
+- Zrobione: chmury i woda, graffiti Huraganu, noc, pojemności, animacje, nowy popup i panel zleceń, modlitwa z chórem, godziny 12–20, naprawa pociągu. Online v60.
+- Zmienione pliki: public/ (index.html, sw.js, img/sklep.jpg, sfx/qstart, qdone, angel), BACKLOG.md, NOTATKI.md, cukier/; design/ lokalnie.
+- Decyzje: noc jako nakładka od 18; popup w wariancie 3; tła Poznania dzielnicami od centrum (prośba Marcina).
+- Niedokończone / ryzyka: nic nieograne na telefonie przez Claude; balans po większych pojemnościach nieznany; tła Poznania niezaczęte.
+- Następny krok: tła „Dworzec i centrum” (lista w BACKLOG.md).
