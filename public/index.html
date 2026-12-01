@@ -71,6 +71,9 @@ button{font:inherit;color:inherit}
 #mapbar .btn{min-height:36px;padding:6px 14px;text-align:center}
 .tile.ok{cursor:pointer}
 .cloud{pointer-events:none;opacity:.38;animation:cloud linear infinite}
+/* woda na planszy */
+.wave{pointer-events:none;animation:wave ease-in-out infinite alternate}
+@keyframes wave{from{transform:translate(-4px,1px);opacity:.35}to{transform:translate(4px,-1.5px);opacity:1}}
 @keyframes cloud{from{transform:translateX(-180px)}to{transform:translateX(860px)}}
 .tc{fill:#aaa396;font-size:12px;text-anchor:middle;font-family:inherit}
 .tc.on{fill:#ffcf7a;font-weight:bold;text-anchor:end;font-size:12px;paint-order:stroke;stroke:#000;stroke-width:2.5px}
@@ -1271,7 +1274,9 @@ function drawBoard(){
     o+=`<rect x="${x-grow}" y="${y-grow}" width="${TS+2*grow}" height="${TS+2*grow}" rx="17" fill="${col}"/>`;
     if(at(c+1,r)==='W') o+=`<rect x="${x+TS/2}" y="${y-grow}" width="${TS}" height="${TS+2*grow}" fill="${col}"/>`;
     if(at(c,r+1)==='W') o+=`<rect x="${x-grow}" y="${y+TS/2}" width="${TS+2*grow}" height="${TS}" fill="${col}"/>`; });
-  each((c,r,ch,x,y)=>{ if(ch==='W') o+=`<path d="M${x+8} ${y+16}q6 -5 12 0t12 0M${x+16} ${y+32}q5 -4 10 0t10 0" stroke="#8fd0ee" fill="none" stroke-width="1.6" stroke-linecap="round"/>`; });
+  /* fale kołyszą się i migoczą; ujemne opóźnienie z zegara, żeby przerysowanie nie zaczynało od zera */
+  const wave=(d,dur,off,col)=>`<path class="wave" style="animation-duration:${dur}s;animation-delay:-${((Date.now()/1000+off)%(dur*2)).toFixed(2)}s" d="${d}" stroke="${col}" fill="none" stroke-width="1.6" stroke-linecap="round"/>`;
+  each((c,r,ch,x,y)=>{ if(ch==='W') o+=wave(`M${x+8} ${y+16}q6 -5 12 0t12 0`,1.8,rnd(c,r,11)*4,'#8fd0ee')+wave(`M${x+16} ${y+32}q5 -4 10 0t10 0`,2.4,rnd(c,r,12)*5,'#bfe6f8'); });
   /* asfalt: łączy sąsiednie pola ulic i miejsca */
   const road=(c,r)=>{const ch=at(c,r);return ch==='R'};
   let segs='';
@@ -1325,7 +1330,7 @@ function drawBoard(){
   LASTC=S.pos.c;
   o+=`<g pointer-events="none"><ellipse cx="${px-17}" cy="${py+5}" rx="9" ry="4" fill="#000" opacity=".35"/><image transform="translate(${FACE<0?2*(px-17):0} 0) scale(${FACE} 1)" href="img/bohater-stoi.webp" x="${px-30}" y="${py-30}" width="26" height="36"/></g>`;
   const now=Date.now()/1000;
-  [[10,1,90,0],[150,.7,120,40],[255,1.25,105,70],[80,.55,140,100]].forEach(([y,k,dur,off])=>{
+  [[10,1,90,0],[150,.7,120,40],[255,1.25,105,70],[80,.55,140,100],[205,.85,62,25],[40,.65,185,130]].forEach(([y,k,dur,off])=>{
     o+=`<g class="cloud" style="animation-duration:${dur}s;animation-delay:-${((now+off)%dur).toFixed(2)}s"><g transform="translate(0 ${y}) scale(${k})"><path d="M20 40a18 18 0 0 1 12-30a26 26 0 0 1 46-4a20 20 0 0 1 30 12a14 14 0 0 1-4 27H26a8 8 0 0 1-6-5z" fill="#fff"/></g></g>`;
   });
   o+=linkArrows(scr);
@@ -1525,7 +1530,7 @@ function startGame(inf){
   if(!seen)showTut();
 }
 /* ten sam numer co WERSJA w sw.js */
-document.getElementById('ver').textContent='v51';
+document.getElementById('ver').textContent='v52';
 S=newState(); render(); soundIcon(); drawMenu();
 addEventListener('pagehide',saveGame);
 </script>
