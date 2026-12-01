@@ -1279,6 +1279,8 @@ function heroPose(){ const h=document.getElementById('hero'), p=Date.now()<heroU
   if(h.dataset.p!==f){h.dataset.p=f; h.src=`img/bohater-${f}.webp`;} }
 /* zmierzch 18–19, noc 19–5, świt 5–7 */
 function nightLevel(t){ const h=(t%1440)/60; return h>=19||h<5?1:h>=18?h-18:h<7?(7-h)/2:0; }
+const _h={};
+function setH(id,h){ if(_h[id]===h)return; _h[id]=h; document.getElementById(id).innerHTML=h; }
 function render(){
   document.getElementById('scene').style.setProperty('--noc',nightLevel(S.t));
   questExpire();
@@ -1286,7 +1288,7 @@ function render(){
   document.getElementById('clock').textContent=fmt(S.t);
   const dzien=S.inf?`dzień ${dayNo()} · ${['niedz.','pon.','wt.','śr.','czw.','pt.','sob.'][dow(S.t)]}`:new Date().toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long'});
   const wx=weather();
-  document.getElementById('day').innerHTML=`<img class="hi" src="img/i/kalendarz.png" alt=""> ${dzien} <img class="hi" src="img/i/${S.wx.now}.png" alt=""> ${wx.n}`;
+  setH('day',`<img class="hi" src="img/i/kalendarz.png" alt=""> ${dzien} <img class="hi" src="img/i/${S.wx.now}.png" alt=""> ${wx.n}`);
   document.getElementById('cash').textContent=zl(S.cash);
   const hp=Math.max(0,S.hp);
   const hpEl=document.getElementById('hp'); hpEl.style.width=hp+'%'; hpEl.style.background=hp<25?'var(--blood)':hp<50?'var(--sodium)':'var(--green)';
@@ -1294,7 +1296,7 @@ function render(){
   document.getElementById('best').textContent=zl(best);
   document.querySelector('#hud .rec').style.display=S.inf?'none':'';
   document.getElementById('sky').style.background=skyFor(S.t);
-  document.getElementById('city').innerHTML=cityFor(l.id,S.t);
+  setH('city',cityFor(l.id,S.t));
   const wies=!screenOf(S.pos.c); /* ekran 0 = wsie */
   const art=l.tile?(l.id==='ulica'?(wies?'szosa':'ulica'):(l.id==='las'?'zarosla':'trawnik')+(wies?'-wies':'')):ART[l.id], sc=document.getElementById('scene');
   sc.classList.toggle('art',!!art); sc.classList.toggle('deszcz',wx===WEATHER.deszcz); sc.style.backgroundImage=art?`url(img/${art}.jpg)`:'';
@@ -1303,7 +1305,7 @@ function render(){
   document.getElementById('lname').textContent=home?'Twoja kawalerka':l.name;
   document.getElementById('ldesc').textContent=home?'18 metrów, kaloryfer, drzwi na klucz. Butelki zbierasz już z przyzwyczajenia.':l.desc+(LAKES.includes(l.id)&&season().txt?' '+season().txt:'');
   document.getElementById('tag').textContent=l.tile?'po drodze':l.real?'miejsce prawdziwe':'miejsce wymyślone';
-  document.getElementById('log').innerHTML=S.log.map(x=>`<div class="${x.c}">${x.t}</div>`).join('');
+  setH('log',S.log.map(x=>`<div class="${x.c}">${x.t}</div>`).join(''));
   const pl=S.pools[l.id];
   const hint = pl.searched>=2?'wyczyszczone':pl.searched>=1?'przeszukane':'nietknięte';
   let a=`<button class="btn" onclick="search()" ${(!isOpen(l,S.t)&&l.id==='skansen')?'disabled':''}><b>🔍 Przeszukaj</b><small>${SEARCH_MIN} min · ${hint}</small></button>
@@ -1333,10 +1335,10 @@ function render(){
   if(S.inf){const nx=Object.keys(GOALS).find(k=>!own(k));
     a+=`<button class="btn wide" onclick="showGoals()"><b>🎯 Cele</b><small>${nx?`${GOALS[nx].ic} ${GOALS[nx].n}: ${zl(S.cash)} / ${zl(GOALS[nx].price)}`:'wszystko zdobyte'}</small>${nx?`<span class="gbar"><i style="width:${Math.min(100,S.cash/GOALS[nx].price*100)}%"></i></span>`:''}</button>`;}
   if(l.id==='skansen'&&!isOpen(l,S.t)) a+=`<button class="btn wide" disabled><b>Skansen zamknięty</b><small>czynny 8:00–20:00</small></button>`;
-  document.getElementById('actions').innerHTML=ico(a);
+  setH('actions',ico(a));
   const n=S.bagP+S.bagG;
   const [gi,gn]=wheels()==='auto'?['auto','Auto']:wheels()?['hulajnoga','Hulajnoga']:S.ride?(S.ride==='rower'?['rower','Rower']:S.ride==='wozek'?['wozek','Wózek']:['rower','Rower+wózek']):S.has.worek?['worek','Worek']:S.has.torba?['torba','Torba']:['reklamowka','Reklamówka'];
-  document.getElementById('bag').innerHTML=`<div class="it">${img('plastik')} Plastik × <em>${S.bagP}</em></div><div class="it">${img('szklo')} Szkło × <em>${S.bagG}</em></div><div class="it">${img(gi)} ${gn} <em>${n}/${S.cap}</em></div>`;
+  setH('bag',`<div class="it">${img('plastik')} Plastik × <em>${S.bagP}</em></div><div class="it">${img('szklo')} Szkło × <em>${S.bagG}</em></div><div class="it">${img(gi)} ${gn} <em>${n}/${S.cap}</em></div>`);
   saveGame();
 }
 /* rysowane ikony zamiast emotek w prawym panelu */
@@ -1353,7 +1355,7 @@ function toggleMap(on){
 function drawBoard(){
   const onPath={}, cum={}; let acc=0;
   if(SEL) SEL.path.forEach(([c,r])=>{acc+=stepCost(c,r).e; onPath[c+','+r]=1; cum[c+','+r]=acc;});
-  let o='';
+  let o='', hit='', clouds='';
   const scr=screenOf(S.pos.c), c0=scr*SW;
   /* DEMO: ciągła mapa - najpierw teren, potem pola i miejsca */
   const at=(c,r)=>(c<c0||c>=c0+SW||r<0||r>=ROWS)?null:GRID[r][c];
@@ -1388,13 +1390,14 @@ function drawBoard(){
     if(ch==='H') o+=spr('h'+(1+((c*3+r)%4)),x+22,y+43,46);
   });
   o+=`<rect x="${OX}" y="${OY}" width="${W}" height="${H}" fill="#ff7a3c" opacity=".09"/></g>`;
+  const stat=o; o='';
   /* trasa */
   if(SEL){ const pts=[[S.pos.c,S.pos.r],...SEL.path].filter(([c])=>c>=c0&&c<c0+SW).map(([c,r])=>`${OX+(c-c0)*TS+TS/2},${OY+r*TS+TS/2}`).join(' ');
-    for(const [col,wd,d] of [[ink,8,''],['#ffd23f',4.5,'7 6']]) o+=`<polyline points="${pts}" fill="none" stroke="${col}" stroke-width="${wd}" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="${d}"/>`; }
+    for(const [col,wd,d] of [[ink,8,''],['#ffd23f',4.5,'7 6']]) o+=`<polyline pointer-events="none" points="${pts}" fill="none" stroke="${col}" stroke-width="${wd}" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="${d}"/>`; }
   const top=[], labels=[], lights=[];
   each((c,r,ch,x,y,id)=>{
     const T=TERR[ch], k=c+','+r;
-    o+=`<g class="tile${T.ok?' ok':''}" onclick="tapTile(${c},${r})"><rect x="${x}" y="${y}" width="${TS}" height="${TS}" fill="transparent"/></g>`;
+    hit+=`<g class="tile${T.ok?' ok':''}" onclick="tapTile(${c},${r})"><rect x="${x}" y="${y}" width="${TS}" height="${TS}" fill="transparent"/></g>`;
     if(id){ const open=!L[id].open||isOpen(L[id],S.t), art=ART[id], cx=x+TS/2, cy=y+19, sel=SEL&&SEL.c===c&&SEL.r===r;
       if(open) lights.push([cx,cy]);
       let g=`<g class="tile ok" onclick="tapTile(${c},${r})"><clipPath id="p${c}_${r}"><circle cx="${cx}" cy="${cy}" r="21"/></clipPath><circle cx="${cx+2}" cy="${cy+3}" r="23" fill="#000" opacity=".3"/><circle cx="${cx}" cy="${cy}" r="23.5" fill="${ink}"/><circle cx="${cx}" cy="${cy}" r="22" fill="${sel?'#fff':open?'#ffd23f':'#8a8590'}"/><circle cx="${cx}" cy="${cy}" r="20" fill="#4a2672"/>`;
@@ -1427,11 +1430,14 @@ function drawBoard(){
   if(noc) o+=`<g pointer-events="none" opacity="${noc}"><rect x="${OX}" y="${OY}" width="${W}" height="${H}" rx="10" fill="#0b1550" opacity=".34"/><radialGradient id="nocglow"><stop offset="0" stop-color="#ffd070" stop-opacity=".55"/><stop offset=".55" stop-color="#ffa02a" stop-opacity=".25"/><stop offset="1" stop-color="#ffa02a" stop-opacity="0"/></radialGradient>${lights.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="38" fill="url(#nocglow)" style="mix-blend-mode:screen"/>`).join('')}</g>`;
   const now=Date.now()/1000;
   [[10,1,90,0],[150,.7,120,40],[255,1.25,105,70],[80,.55,140,100],[205,.85,62,25],[40,.65,185,130]].forEach(([y,k,dur,off])=>{
-    o+=`<g class="cloud" style="animation-duration:${dur}s;animation-delay:-${((now+off)%dur).toFixed(2)}s"><g transform="translate(0 ${y}) scale(${k})"><path d="M20 40a18 18 0 0 1 12-30a26 26 0 0 1 46-4a20 20 0 0 1 30 12a14 14 0 0 1-4 27H26a8 8 0 0 1-6-5z" fill="#fff"/></g></g>`;
+    clouds+=`<g class="cloud" style="animation-duration:${dur}s;animation-delay:-${((now+off)%dur).toFixed(2)}s"><g transform="translate(0 ${y}) scale(${k})"><path d="M20 40a18 18 0 0 1 12-30a26 26 0 0 1 46-4a20 20 0 0 1 30 12a14 14 0 0 1-4 27H26a8 8 0 0 1-6-5z" fill="#fff"/></g></g>`;
   });
   o+=linkArrows(scr);
   document.getElementById('mapsvg').setAttribute('viewBox',scr<2?'-44 0 888 360':'-44 -34 888 426');
-  document.getElementById('mapsvg').innerHTML=o;
+  const sv=document.getElementById('mapsvg');
+  /* teren, drzewa i chmury przerysowujemy tylko przy zmianie ekranu; co krok zmienia się wyłącznie warstwa #bdy (bez migania) */
+  if(sv._k!==scr||!sv.querySelector('#bdy')){ sv.innerHTML=`<g id="bst">${stat}${hit}</g><g id="bdy"></g><g id="bcl" pointer-events="none">${clouds}</g>`; sv._k=scr; }
+  document.getElementById('bdy').innerHTML=o;
 }
 function planTo(c,r){
   const path=findPath(S.pos.c,S.pos.r,c,r); if(!path)return null;
@@ -1632,7 +1638,7 @@ function startGame(inf){
   if(!seen)showTut();
 }
 /* ten sam numer co WERSJA w sw.js */
-document.getElementById('ver').textContent='v66';
+document.getElementById('ver').textContent='v67';
 S=newState(); render(); soundIcon(); drawMenu();
 addEventListener('pagehide',saveGame);
 </script>
