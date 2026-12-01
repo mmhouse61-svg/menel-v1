@@ -84,7 +84,7 @@ Zasady jak obecne zlecenia (jedno naraz, popup, termin). Rodzaje: zanieś, znajd
 
 ## Tła Poznania — dzielnicami (od 1.12.2026)
 Tylko ze zdjęć (Wikimedia z autorem w menu ☰). Styl jak istniejące public/img/*.jpg (1280×720, codex exec, wzór w design/styl3/tlo-*.png). Klucze dopisać do ART i do listy plików w sw.js. Żabki: jedna wspólna grafika. Po każdej dzielnicy pokazać i czekać na „wrzuć”.
-- [ ] Dworzec i centrum (9): Poznań Główny [dworzecp]; Żabka na Dworcu [zabkap]; Stary Rynek [staryrynek]; Stary Browar [browar]; Zamek Cesarski [zamek]; Plac Wolności [wolnosci]; Okrąglak [okraglak]; Ostrów Tumski [tumski]; Park Cytadela [cytadela]
+- [x] Dworzec i centrum (9): Poznań Główny [dworzecp]; Żabka na Dworcu [zabkap]; Stary Rynek [staryrynek]; Stary Browar [browar]; Zamek Cesarski [zamek]; Plac Wolności [wolnosci]; Okrąglak [okraglak]; Ostrów Tumski [tumski]; Park Cytadela [cytadela]
 - [ ] Wilda (9): Żabka (Wilda) [zabkaw]; Rynek Wildecki [wildarynek]; Park Jana Pawła II [wildapark]; Zakłady Cegielskiego [cegielski]; Łęgi Dębińskie [debina]; Stadion Szyca [szyca]; Wartostrada [wartostrada]; Giełda na Bema [bema]; Wiadukt na Hetmańskiej [hetmanska]
 - [ ] Piątkowo (9): Żabka (Piątkowo) [zabkapi]; Pętla PST [pst]; Blokowisko [bloki]; Wieża na Piątkowie [wieza]; Kampus Morasko [morasko]; Osiedle Batorego [batorego]; Osiedle Sobieskiego [sobieskiego]; Rezerwat Żurawiniec [zurawiniec]; Fort V [fort]
 - [ ] Jeżyce (9): Żabka (Jeżyce) [zabkaj]; Rynek Jeżycki [jezrynek]; Stare Zoo [zoo]; Jezioro Rusałka [rusalka]; Teatr Nowy [teatr]; Kino Rialto [rialto]; Ogród Botaniczny [botanik]; Stadion na Golęcinie [golecin]; Park Sołacki [solacz]

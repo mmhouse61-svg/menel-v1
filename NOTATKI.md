@@ -95,3 +95,4 @@ Wymyślone: „Ławka pod blokiem” (start), „Sklep z punktem zwrotu” (godz
 - v58 (1.12): panel zleceń w menu ☰ (aktywne albo do wzięcia); przypomnienie pokazuje nagrodę i termin.
 - v59 (1.12): modlitwa w 3 kościołach z popupem „Łaska spłynęła!” i sfx/angel.mp3; Szuwarek, kajak i Czapka 12–20.
 - v60 (1.12): naprawiony pociąg (od v57 popup się nie otwierał); przy brakach popup z listą wymagań.
+- v61 (1.12): tła Poznania „Dworzec i centrum” (8 miejsc + wspólna Żabka dla 5), autorzy w menu; źródła w design/poznan.
