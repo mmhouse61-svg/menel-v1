@@ -68,3 +68,16 @@ Rozmiar: S = jedna krótka sesja, M = jedna sesja, L = kilka sesji.
 - [x] Dźwięki i wibracja
 - [x] Samouczek w 3 dymkach
 - [x] Czytelność na telefonie, opis nie zasłania planszy
+
+## Misje poboczne — 10 propozycji (1.12.2026)
+Zasady jak obecne zlecenia (jedno naraz, popup, termin). Rodzaje: zanieś, znajdź, przynieś butelki. Nagrody do oceny w grze.
+1. Kibic Huraganu (Sklep): szalik do OKiS przed meczem — 8 zł, +10 sił
+2. Kościelny (św. Michał): znicze ze sklepu — 6 zł, +15 sił
+3. Wędkarz (Dobre): znajdź spławik w Biezdruchowie — 10 zł
+4. Kolejarz (Dworzec): plecak na Rynek — 12 zł
+5. Przewodniczka (Skansen): 10 plastikowych — 8 zł, zupa +20 sił
+6. Kajakarz (Szuwarek): znajdź wiosło w Dobrem — darmowy kajak, +50 sił
+7. Kucharka (Maciejowa Chata): 12 szklanych — 15 zł, obiad +30 sił
+8. Gospodarz (Wronczyn): części ze sklepu w Pobiedziskach — 18 zł
+9. Karczmarz (Zajazd pod Świńskim Ryjem): pies Burek przy Pomniku — 10 zł, golonka +40 sił
+10. Letniczka (Letnisko): list do Pana z działki (OKiS) — 7 zł, kawa +15 sił
