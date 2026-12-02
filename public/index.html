@@ -174,6 +174,17 @@ html,body{font-family:'Baloo',system-ui,sans-serif;font-weight:600}
 #locname h1{text-shadow:0 2px 0 #2a0d4d,2px 0 0 #2a0d4d,-2px 0 0 #2a0d4d,0 -2px 0 #2a0d4d,0 4px 0 #2a0d4d}
 #tag{background:#35135ecc} #log div{background:#2a0d4de0}
 #map{background:#1d0b36} #mapbar{background:#2e0f55} .ov{background:#1d0b36f2}
+/* menu: jedna kolumna, wszystkie przyciski tej samej szerokości, od góry */
+#burger,#prog{align-items:flex-start}
+#burger .box{width:100%;max-width:440px;margin:0 auto;text-align:center}
+#prog .box{max-width:900px;margin:0 auto;text-align:left}
+#prog>.box>.btn{max-width:440px}
+#burger .btn,#prog>.box>.btn{display:block;width:100%;margin:0 0 8px;text-align:left;box-sizing:border-box}
+#burger .btn.reset{margin-left:0}
+#burger h2,#prog h2{margin-top:6px}
+#qpanel{display:block;margin:6px 0 0}
+#qpanel .qcard,#qpanel .qcard:not(.on){width:100%;flex:none;margin:0 0 8px;box-sizing:border-box}
+#qpanel .qhead{margin:6px 0}
 /* osiągnięcia i statystyki (projekt: design/osiagniecia) */
 #prog .box{max-width:900px;width:100%;text-align:left}
 #prog .ptop{display:flex;align-items:center;gap:10px;margin-bottom:8px}
@@ -423,9 +434,10 @@ html,body{font-family:'Baloo',system-ui,sans-serif;font-weight:600}
 </div>
 
 <div class="ov" id="burger"><div class="box">
+  <button class="btn" onclick="closeBurger()"><b>▶ Wróć do gry</b></button>
   <h2>MENU</h2>
   <p style="color:var(--dim)"><span id="mode"></span> · wersja <span id="ver"></span></p>
-  <div id="qpanel"></div>
+  <button class="btn" onclick="openZlec()"><b>📋 Zlecenia</b><small id="zlecsmall"></small></button>
   <button class="btn" onclick="openProg('ach')"><b>🏆 Osiągnięcia</b><small id="achsmall"></small></button>
   <button class="btn" onclick="openProg('stat')"><b>📊 Statystyki</b><small>ostatnie dni i całość gry</small></button>
   <button class="btn" onclick="openMenu()"><b>💾 Zapisz i wyjdź</b><small>do ekranu startowego</small></button>
@@ -439,14 +451,14 @@ html,body{font-family:'Baloo',system-ui,sans-serif;font-weight:600}
   <p style="font-size:11px;opacity:.75">Piątkowo (przeróbki AI zdjęć z Wikimedia Commons): MOs810 (Pętla PST, CC BY-SA 4.0); Rzuwig (Blokowisko, Public domain); MOs810 (Wieża, CC BY-SA 4.0); Kapsuglan (Morasko, CC BY-SA 3.0); Kapsuglan (Os. Batorego, CC BY-SA 4.0); MOs810 (Os. Sobieskiego, CC BY-SA 4.0); MOs810 (Żurawiniec, CC BY-SA 4.0); Rzuwig (Fort V, Public domain). Przeróbki udostępniamy na CC BY-SA 4.0.</p>
   <p style="font-size:11px;opacity:.75">Jeżyce (przeróbki AI zdjęć z Wikimedia Commons): Radomil (Rynek Jeżycki, CC BY-SA 3.0); Koroniec (Stare Zoo, CC BY-SA 4.0); Yxyv (Rusałka, CC BY-SA 4.0); Radomil (Teatr Nowy, CC BY-SA 3.0); Radomil (Rialto, CC BY-SA 3.0); Radomil (Ogród Botaniczny, CC BY-SA 3.0); Koefbac (Golęcin, CC BY-SA 4.0); Radomil talk (Park Sołacki, CC BY-SA 3.0). Przeróbki udostępniamy na CC BY-SA 4.0.</p>
   <p style="font-size:11px;opacity:.75">Rataje (przeróbki AI zdjęć z Wikimedia Commons): Koefbac (Malta, CC BY-SA 4.0); MOs810 (Posnania, CC BY-SA 4.0); Rzuwig (Termy, CC BY-SA 3.0); Koefbac (Politechnika, CC BY-SA 4.0); Kapitel (Nowe Zoo, CC0); Radomil (Kopiec Wolności, CC BY-SA 3.0); Rzuwig (Rondo Rataje, CC BY-SA 3.0); Koefbac (Park Rataje, CC BY-SA 4.0). Przeróbki udostępniamy na CC BY-SA 4.0.</p>
-  <br><button class="btn" onclick="closeBurger()"><b>Wróć do gry</b></button>
 </div></div>
 
 <div class="ov" id="prog"><div class="box">
-  <div class="ptop"><h2>MENU · PROGRES</h2><div class="tabs"><button class="tab on" data-t="ach" onclick="progTab('ach')">🏆 Osiągnięcia</button><button class="tab" data-t="stat" onclick="progTab('stat')">📊 Statystyki</button></div></div>
+  <button class="btn" onclick="closeProg()"><b>◀ Wróć do menu</b></button>
+  <div class="ptop"><h2>PROGRES</h2><div class="tabs"><button class="tab on" data-t="ach" onclick="progTab('ach')">🏆 Osiągnięcia</button><button class="tab" data-t="stat" onclick="progTab('stat')">📊 Statystyki</button><button class="tab" data-t="zlec" onclick="progTab('zlec')">📋 Zlecenia</button></div></div>
   <div class="pane on" id="pg-ach"><div class="sum"><b id="pg-cnt"></b><div class="pbar"><i id="pg-bar"></i></div><span>odblokowane</span></div><div class="agrid" id="pg-grid"></div></div>
+  <div class="pane" id="pg-zlec"><div id="qpanel"></div></div>
   <div class="pane" id="pg-stat"><div class="cols"><div class="card"><h3>Ostatnie dni</h3><div class="chart" id="pg-chart"></div><div class="legend">Słupki: zarobek w złotych. Różowy = rekord, biała ramka = dziś.</div><div id="pg-day"></div></div><div class="card"><h3>Razem w całej grze</h3><div class="stats" id="pg-life"></div></div></div></div>
-  <button class="btn" onclick="closeProg()"><b>Wróć do menu</b></button>
 </div></div>
 <div id="achtoast"><div class="ic">🏆</div><div><small>NOWE OSIĄGNIĘCIE</small><b id="at-name"></b></div></div>
 <div class="ov" id="rotate"><div class="box"><h2>↻</h2><p>Obróć telefon poziomo.</p></div></div>
@@ -891,7 +903,7 @@ function drawProg(){
   const rows=[['Butelki oddane',lf('p')+lf('g')],['Plastik / szkło',lf('p')+' / '+lf('g')],['Zarobione łącznie',fz(lf('zl'))],['Dni zagrane',lf('dni')],['Rekord dnia',fz(best1)],['Zlecenia wykonane',lf('zlec')],['Wizyty w Poznaniu',lf('pozn')],['Omdlenia',lf('omdl')],['Mandaty od kanara',lf('mand')],['Przeszukania',lf('prz')],['W drodze',(Math.round(lf('min')/60*10)/10)+' h'],['Wydane łącznie',fz(lf('wyd'))]];
   document.getElementById('pg-life').innerHTML=rows.map(([k,v])=>`<div class="stat"><span>${k}</span><b>${v}</b></div>`).join('');
 }
-function progTab(t){ document.querySelectorAll('#prog .pane').forEach(p=>p.classList.toggle('on',p.id==='pg-'+t)); document.querySelectorAll('#prog .tab').forEach(b=>b.classList.toggle('on',b.dataset.t===t)); }
+function progTab(t){ if(t==='zlec')drawQuestPanel(); document.querySelectorAll('#prog .pane').forEach(p=>p.classList.toggle('on',p.id==='pg-'+t)); document.querySelectorAll('#prog .tab').forEach(b=>b.classList.toggle('on',b.dataset.t===t)); }
 function openProg(t){ closeBurger(); drawProg(); progTab(t||'ach'); document.getElementById('prog').classList.add('on'); }
 function closeProg(){ document.getElementById('prog').classList.remove('on'); showBurger(); }
 
@@ -925,8 +937,8 @@ function drawMenu(){
 const fmtDay=t=>String(Math.floor(t/60)%24).padStart(2,'0')+':'+String(t%60|0).padStart(2,'0');
 function showBurger(){
   if(WALKING)return;
+  drawZlecSmall();
   { const n=ACH.filter(a=>ST.ach[a.id]).length, el=document.getElementById('achsmall'); if(el)el.textContent=n+' / '+ACH.length+' odblokowane'; }
-  drawQuestPanel();
   document.getElementById('mode').textContent=S&&S.inf?'♾ Bez końca':'☀ Jeden dzień';
   document.getElementById('burger').classList.add('on');
 }
@@ -943,6 +955,14 @@ function drawQuestPanel(){
   document.getElementById('qpanel').innerHTML=(S&&!S.q&&h.includes('qcard')?'<div class="qhead">ZLECENIA DO WZIĘCIA</div>':'')+h;
 }
 function closeBurger(){ document.getElementById('burger').classList.remove('on'); }
+/* zlecenia: osobny ekran pod przyciskiem w menu */
+function drawZlecSmall(){
+  if(!S)return; questExpire();
+  const el=document.getElementById('zlecsmall'); if(!el)return;
+  if(S.q)el.textContent='aktywne: '+QUESTS[S.q.id].who;
+  else{ const n=Object.keys(QUESTS).filter(id=>!questDone(id)&&(screenOf(PLACES[QUESTS[id].at][0])>=2)===(screenOf(S.pos.c)>=2)).length; el.textContent=n?n+' czeka na ciebie':'na dziś wszystko załatwione'; }
+}
+function openZlec(){ openProg('zlec'); }
 function openMenu(){
   if(WALKING)return;
   if(saveGame())log('💾 Gra zapisana.','good');
@@ -1838,7 +1858,7 @@ function startGame(inf){
   if(!seen)showTut();
 }
 /* ten sam numer co WERSJA w sw.js */
-document.getElementById('ver').textContent='v73';
+document.getElementById('ver').textContent='v75';
 S=newState(); render(); soundIcon(); drawMenu();
 addEventListener('pagehide',saveGame);
 </script>

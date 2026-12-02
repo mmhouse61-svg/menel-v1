@@ -107,3 +107,4 @@ Wymyślone: „Ławka pod blokiem” (start), „Sklep z punktem zwrotu” (godz
 - v71 (2.12): 10 misji pobocznych z backlogu (kibic, kościelny, wędkarz, kolejarz, przewodniczka, kajakarz, kucharka, gospodarz, karczmarz, letniczka). Silnik zleceń uogólniony: kind carry/fetch/find/bring, cel w innym miejscu (to). Propozycje 20 misji Poznania w BACKLOG.md.
 - v72 (2.12): 20 zleceń w Poznaniu (część między dzielnicami); panel zleceń w menu pokazuje tylko zlecenia z bieżącego świata (wsie/miasto albo Poznań).
 - v73 (2.12): osiągnięcia (20) i statystyki w menu ☰ (zakładki), toast „NOWE OSIĄGNIĘCIE”, dopisek w ekranie końca dnia; dane w localStorage menel_stats (kasuje je tylko „Zacznij od zera”). Projekt: design/osiagniecia.
+- v74-v75 (2.12): menu ☰ w jednej kolumnie, jedna szerokość, „Wróć do gry” na samej górze; zlecenia schowane: przycisk w menu otwiera okno Progres z zakładkami Osiągnięcia / Statystyki / Zlecenia.
