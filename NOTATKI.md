@@ -111,3 +111,4 @@ Wymyślone: „Ławka pod blokiem” (start), „Sklep z punktem zwrotu” (godz
 - v76 (2.12): informacje o grafikach i autorach zdjęć przeniesione z menu do zakładki „Grafiki” w oknie Progres.
 - v77 (2.12): zlecenia w zakładce Progres układają się po 3 w rzędzie (2 na wąskim ekranie).
 - v78 (2.12): klik w zlecenie (zakładka Zlecenia) otwiera opis: kto, gdzie, czego chce, co trzeba zrobić krok po kroku, nagroda i termin; przycisk powrotu do listy.
+- v79 (2.12): dziennik zdarzeń na ekranie lokalizacji: 10 wpisów, widoczne 3 najnowsze (okno dopasowane do ich wysokości), starsze przewijane i przyciemnione.

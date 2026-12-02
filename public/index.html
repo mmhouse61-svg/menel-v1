@@ -44,11 +44,13 @@ button{font:inherit;color:inherit}
 #locname h1{margin:0;font-size:22px;color:var(--sodium2);text-shadow:0 0 12px #e8a33d66}
 #locname p{margin:3px 0 0;font-size:12.5px;color:var(--txt);opacity:.85;max-width:95%;line-height:1.35}
 #tag{display:inline-block;font-size:10px;padding:1px 5px;border:1px solid var(--dim);color:var(--dim);margin-top:4px}
-#log{position:absolute;left:10px;right:10px;bottom:10px;max-height:38%;overflow:hidden;
+#log{position:absolute;left:10px;right:10px;bottom:10px;max-height:38%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;
   display:flex;flex-direction:column-reverse;gap:3px;font-size:13px}
 #log div{background:#000b;padding:4px 7px;border-left:2px solid var(--sodium);line-height:1.3}
 #log div.bad{border-color:var(--blood)} #log div.good{border-color:var(--green)}
-#log div:nth-child(n+3){opacity:.55} #log div:nth-child(n+4){display:none}
+#log::-webkit-scrollbar{display:none}
+#log div{flex:none}
+#log div:nth-child(n+3){opacity:.55} #log div:nth-child(n+5){opacity:.4}
 /* side */
 #side{display:flex;flex-direction:column;min-height:0;background:var(--panel)}
 #actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px;overflow-y:auto;min-height:0;flex:1;grid-auto-rows:max-content;align-content:start}
@@ -1129,7 +1131,7 @@ function weather(){
   if(now!==S.wx.now){
     const txt=WEATHER[now].txt||(S.wx.now==='deszcz'?'⛅ Przestało padać.':'');
     S.wx.now=now;
-    if(txt){S.log.unshift({t:`[${fmt(S.t)}] ${txt}`,c:''}); S.log=S.log.slice(0,6);}
+    if(txt){S.log.unshift({t:`[${fmt(S.t)}] ${txt}`,c:''}); S.log=S.log.slice(0,10);}
   }
   return WEATHER[now];
 }
@@ -1436,7 +1438,7 @@ function searchEvent(){
   ]); e();
 }
 function pick(a){return a[Math.floor(Math.random()*a.length)]}
-function log(t,c=''){ if(c==='bad')sfx('bad'); if(c==='luck'){sfx('luck',.35);c='good'}S.log.unshift({t:`[${fmt(S.t)}] ${t}`,c}); S.log=S.log.slice(0,6); }
+function log(t,c=''){ if(c==='bad')sfx('bad'); if(c==='luck'){sfx('luck',.35);c='good'}S.log.unshift({t:`[${fmt(S.t)}] ${t}`,c}); S.log=S.log.slice(0,10); }
 
 /* dopisek do ekranu końca dnia: dzień na tle wczoraj i średniej, nowe osiągnięcia */
 function endChips(){
@@ -1524,7 +1526,10 @@ function heroPose(){ const h=document.getElementById('hero'), p=Date.now()<heroU
 function nightLevel(t){ const h=(t%1440)/60; return h>=19||h<5?1:h>=18?h-18:h<7?(7-h)/2:0; }
 let LITE=false;
 const _h={};
-function setH(id,h){ if(_h[id]===h)return; _h[id]=h; document.getElementById(id).innerHTML=h; }
+function setH(id,h){ if(_h[id]===h)return false; _h[id]=h; document.getElementById(id).innerHTML=h; return true; }
+/* dziennik: widać 3 ostatnie wpisy, starsze (do 10) przewija się palcem; okno = wysokość 3 najnowszych */
+function logFit(){ const lg=document.getElementById('log'), k=[...lg.children].slice(0,3); if(!k.length)return; const gap=parseFloat(getComputedStyle(lg).rowGap)||3; lg.style.maxHeight=(k.reduce((a,e)=>a+e.offsetHeight,0)+gap*(k.length-1))+'px'; }
+addEventListener('resize',()=>{ try{logFit()}catch(e){} });
 function render(){
   { const nl=nightLevel(S.t), scn=document.getElementById('scene'); if(scn._nl!==nl){scn._nl=nl; scn.style.setProperty('--noc',nl);} }
   questExpire();
@@ -1551,7 +1556,7 @@ function render(){
   document.getElementById('lname').textContent=home?'Twoja kawalerka':l.name;
   document.getElementById('ldesc').textContent=home?'18 metrów, kaloryfer, drzwi na klucz. Butelki zbierasz już z przyzwyczajenia.':l.desc+(LAKES.includes(l.id)&&season().txt?' '+season().txt:'');
   document.getElementById('tag').textContent=l.tile?'po drodze':l.real?'miejsce prawdziwe':'miejsce wymyślone';
-  setH('log',S.log.map(x=>`<div class="${x.c}">${x.t}</div>`).join(''));
+  if(setH('log',S.log.map(x=>`<div class="${x.c}">${x.t}</div>`).join(''))){ logFit(); document.getElementById('log').scrollTop=0; }
   const pl=S.pools[l.id];
   const hint = pl.searched>=2?'wyczyszczone':pl.searched>=1?'przeszukane':'nietknięte';
   let a=`<button class="btn" onclick="search()" ${(!isOpen(l,S.t)&&l.id==='skansen')?'disabled':''}><b>🔍 Przeszukaj</b><small>${SEARCH_MIN} min · ${hint}</small></button>
@@ -1889,7 +1894,7 @@ function startGame(inf){
   if(!seen)showTut();
 }
 /* ten sam numer co WERSJA w sw.js */
-document.getElementById('ver').textContent='v78';
+document.getElementById('ver').textContent='v79';
 S=newState(); render(); soundIcon(); drawMenu();
 addEventListener('pagehide',saveGame);
 </script>
