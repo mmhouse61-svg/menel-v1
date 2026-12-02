@@ -33,7 +33,7 @@ Rozmiar: S = jedna krótka sesja, M = jedna sesja, L = kilka sesji.
 ## 3. Lokalny smaczek
 - [x] Prawdziwy dzień i miesiąc w pasku
 - [ ] Prawdziwe sklepy i ulice z Pobiedzisk (S, czeka na nazwy od Marcina)
-- [ ] Grafiki miejsc zamiast prostych pól (L)
+- [x] Grafiki miejsc zamiast prostych pól (L)
 
 ## Parking (poza kierunkiem „prototyp dla siebie”)
 - [ ] Ranking online (wymaga serwera)
@@ -90,7 +90,7 @@ Tylko ze zdjęć (Wikimedia z autorem w menu ☰). Styl jak istniejące public/i
 - [x] Jeżyce: Żabka (Jeżyce) [zabkaj]; Rynek Jeżycki [jezrynek]; Stare Zoo [zoo]; Jezioro Rusałka [rusalka]; Teatr Nowy [teatr]; Kino Rialto [rialto]; Ogród Botaniczny [botanik]; Stadion na Golęcinie [golecin]; Park Sołacki [solacz]
 - [x] Rataje: Żabka (Rataje) [zabkara]; Jezioro Maltańskie [malta]; Posnania [posnania]; Termy Maltańskie [termy]; Politechnika (Piotrowo) [politechnika]; Nowe Zoo [nowezoo]; Kopiec Wolności [kopiec]; Rondo Rataje [rondorataje]; Park Rataje [parkrataje]
 
-## Misje w Poznaniu — 20 propozycji (2.12.2026), do wyboru
+## Misje w Poznaniu — 20 propozycji (2.12.2026) — WDROŻONE w v72 (2.12)
 Ten sam silnik co misje z v71 (rodzaje: carry, fetch, find, bring; jedno zlecenie naraz, raz dziennie na postać). Wiele celów leży w innej dzielnicy niż zleceniodawca. Klucze miejsc jak w „Tłach Poznania”.
 **Centrum**
 1. Taksówkarz (Dworzec): paczka do Posnanii (Rataje) — 15 zł

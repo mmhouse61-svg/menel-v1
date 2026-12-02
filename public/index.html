@@ -815,7 +815,7 @@ function drawQuestPanel(){
   let h='';
   if(S&&S.q){ const n=QUESTS[S.q.id];
     h=card(S.q.id,'AKTYWNE ZLECENIE',`${questStep().txt}.`,[...reward(n),`⏳ do ${S.q.due%END?fmtDay(S.q.due):'północy'}`],true); }
-  else if(S) h=Object.keys(QUESTS).filter(id=>!questDone(id)).map(id=>card(id,'CZEKA NA CIEBIE',`📍 ${SHORT[QUESTS[id].at]}`,reward(QUESTS[id]))).join('')||'<p>Na dziś wszystkie zlecenia załatwione.</p>';
+  else if(S) h=Object.keys(QUESTS).filter(id=>!questDone(id)&&(screenOf(PLACES[QUESTS[id].at][0])>=2)===(screenOf(S.pos.c)>=2)).map(id=>card(id,'CZEKA NA CIEBIE',`📍 ${SHORT[QUESTS[id].at]}`,reward(QUESTS[id]))).join('')||'<p>Na dziś wszystkie zlecenia załatwione.</p>';
   document.getElementById('qpanel').innerHTML=(S&&!S.q&&h.includes('qcard')?'<div class="qhead">ZLECENIA DO WZIĘCIA</div>':'')+h;
 }
 function closeBurger(){ document.getElementById('burger').classList.remove('on'); }
@@ -1131,6 +1131,27 @@ const QUESTS={
     ask:'„Burek znów uciekł. Zwykle siedzi przy Pomniku Kazimierza. Przyprowadzisz go?”', thx:'„Burek! Siadaj, golonka na koszt firmy.”'},
   letniczka:{who:'Letniczka', at:'letnisko', kind:'carry', to:'okis', pay:7, hp:15, go:'zanieś list Panu z działki przy OKiS',
     ask:'„Napisałam list do pana z działki, ale nie mam siły iść. Zaniesiesz?”', thx:'„Dziękuję w jego imieniu. Kawa dla ciebie.”'},
+  /* Poznań: 20 zleceń, część między dzielnicami */
+  taksowkarz:{"who": "Taksówkarz", "at": "dworzecp", "kind": "carry", "to": "posnania", "pay": 15, "hp": 0, "time": 300, "go": "zanieś paczkę do Posnanii (Rataje)", "ask": "„Klient zapomniał paczki. Zaniesiesz ją do Posnanii? Pewnie już czeka.”", "thx": "„Jest! Klient się ucieszy. Trzymaj.”"},
+  kelner:{"who": "Kelner", "at": "staryrynek", "kind": "fetch", "from": "zabkap", "to": "staryrynek", "pay": 12, "hp": 10, "pick": "kup hot dogi w Żabce na Dworcu", "go": "zanieś hot dogi na Stary Rynek", "btn": "🌭 Weź hot dogi", "btnSmall": "dla kelnera", "got": "Odbierasz hot dogi dla kelnera.", "ask": "„Kuchnia stanęła, a goście głodni. Skoczysz po 3 hot dogi do Żabki na Dworcu?”", "thx": "„Ratujesz mi wieczór. Weź coś dla siebie.”"},
+  konserwatorz:{"who": "Konserwator zamku", "at": "zamek", "kind": "find", "find": "cytadela", "to": "zamek", "pay": 16, "hp": 0, "pick": "przeszukaj Cytadelę i znajdź kluczyk", "go": "oddaj kluczyk konserwatorowi w Zamku", "gotLog": "Między korzeniami błyszczy kluczyk! Zanieś go do Zamku.", "ask": "„Gubię klucze od wieży. Ostatnio byłem w Cytadeli. Poszukasz?”", "thx": "„To ten! Należy się.”"},
+  zakrystianin:{"who": "Zakrystianin", "at": "tumski", "kind": "fetch", "from": "zabkap", "to": "tumski", "pay": 10, "hp": 15, "pick": "kup znicze w Żabce na Dworcu", "go": "zanieś znicze na Ostrów Tumski", "btn": "🕯 Weź znicze", "btnSmall": "dla zakrystianina", "got": "Odbierasz znicze dla zakrystianina.", "ask": "„W katedrze zabrakło zniczy. Kupisz w Żabce na Dworcu i przyniesiesz?”", "thx": "„Bóg zapłać. Weź też coś na siły.”"},
+  ogrodnik:{"who": "Ogrodnik", "at": "cytadela", "kind": "bring", "need": {"k": "bagG", "n": 12, "w": "szklanych"}, "pay": 16, "hp": 20, "go": "zanieś 12 szklanych do Cytadeli", "ask": "„Ktoś znowu zostawił butelki w parku. Przynieś mi 12 szklanych, posprzątam ławki.”", "thx": "„Czysto! Masz tu na kanapkę.”"},
+  handlarzb:{"who": "Handlarz z Bema", "at": "bema", "kind": "carry", "to": "jezrynek", "pay": 14, "hp": 0, "go": "zanieś skrzynkę na Rynek Jeżycki", "ask": "„Skrzynka dla kolegi na Jeżycach. Zaniesiesz? Ja pilnuję stoiska.”", "thx": "„Dotarło? Dobrze. Masz za fatygę.”"},
+  babcia:{"who": "Babcia z targu", "at": "wildarynek", "kind": "fetch", "from": "zabkaw", "to": "wildapark", "pay": 8, "hp": 20, "pick": "odbierz zakupy w Żabce (Wilda)", "go": "zanieś zakupy babci do Parku Jana Pawła II", "btn": "🛍 Weź zakupy", "btnSmall": "dla babci", "got": "Odbierasz zakupy dla babci.", "ask": "„Kochany, zakupy czekają w Żabce, a ja siedzę w parku. Przyniesiesz?”", "thx": "„Dziękuję. Siadaj, mam jeszcze bułkę.”"},
+  wedkarzd:{"who": "Wędkarz z Dębiny", "at": "debina", "kind": "find", "find": "wartostrada", "to": "debina", "pay": 12, "hp": 0, "pick": "przeszukaj Wartostradę i znajdź przynętę", "go": "oddaj przynętę wędkarzowi na Dębinie", "gotLog": "W koszu leży pudełko z przynętą! Zanieś je na Dębinę.", "ask": "„Zostawiłem przynętę na Wartostradzie. Poszukasz w koszach?”", "thx": "„Przynęta! Teraz biorą na pewno.”"},
+  dozorcac:{"who": "Dozorca Cegielskiego", "at": "cegielski", "kind": "carry", "to": "okraglak", "pay": 15, "hp": 0, "go": "zanieś klucz do Okrąglaka (centrum)", "ask": "„Klucz do biura w Okrąglaku. Zaniesiesz? Ja z hali nie wyjdę.”", "thx": "„Klucz jest. Należy się.”"},
+  motorniczy:{"who": "Motorniczy", "at": "pst", "kind": "carry", "to": "dworzecp", "pay": 14, "hp": 0, "time": 300, "go": "zanieś bilet na Dworzec Główny", "ask": "„Pasażer zostawił bilet okresowy. Zaniesiesz na Dworzec Główny?”", "thx": "„Dzięki. Trzymaj za fatygę.”"},
+  studentm:{"who": "Student z Moraska", "at": "morasko", "kind": "fetch", "from": "zabkapi", "to": "morasko", "pay": 8, "hp": 15, "pick": "kup kawę w Żabce (Piątkowo)", "go": "zanieś kawę studentowi na Morasko", "btn": "☕ Weź kawę", "btnSmall": "dla studenta", "got": "Odbierasz kawę dla studenta.", "ask": "„Sesja, nie żyję. Skoczysz do Żabki po kawę?”", "thx": "„Uratowany! Masz, na kanapkę.”"},
+  dozorcab:{"who": "Dozorca bloków", "at": "bloki", "kind": "bring", "need": {"k": "bagP", "n": 15, "w": "plastikowych"}, "pay": 14, "hp": 0, "go": "zanieś 15 plastikowych na Blokowisko", "ask": "„Pod klatkami pełno plastiku. Przynieś 15 plastikowych, to mi ulżysz.”", "thx": "„Ładnie. Masz swoje.”"},
+  radiotechnik:{"who": "Radiotechnik", "at": "wieza", "kind": "find", "find": "fort", "to": "wieza", "pay": 16, "hp": 0, "pick": "przeszukaj Fort V i znajdź baterię", "go": "oddaj baterię radiotechnikowi pod Wieżą", "gotLog": "Pod cegłami leży bateria! Zanieś ją pod Wieżę.", "ask": "„Bateria do nadajnika padła. Gdzieś w Forcie V leży zapasowa. Poszukasz?”", "thx": "„Działa! Dla ciebie.”"},
+  kasjerr:{"who": "Kasjer Rialto", "at": "rialto", "kind": "carry", "to": "termy", "pay": 15, "hp": 0, "go": "zanieś plakat do Term Maltańskich", "ask": "„Plakat na premierę trzeba zawiesić w Termach. Zaniesiesz?”", "thx": "„Wisi! Dzięki. Masz tu za trud.”"},
+  zoolog:{"who": "Zoolog", "at": "zoo", "kind": "fetch", "from": "zabkaj", "to": "nowezoo", "pay": 15, "hp": 10, "pick": "odbierz karmę w Żabce (Jeżyce)", "go": "zanieś karmę do Nowego Zoo (Rataje)", "btn": "🥕 Weź karmę", "btnSmall": "dla zwierząt", "got": "Odbierasz karmę dla zwierząt.", "ask": "„Karma dla zwierząt czeka w Żabce. Zaniesiesz do Nowego Zoo na Ratajach?”", "thx": "„Słonie dziękują. Ja też.”"},
+  ratownikr:{"who": "Ratownik z Rusałki", "at": "rusalka", "kind": "bring", "need": {"k": "bagG", "n": 12, "w": "szklanych"}, "pay": 14, "hp": 0, "go": "zanieś 12 szklanych nad Rusałkę", "ask": "„Plaża pełna szkła. Przynieś 12 szklanych, zanim ktoś się skaleczy.”", "thx": "„Bezpieczniej. Należy ci się.”"},
+  kibicg:{"who": "Kibic z Golęcina", "at": "golecin", "kind": "carry", "to": "szyca", "pay": 12, "hp": 0, "time": 240, "go": "zanieś flagę na Stadion Szyca (Wilda)", "ask": "„Flaga na mecz na Szyca. Zaniesiesz? Ja nie zdążę.”", "thx": "„Flaga! Kibice będą zadowoleni.”"},
+  ratownikt:{"who": "Ratownik z Term", "at": "termy", "kind": "bring", "need": {"k": "bagP", "n": 15, "w": "plastikowych"}, "pay": 15, "hp": 20, "go": "zanieś 15 plastikowych do Term", "ask": "„Przy basenie pełno plastiku. Przynieś 15 plastikowych, dostaniesz gorącą herbatę.”", "thx": "„Dziękuję. Herbata czeka.”"},
+  studentp:{"who": "Student Politechniki", "at": "politechnika", "kind": "carry", "to": "morasko", "pay": 14, "hp": 0, "time": 300, "go": "zanieś projekt na Morasko (Piątkowo)", "ask": "„Projekt na oddanie na Moraskim, a ja mam egzamin. Zaniesiesz?”", "thx": "„Zaliczone! Trzymaj.”"},
+  narciarz:{"who": "Narciarz z Kopca", "at": "kopiec", "kind": "fetch", "from": "zabkara", "to": "kopiec", "pay": 8, "hp": 15, "pick": "kup drożdżówkę w Żabce (Rataje)", "go": "zanieś drożdżówkę narciarzowi na Kopiec", "btn": "🥐 Weź drożdżówkę", "btnSmall": "dla narciarza", "got": "Odbierasz drożdżówkę dla narciarza.", "ask": "„Głodny jak wilk po zjeździe. Skoczysz do Żabki po drożdżówkę?”", "thx": "„Pycha! Weź też parę groszy.”"},
 };
 const qTo=n=>n.to||n.at;
 const qNeed=n=>n.need?S[n.need.k]:0;
@@ -1676,7 +1697,7 @@ function startGame(inf){
   if(!seen)showTut();
 }
 /* ten sam numer co WERSJA w sw.js */
-document.getElementById('ver').textContent='v71';
+document.getElementById('ver').textContent='v72';
 S=newState(); render(); soundIcon(); drawMenu();
 addEventListener('pagehide',saveGame);
 </script>
