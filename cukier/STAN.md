@@ -1,23 +1,22 @@
 # Stan projektu: Menel: Pobiedziska
-Zaktualizowano: 2026-12-01 18:57
+Zaktualizowano: 2026-12-02 14:15
 
 ## Kierunek
 Przeglądarkowa gra na telefon (poziomo) o zbieraniu butelek z kaucją w Pobiedziskach; tryby „Jeden dzień” (7:00–24:00) i „Bez końca” z celami. Prototyp dla siebie, hostowany jak gry Łucji i Róży. Bez planu biznesowego, cel: grywalna, zbalansowana wersja.
 
 ## Gdzie jesteśmy
-- Online **v60**: https://mmhouse61-svg.github.io/menel-v1/ (repo mmhouse61-svg/menel-v1; push do `main` = wdrożenie, po „wrzuć” od Marcina). Wersja w menu ☰.
-- Od v51 do v60: krótsze rowery, 6 chmur i ruch wody, graffiti Huraganu, noc, więcej miejsca w pojazdach, animacje bohatera, popup-pas (zlecenia, modlitwa, pociąg) z dźwiękami, panel zleceń w menu, modlitwa w 3 kościołach, Szuwarek i Czapka 12–20, naprawiony pociąg.
-- Popup `banner()` jest wspólny dla zleceń, modlitwy i pociągu: po zmianie sprawdzić wszystkie trzy (od v57 do v59 pociąg nie działał).
-- Na telefonie Claude nic nie testował; zrzuty z headless Chrome (nagrania wymagają lokalnego serwera, nie file://).
-- Poznań: 45 miejsc bez teł (emotki). Plan 5 dzielnic po 9 w [BACKLOG.md](../BACKLOG.md) „Tła Poznania”.
-- Grafiki: `codex exec` (wycinanie ffmpeg, `cwebp`); dźwięki ElevenLabs (flow rZ9nVBSBpBzelH0yYYeb, ok. 17 kredytów za efekt); źródła w `design/` poza gitem.
+- Online **v79**: https://mmhouse61-svg.github.io/menel-v1/ (repo mmhouse61-svg/menel-v1; push do `main` = wdrożenie, po „wrzuć”/„wdrażaj” od Marcina). Wersja w menu ☰.
+- v61–v66: wszystkie 45 teł Poznania (5 dzielnic + Giełda na Bema ze zdjęcia Marcina), autorzy zdjęć w zakładce Grafiki. Źródła i arkusze w `design/poznan/` poza gitem.
+- v67–v70: koniec migania na telefonie (plansza w warstwach, pauza animacji i lekki render w trakcie chodzenia, `LITE`); Marcin potwierdził, że działa.
+- v71–v72: 33 zlecenia (3 stare + 10 wiejskich + 20 poznańskich, część między dzielnicami); silnik: kind carry/fetch/find/bring w `QUESTS`.
+- v73–v78: osiągnięcia (20) i statystyki (localStorage `menel_stats`), menu ☰ w jednej kolumnie z „Wróć do gry” na górze, okno Progres z zakładkami Osiągnięcia / Statystyki / Zlecenia (po 3 w rzędzie, klik = opis) / Grafiki. v79: dziennik 10 wpisów, widoczne 3, reszta do przewinięcia.
+- Na telefonie Claude nic nie testował (Marcin sprawdza sam); testy w Chrome (kod, headless zrzuty z lokalnego serwera).
 - Kod: `public/index.html` + `public/sw.js` (podbij wersję w obu, nowe pliki do listy w sw.js). [NOTATKI.md](../NOTATKI.md).
 
 ## Następny krok
-1. **Tła Poznania, „Dworzec i centrum”** (9 miejsc): zdjęcia z Wikimedii, autorzy w menu ☰, wygenerować, pokazać, czekać na „wrzuć”.
-2. Kolejne dzielnice: Wilda, Piątkowo, Jeżyce, Rataje.
-3. Pograć na telefonie i spisać 3 rzeczy, które wkurzają (długość tras, balans po nowych pojemnościach, noc, czytelność).
-4. Misje z backlogu (10 propozycji) po uwagach z grania.
+1. **Pograć w v79 na telefonie (Poznań, zlecenia, osiągnięcia) i spisać 3 rzeczy, które wkurzają** (trasy, nagrody zleceń, czytelność). Dopiero z tej listy wybieramy kolejne prace; to krok zalegający od 1.12.
+2. Dostroić stawki zleceń i osiągnięcia po graniu (np. „Weteran”, „Własny kąt” niesprawdzone w prawdziwej grze).
+3. Jeśli wróci temat przycisków: demo A/B/C w `design/demo-buttony/warianty.png`.
 
 ## Decyzje
 - 2026-11-30 — Cel „Hulajnoga KuKirin” 1000 zł: szybka jazda, prawie bez zmęczenia, bez miejsca na butelki; bohater pokazuje auto albo hulajnogę (kupione później).
@@ -66,6 +65,12 @@ Przeglądarkowa gra na telefon (poziomo) o zbieraniu butelek z kaucją w Pobiedz
 - 2026-12-01 — Szuwarek, kajak i Czapka otwarte 12–20 (zastępuje kajak 9–19). Modlitwa w 3 kościołach, raz dziennie łącznie.
 - 2026-12-01 — Tła Poznania robimy teraz, dzielnicami, od centrum; Żabki mają jedną wspólną grafikę (zastępuje parking „po sprawdzeniu na telefonie”).
 
+- 2026-12-02 — Zlecenia: jeden silnik z rodzajami carry/fetch/find/bring, cel może być w innej dzielnicy; panel w menu pokazuje tylko zlecenia bieżącego świata (wsie/miasto albo Poznań).
+- 2026-12-02 — Osiągnięcia dają sam prestiż, bez nagród (nie psują balansu); dane w jednym kluczu `menel_stats`, kasuje je tylko „Zacznij od zera”.
+- 2026-12-02 — Menu ☰: jedna kolumna, wszystkie przyciski tej szerokości, „Wróć do gry” na górze; zlecenia, osiągnięcia, statystyki i autorzy grafik w oknie Progres (zakładki) (prośba Marcina).
+- 2026-12-02 — Migotanie na telefonie: renderowanie w warstwach i lekki render podczas chodzenia; bez filtrów i ciężkich animacji w SVG planszy (telefon przerysowuje cały ekran).
+- 2026-12-02 — Nowy styl przycisków (komiks, nieregularny kształt) odłożony na parking po 3 iteracjach demo.
+
 ## Parking pomysłów
 - Osobne nocne tła niepotrzebne (noc i deszcz załatwione nakładką).
 Wszystkie pomysły są w [BACKLOG.md](../BACKLOG.md).
@@ -79,3 +84,4 @@ Wszystkie pomysły są w [BACKLOG.md](../BACKLOG.md).
 - Do oceny Marcina: rozpoznawalność teł (OKiS zwłaszcza; Maciejowa, Letnisko, Rynek).
 - Prawdziwy sklep w Pobiedziskach i jego godziny: czeka na zrzut.
 - Podróż dalej niż Poznań: kierunek nieustalony.
+- Strażnik (2.12): znów cała sesja to dodatki (tła, 30 zleceń, osiągnięcia, menu, przyciski), a lista 3 uwag z grania nadal nie powstała; kolejne funkcje dopiero po niej.

@@ -88,3 +88,10 @@
 - Decyzje: noc jako nakładka od 18; popup w wariancie 3; tła Poznania dzielnicami od centrum (prośba Marcina).
 - Niedokończone / ryzyka: nic nieograne na telefonie przez Claude; balans po większych pojemnościach nieznany; tła Poznania niezaczęte.
 - Następny krok: tła „Dworzec i centrum” (lista w BACKLOG.md).
+
+## 2026-12-02 14:15 — Tła Poznania, zlecenia, osiągnięcia, menu, migotanie (v61–v79)
+- Zrobione: 45 teł Poznania (v61–v66); koniec migania na telefonie (v67–v70); 10 misji wiejskich + 20 poznańskich, silnik carry/fetch/find/bring (v71–v72); osiągnięcia i statystyki, menu w jednej kolumnie, okno Progres z 4 zakładkami (v73–v78); dziennik 10 wpisów (v79). Demo stylu przycisków (3 warianty) odłożone na parking.
+- Zmienione pliki: public/index.html, public/sw.js, public/img/ (+45 teł), BACKLOG.md, NOTATKI.md, cukier/; design/poznan, design/osiagniecia, design/demo-buttony lokalnie.
+- Decyzje: osiągnięcia bez nagród; menu w jednej kolumnie ze zlecenia/osiągnięcia/statystyki/grafiki w oknie Progres; render w warstwach (bez ciężkich filtrów); styl przycisków na parking.
+- Niedokończone / ryzyka: nic nieograne przez Claude na prawdziwym telefonie poza potwierdzeniem Marcina o migotaniu; balans nagród zleceń nieznany; „Weteran” i „Własny kąt” niesprawdzone w grze; lista 3 uwag z grania nadal nie powstała.
+- Następny krok: pograć w v79 w Poznaniu i spisać 3 rzeczy, które wkurzają.
