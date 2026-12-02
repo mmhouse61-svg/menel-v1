@@ -182,9 +182,13 @@ html,body{font-family:'Baloo',system-ui,sans-serif;font-weight:600}
 #burger .btn,#prog>.box>.btn{display:block;width:100%;margin:0 0 8px;text-align:left;box-sizing:border-box}
 #burger .btn.reset{margin-left:0}
 #burger h2,#prog h2{margin-top:6px}
-#qpanel{display:block;margin:6px 0 0}
-#qpanel .qcard,#qpanel .qcard:not(.on){width:100%;flex:none;margin:0 0 8px;box-sizing:border-box}
-#qpanel .qhead{margin:6px 0}
+#prog #qpanel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 0}
+#prog #qpanel .qcard,#prog #qpanel .qcard:not(.on){width:auto;flex:none;margin:0;box-sizing:border-box;min-width:0}
+#prog #qpanel .qcard.on,#prog #qpanel .qhead,#prog #qpanel>p{grid-column:1/-1}
+#prog #qpanel .qhead{margin:6px 0 0}
+#prog #qpanel .qcard:not(.on){flex-direction:column;text-align:center;gap:4px;padding:8px 6px}
+#prog #qpanel .qcard:not(.on) p{font-size:12px}
+@media(max-width:560px){#prog #qpanel{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* osiągnięcia i statystyki (projekt: design/osiagniecia) */
 #prog .box{max-width:900px;width:100%;text-align:left}
 #prog .ptop{display:flex;align-items:center;gap:10px;margin-bottom:8px}
@@ -1859,7 +1863,7 @@ function startGame(inf){
   if(!seen)showTut();
 }
 /* ten sam numer co WERSJA w sw.js */
-document.getElementById('ver').textContent='v76';
+document.getElementById('ver').textContent='v77';
 S=newState(); render(); soundIcon(); drawMenu();
 addEventListener('pagehide',saveGame);
 </script>

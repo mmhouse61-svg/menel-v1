@@ -109,3 +109,4 @@ Wymyślone: „Ławka pod blokiem” (start), „Sklep z punktem zwrotu” (godz
 - v73 (2.12): osiągnięcia (20) i statystyki w menu ☰ (zakładki), toast „NOWE OSIĄGNIĘCIE”, dopisek w ekranie końca dnia; dane w localStorage menel_stats (kasuje je tylko „Zacznij od zera”). Projekt: design/osiagniecia.
 - v74-v75 (2.12): menu ☰ w jednej kolumnie, jedna szerokość, „Wróć do gry” na samej górze; zlecenia schowane: przycisk w menu otwiera okno Progres z zakładkami Osiągnięcia / Statystyki / Zlecenia.
 - v76 (2.12): informacje o grafikach i autorach zdjęć przeniesione z menu do zakładki „Grafiki” w oknie Progres.
+- v77 (2.12): zlecenia w zakładce Progres układają się po 3 w rzędzie (2 na wąskim ekranie).
