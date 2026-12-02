@@ -69,7 +69,7 @@ Rozmiar: S = jedna krótka sesja, M = jedna sesja, L = kilka sesji.
 - [x] Samouczek w 3 dymkach
 - [x] Czytelność na telefonie, opis nie zasłania planszy
 
-## Misje poboczne — 10 propozycji (1.12.2026)
+## Misje poboczne — 10 propozycji (1.12.2026) — WDROŻONE w v71 (2.12)
 Zasady jak obecne zlecenia (jedno naraz, popup, termin). Rodzaje: zanieś, znajdź, przynieś butelki. Nagrody do oceny w grze.
 1. Kibic Huraganu (Sklep): szalik do OKiS przed meczem — 8 zł, +10 sił
 2. Kościelny (św. Michał): znicze ze sklepu — 6 zł, +15 sił
@@ -89,3 +89,31 @@ Tylko ze zdjęć (Wikimedia z autorem w menu ☰). Styl jak istniejące public/i
 - [x] Piątkowo: Żabka (Piątkowo) [zabkapi]; Pętla PST [pst]; Blokowisko [bloki]; Wieża na Piątkowie [wieza]; Kampus Morasko [morasko]; Osiedle Batorego [batorego]; Osiedle Sobieskiego [sobieskiego]; Rezerwat Żurawiniec [zurawiniec]; Fort V [fort]
 - [x] Jeżyce: Żabka (Jeżyce) [zabkaj]; Rynek Jeżycki [jezrynek]; Stare Zoo [zoo]; Jezioro Rusałka [rusalka]; Teatr Nowy [teatr]; Kino Rialto [rialto]; Ogród Botaniczny [botanik]; Stadion na Golęcinie [golecin]; Park Sołacki [solacz]
 - [x] Rataje: Żabka (Rataje) [zabkara]; Jezioro Maltańskie [malta]; Posnania [posnania]; Termy Maltańskie [termy]; Politechnika (Piotrowo) [politechnika]; Nowe Zoo [nowezoo]; Kopiec Wolności [kopiec]; Rondo Rataje [rondorataje]; Park Rataje [parkrataje]
+
+## Misje w Poznaniu — 20 propozycji (2.12.2026), do wyboru
+Ten sam silnik co misje z v71 (rodzaje: carry, fetch, find, bring; jedno zlecenie naraz, raz dziennie na postać). Wiele celów leży w innej dzielnicy niż zleceniodawca. Klucze miejsc jak w „Tłach Poznania”.
+**Centrum**
+1. Taksówkarz (Dworzec): paczka do Posnanii (Rataje) — 15 zł
+2. Kelner (Stary Rynek): 3 hot dogi z Żabki na Dworcu — 12 zł, +10 sił
+3. Konserwator (Zamek): znajdź kluczyk w Cytadeli — 16 zł
+4. Zakrystianin (Ostrów Tumski): znicze z Żabki na Dworcu — 10 zł, +15 sił
+5. Ogrodnik (Cytadela): 12 szklanych — 16 zł, +20 sił
+**Wilda**
+6. Handlarz (Giełda na Bema): skrzynka na Rynek Jeżycki — 14 zł
+7. Babcia (Rynek Wildecki): zakupy z Żabki (Wilda) do Parku JPII — 8 zł, +20 sił
+8. Wędkarz (Łęgi Dębińskie): znajdź przynętę na Wartostradzie — 12 zł
+9. Konserwator (Cegielski): kluczyk do Okrąglaka (centrum) — 15 zł
+**Piątkowo**
+10. Motorniczy (Pętla PST): bilet do Dworca Głównego — 14 zł
+11. Student (Morasko): kawa z Żabki (Piątkowo) — 8 zł, +15 sił
+12. Dozorca (Blokowisko): 15 plastikowych — 14 zł
+13. Radiotechnik (Wieża): znajdź baterię w Forcie V — 16 zł
+**Jeżyce**
+14. Kasjer (Rialto): plakat do Term Maltańskich (Rataje) — 15 zł
+15. Zoolog (Stare Zoo): karma z Żabki (Jeżyce) do Nowego Zoo (Rataje) — 15 zł, +10 sił
+16. Ratownik (Rusałka): 12 szklanych — 14 zł
+17. Kibic (Golęcin): flaga na Stadion Szyca (Wilda) — 12 zł
+**Rataje**
+18. Ratownik (Termy): 15 plastikowych — 15 zł, +20 sił
+19. Student (Politechnika): projekt na Morasko (Piątkowo) — 14 zł
+20. Narciarz (Kopiec Wolności): drożdżówka z Żabki (Rataje) — 8 zł, +15 sił
