@@ -108,3 +108,4 @@ Wymyślone: „Ławka pod blokiem” (start), „Sklep z punktem zwrotu” (godz
 - v72 (2.12): 20 zleceń w Poznaniu (część między dzielnicami); panel zleceń w menu pokazuje tylko zlecenia z bieżącego świata (wsie/miasto albo Poznań).
 - v73 (2.12): osiągnięcia (20) i statystyki w menu ☰ (zakładki), toast „NOWE OSIĄGNIĘCIE”, dopisek w ekranie końca dnia; dane w localStorage menel_stats (kasuje je tylko „Zacznij od zera”). Projekt: design/osiagniecia.
 - v74-v75 (2.12): menu ☰ w jednej kolumnie, jedna szerokość, „Wróć do gry” na samej górze; zlecenia schowane: przycisk w menu otwiera okno Progres z zakładkami Osiągnięcia / Statystyki / Zlecenia.
+- v76 (2.12): informacje o grafikach i autorach zdjęć przeniesione z menu do zakładki „Grafiki” w oknie Progres.

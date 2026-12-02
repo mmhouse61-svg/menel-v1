@@ -189,7 +189,7 @@ html,body{font-family:'Baloo',system-ui,sans-serif;font-weight:600}
 #prog .box{max-width:900px;width:100%;text-align:left}
 #prog .ptop{display:flex;align-items:center;gap:10px;margin-bottom:8px}
 #prog .ptop h2{flex:1;margin:0;font-family:Titan,Baloo,sans-serif;font-weight:400;font-size:clamp(16px,3vw,24px);letter-spacing:.5px}
-#prog .tabs{display:flex;gap:6px}
+#prog .tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 #prog .tab{font:800 clamp(11px,1.8vw,15px) Baloo,sans-serif;padding:5px 12px;border-radius:12px;border:2px solid var(--line);background:var(--panel2);color:var(--txt);cursor:pointer;box-shadow:0 3px 0 #1d0b36}
 #prog .tab.on{background:linear-gradient(#ffe14d,#ffb81c);border-color:#fff0a0;color:#2a0d4d;box-shadow:0 3px 0 #a86d00}
 #prog .pane{display:none} #prog .pane.on{display:block}
@@ -445,18 +445,19 @@ html,body{font-family:'Baloo',system-ui,sans-serif;font-weight:600}
   <button class="btn" onclick="toggleMusic()"><b id="muz">🎵 Muzyka</b><small>włącz / wyłącz</small></button>
   <button class="btn" onclick="closeBurger();showTut()"><b>? Pomoc</b><small>jak grać</small></button>
   <button class="btn reset" onclick="resetAll(this)"><b>Zacznij od zera</b><small>kasuje zapisy, sprzęt, kitrunek i rekord</small></button>
-  <p style="font-size:11px;opacity:.75">Grafiki: tła rynku, dworca i kościoła to przerobione (AI) zdjęcia z Wikimedia Commons: Gorofil, Koefbac, Dariusz Sieczkowski (CC BY-SA 4.0), Wojciech Czombik (CC BY-SA 3.0). Te trzy przeróbki udostępniamy na CC BY-SA 4.0.</p>
-  <p style="font-size:11px;opacity:.75">Poznań (przeróbki AI zdjęć z Wikimedia Commons): Koefbac (dworzec), Diego Delso (Zamek) – CC BY-SA 4.0; Mains (Stary Rynek), Tomasta1 (Okrąglak), Magda Felis (Ostrów Tumski) – CC BY-SA 3.0 pl; Tommy Jantarek (kamienica z Żabką), A.Savin (Stary Browar) – CC BY-SA 3.0; Igor123121 (Plac Wolności) – CC BY 4.0; Mister No (Cytadela) – CC BY 3.0. Przeróbki udostępniamy na CC BY-SA 4.0.</p>
-  <p style="font-size:11px;opacity:.75">Wilda (przeróbki AI zdjęć z Wikimedia Commons): MOs810 (Rynek Wildecki, CC BY-SA 3.0); Koefbac (Park Jana Pawła II, CC BY-SA 4.0); Koefbac (Cegielski, CC BY-SA 4.0); MOs810 (Łęgi Dębińskie, CC BY-SA 4.0); Radomil (Stadion Szyca, CC BY-SA 3.0); MOs810 (Wartostrada, CC BY-SA 4.0); Andrzej Błaszczak (Hetmańska, CC BY-SA 4.0). Przeróbki udostępniamy na CC BY-SA 4.0.</p>
-  <p style="font-size:11px;opacity:.75">Piątkowo (przeróbki AI zdjęć z Wikimedia Commons): MOs810 (Pętla PST, CC BY-SA 4.0); Rzuwig (Blokowisko, Public domain); MOs810 (Wieża, CC BY-SA 4.0); Kapsuglan (Morasko, CC BY-SA 3.0); Kapsuglan (Os. Batorego, CC BY-SA 4.0); MOs810 (Os. Sobieskiego, CC BY-SA 4.0); MOs810 (Żurawiniec, CC BY-SA 4.0); Rzuwig (Fort V, Public domain). Przeróbki udostępniamy na CC BY-SA 4.0.</p>
-  <p style="font-size:11px;opacity:.75">Jeżyce (przeróbki AI zdjęć z Wikimedia Commons): Radomil (Rynek Jeżycki, CC BY-SA 3.0); Koroniec (Stare Zoo, CC BY-SA 4.0); Yxyv (Rusałka, CC BY-SA 4.0); Radomil (Teatr Nowy, CC BY-SA 3.0); Radomil (Rialto, CC BY-SA 3.0); Radomil (Ogród Botaniczny, CC BY-SA 3.0); Koefbac (Golęcin, CC BY-SA 4.0); Radomil talk (Park Sołacki, CC BY-SA 3.0). Przeróbki udostępniamy na CC BY-SA 4.0.</p>
-  <p style="font-size:11px;opacity:.75">Rataje (przeróbki AI zdjęć z Wikimedia Commons): Koefbac (Malta, CC BY-SA 4.0); MOs810 (Posnania, CC BY-SA 4.0); Rzuwig (Termy, CC BY-SA 3.0); Koefbac (Politechnika, CC BY-SA 4.0); Kapitel (Nowe Zoo, CC0); Radomil (Kopiec Wolności, CC BY-SA 3.0); Rzuwig (Rondo Rataje, CC BY-SA 3.0); Koefbac (Park Rataje, CC BY-SA 4.0). Przeróbki udostępniamy na CC BY-SA 4.0.</p>
 </div></div>
 
 <div class="ov" id="prog"><div class="box">
   <button class="btn" onclick="closeProg()"><b>◀ Wróć do menu</b></button>
-  <div class="ptop"><h2>PROGRES</h2><div class="tabs"><button class="tab on" data-t="ach" onclick="progTab('ach')">🏆 Osiągnięcia</button><button class="tab" data-t="stat" onclick="progTab('stat')">📊 Statystyki</button><button class="tab" data-t="zlec" onclick="progTab('zlec')">📋 Zlecenia</button></div></div>
+  <div class="ptop"><h2>PROGRES</h2><div class="tabs"><button class="tab on" data-t="ach" onclick="progTab('ach')">🏆 Osiągnięcia</button><button class="tab" data-t="stat" onclick="progTab('stat')">📊 Statystyki</button><button class="tab" data-t="zlec" onclick="progTab('zlec')">📋 Zlecenia</button><button class="tab" data-t="graf" onclick="progTab('graf')">🖼 Grafiki</button></div></div>
   <div class="pane on" id="pg-ach"><div class="sum"><b id="pg-cnt"></b><div class="pbar"><i id="pg-bar"></i></div><span>odblokowane</span></div><div class="agrid" id="pg-grid"></div></div>
+  <div class="pane" id="pg-graf"><div class="card"><h3>Grafiki i autorzy zdjęć</h3><p style="font-size:12px;opacity:.9;margin:0 0 8px">Grafiki: tła rynku, dworca i kościoła to przerobione (AI) zdjęcia z Wikimedia Commons: Gorofil, Koefbac, Dariusz Sieczkowski (CC BY-SA 4.0), Wojciech Czombik (CC BY-SA 3.0). Te trzy przeróbki udostępniamy na CC BY-SA 4.0.</p>
+<p style="font-size:12px;opacity:.9;margin:0 0 8px">Poznań (przeróbki AI zdjęć z Wikimedia Commons): Koefbac (dworzec), Diego Delso (Zamek) – CC BY-SA 4.0; Mains (Stary Rynek), Tomasta1 (Okrąglak), Magda Felis (Ostrów Tumski) – CC BY-SA 3.0 pl; Tommy Jantarek (kamienica z Żabką), A.Savin (Stary Browar) – CC BY-SA 3.0; Igor123121 (Plac Wolności) – CC BY 4.0; Mister No (Cytadela) – CC BY 3.0. Przeróbki udostępniamy na CC BY-SA 4.0.</p>
+<p style="font-size:12px;opacity:.9;margin:0 0 8px">Wilda (przeróbki AI zdjęć z Wikimedia Commons): MOs810 (Rynek Wildecki, CC BY-SA 3.0); Koefbac (Park Jana Pawła II, CC BY-SA 4.0); Koefbac (Cegielski, CC BY-SA 4.0); MOs810 (Łęgi Dębińskie, CC BY-SA 4.0); Radomil (Stadion Szyca, CC BY-SA 3.0); MOs810 (Wartostrada, CC BY-SA 4.0); Andrzej Błaszczak (Hetmańska, CC BY-SA 4.0). Przeróbki udostępniamy na CC BY-SA 4.0.</p>
+<p style="font-size:12px;opacity:.9;margin:0 0 8px">Piątkowo (przeróbki AI zdjęć z Wikimedia Commons): MOs810 (Pętla PST, CC BY-SA 4.0); Rzuwig (Blokowisko, Public domain); MOs810 (Wieża, CC BY-SA 4.0); Kapsuglan (Morasko, CC BY-SA 3.0); Kapsuglan (Os. Batorego, CC BY-SA 4.0); MOs810 (Os. Sobieskiego, CC BY-SA 4.0); MOs810 (Żurawiniec, CC BY-SA 4.0); Rzuwig (Fort V, Public domain). Przeróbki udostępniamy na CC BY-SA 4.0.</p>
+<p style="font-size:12px;opacity:.9;margin:0 0 8px">Jeżyce (przeróbki AI zdjęć z Wikimedia Commons): Radomil (Rynek Jeżycki, CC BY-SA 3.0); Koroniec (Stare Zoo, CC BY-SA 4.0); Yxyv (Rusałka, CC BY-SA 4.0); Radomil (Teatr Nowy, CC BY-SA 3.0); Radomil (Rialto, CC BY-SA 3.0); Radomil (Ogród Botaniczny, CC BY-SA 3.0); Koefbac (Golęcin, CC BY-SA 4.0); Radomil talk (Park Sołacki, CC BY-SA 3.0). Przeróbki udostępniamy na CC BY-SA 4.0.</p>
+<p style="font-size:12px;opacity:.9;margin:0 0 8px">Rataje (przeróbki AI zdjęć z Wikimedia Commons): Koefbac (Malta, CC BY-SA 4.0); MOs810 (Posnania, CC BY-SA 4.0); Rzuwig (Termy, CC BY-SA 3.0); Koefbac (Politechnika, CC BY-SA 4.0); Kapitel (Nowe Zoo, CC0); Radomil (Kopiec Wolności, CC BY-SA 3.0); Rzuwig (Rondo Rataje, CC BY-SA 3.0); Koefbac (Park Rataje, CC BY-SA 4.0). Przeróbki udostępniamy na CC BY-SA 4.0.</p>
+</div></div>
   <div class="pane" id="pg-zlec"><div id="qpanel"></div></div>
   <div class="pane" id="pg-stat"><div class="cols"><div class="card"><h3>Ostatnie dni</h3><div class="chart" id="pg-chart"></div><div class="legend">Słupki: zarobek w złotych. Różowy = rekord, biała ramka = dziś.</div><div id="pg-day"></div></div><div class="card"><h3>Razem w całej grze</h3><div class="stats" id="pg-life"></div></div></div></div>
 </div></div>
@@ -1858,7 +1859,7 @@ function startGame(inf){
   if(!seen)showTut();
 }
 /* ten sam numer co WERSJA w sw.js */
-document.getElementById('ver').textContent='v75';
+document.getElementById('ver').textContent='v76';
 S=newState(); render(); soundIcon(); drawMenu();
 addEventListener('pagehide',saveGame);
 </script>
