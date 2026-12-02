@@ -113,3 +113,4 @@ Wymyślone: „Ławka pod blokiem” (start), „Sklep z punktem zwrotu” (godz
 - v78 (2.12): klik w zlecenie (zakładka Zlecenia) otwiera opis: kto, gdzie, czego chce, co trzeba zrobić krok po kroku, nagroda i termin; przycisk powrotu do listy.
 - v79 (2.12): dziennik zdarzeń na ekranie lokalizacji: 10 wpisów, widoczne 3 najnowsze (okno dopasowane do ich wysokości), starsze przewijane i przyciemnione.
 - v80 (2.12): strój Świętego Mikołaja (public/img/mikolaj-*, źródła i skrypty gen.sh/fit.py w design/mikolaj), zakładka Stroje w Progres i przycisk w menu; wybór w localStorage menel_skin.
+- v81 (2.12): Asortyment w menu: zdejmowanie torby/worka/wózka/roweru/hulajnogi/auta zmienia tylko wygląd (localStorage menel_off).
