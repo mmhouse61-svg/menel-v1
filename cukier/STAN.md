@@ -1,5 +1,5 @@
 # Stan projektu: Menel: Pobiedziska
-Zaktualizowano: 2026-12-02 14:15
+Zaktualizowano: 2026-12-02 14:18
 
 ## Kierunek
 Przeglądarkowa gra na telefon (poziomo) o zbieraniu butelek z kaucją w Pobiedziskach; tryby „Jeden dzień” (7:00–24:00) i „Bez końca” z celami. Prototyp dla siebie, hostowany jak gry Łucji i Róży. Bez planu biznesowego, cel: grywalna, zbalansowana wersja.
@@ -10,6 +10,7 @@ Przeglądarkowa gra na telefon (poziomo) o zbieraniu butelek z kaucją w Pobiedz
 - v67–v70: koniec migania na telefonie (plansza w warstwach, pauza animacji i lekki render w trakcie chodzenia, `LITE`); Marcin potwierdził, że działa.
 - v71–v72: 33 zlecenia (3 stare + 10 wiejskich + 20 poznańskich, część między dzielnicami); silnik: kind carry/fetch/find/bring w `QUESTS`.
 - v73–v78: osiągnięcia (20) i statystyki (localStorage `menel_stats`), menu ☰ w jednej kolumnie z „Wróć do gry” na górze, okno Progres z zakładkami Osiągnięcia / Statystyki / Zlecenia (po 3 w rzędzie, klik = opis) / Grafiki. v79: dziennik 10 wpisów, widoczne 3, reszta do przewinięcia.
+- Wszystko wypchnięte na GitHub (HEAD = origin/main, 2.12). Folder `design/` (508 MB: zdjęcia źródłowe, demo przycisków A/B/C, projekt osiągnięć) jest tylko lokalnie, poza gitem; warto zrobić kopię.
 - Na telefonie Claude nic nie testował (Marcin sprawdza sam); testy w Chrome (kod, headless zrzuty z lokalnego serwera).
 - Kod: `public/index.html` + `public/sw.js` (podbij wersję w obu, nowe pliki do listy w sw.js). [NOTATKI.md](../NOTATKI.md).
 

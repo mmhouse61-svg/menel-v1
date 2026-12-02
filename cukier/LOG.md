@@ -95,3 +95,8 @@
 - Decyzje: osiągnięcia bez nagród; menu w jednej kolumnie ze zlecenia/osiągnięcia/statystyki/grafiki w oknie Progres; render w warstwach (bez ciężkich filtrów); styl przycisków na parking.
 - Niedokończone / ryzyka: nic nieograne przez Claude na prawdziwym telefonie poza potwierdzeniem Marcina o migotaniu; balans nagród zleceń nieznany; „Weteran” i „Własny kąt” niesprawdzone w grze; lista 3 uwag z grania nadal nie powstała.
 - Następny krok: pograć w v79 w Poznaniu i spisać 3 rzeczy, które wkurzają.
+
+## 2026-12-02 14:18 — domknięcie sesji
+- Zrobione: wypchnięto na GitHub commity z notatkami (parking przycisków, stan po v79); HEAD = origin/main.
+- Niedokończone / ryzyka: `design/` tylko lokalnie (508 MB), bez kopii.
+- Następny krok: pograć w v79 na telefonie i spisać 3 rzeczy, które wkurzają.
