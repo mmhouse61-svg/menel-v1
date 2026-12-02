@@ -202,6 +202,10 @@ html,body{font-family:'Baloo',system-ui,sans-serif;font-weight:600}
 #prog .tab{font:800 clamp(11px,1.8vw,15px) Baloo,sans-serif;padding:5px 12px;border-radius:12px;border:2px solid var(--line);background:var(--panel2);color:var(--txt);cursor:pointer;box-shadow:0 3px 0 #1d0b36}
 #prog .tab.on{background:linear-gradient(#ffe14d,#ffb81c);border-color:#fff0a0;color:#2a0d4d;box-shadow:0 3px 0 #a86d00}
 #prog .pane{display:none} #prog .pane.on{display:block}
+#skins{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#skins .skin{width:160px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px;border-radius:14px;border:3px solid var(--line);background:var(--panel2);color:var(--txt);font:800 14px Baloo,sans-serif;cursor:pointer}
+#skins .skin.on{border-color:#ffe14d}
+#skins img{height:min(190px,42vh);max-width:100%;object-fit:contain}
 #prog .sum{display:flex;align-items:center;gap:12px;margin-bottom:8px;font-size:clamp(12px,1.8vw,15px)}
 #prog .sum .pbar{flex:1;height:12px;border:2px solid #2a0d4d;border-radius:8px;background:#1d0b36;overflow:hidden}
 #prog .sum .pbar i{display:block;height:100%;background:linear-gradient(#ffe14d,#ffb81c)}
@@ -449,6 +453,7 @@ html,body{font-family:'Baloo',system-ui,sans-serif;font-weight:600}
   <button class="btn" onclick="openZlec()"><b>📋 Zlecenia</b><small id="zlecsmall"></small></button>
   <button class="btn" onclick="openProg('ach')"><b>🏆 Osiągnięcia</b><small id="achsmall"></small></button>
   <button class="btn" onclick="openProg('stat')"><b>📊 Statystyki</b><small>ostatnie dni i całość gry</small></button>
+  <button class="btn" onclick="openProg('stroje')"><b>🎅 Stroje</b><small>zmień wygląd bohatera</small></button>
   <button class="btn" onclick="openMenu()"><b>💾 Zapisz i wyjdź</b><small>do ekranu startowego</small></button>
   <button class="btn" onclick="toggleSound()"><b id="snd">🔊 Dźwięk</b><small>włącz / wyłącz</small></button>
   <button class="btn" onclick="toggleMusic()"><b id="muz">🎵 Muzyka</b><small>włącz / wyłącz</small></button>
@@ -458,7 +463,7 @@ html,body{font-family:'Baloo',system-ui,sans-serif;font-weight:600}
 
 <div class="ov" id="prog"><div class="box">
   <button class="btn" onclick="closeProg()"><b>◀ Wróć do menu</b></button>
-  <div class="ptop"><h2>PROGRES</h2><div class="tabs"><button class="tab on" data-t="ach" onclick="progTab('ach')">🏆 Osiągnięcia</button><button class="tab" data-t="stat" onclick="progTab('stat')">📊 Statystyki</button><button class="tab" data-t="zlec" onclick="progTab('zlec')">📋 Zlecenia</button><button class="tab" data-t="graf" onclick="progTab('graf')">🖼 Grafiki</button></div></div>
+  <div class="ptop"><h2>PROGRES</h2><div class="tabs"><button class="tab on" data-t="ach" onclick="progTab('ach')">🏆 Osiągnięcia</button><button class="tab" data-t="stat" onclick="progTab('stat')">📊 Statystyki</button><button class="tab" data-t="zlec" onclick="progTab('zlec')">📋 Zlecenia</button><button class="tab" data-t="graf" onclick="progTab('graf')">🖼 Grafiki</button><button class="tab" data-t="stroje" onclick="progTab('stroje')">🎅 Stroje</button></div></div>
   <div class="pane on" id="pg-ach"><div class="sum"><b id="pg-cnt"></b><div class="pbar"><i id="pg-bar"></i></div><span>odblokowane</span></div><div class="agrid" id="pg-grid"></div></div>
   <div class="pane" id="pg-graf"><div class="card"><h3>Grafiki i autorzy zdjęć</h3><p style="font-size:12px;opacity:.9;margin:0 0 8px">Grafiki: tła rynku, dworca i kościoła to przerobione (AI) zdjęcia z Wikimedia Commons: Gorofil, Koefbac, Dariusz Sieczkowski (CC BY-SA 4.0), Wojciech Czombik (CC BY-SA 3.0). Te trzy przeróbki udostępniamy na CC BY-SA 4.0.</p>
 <p style="font-size:12px;opacity:.9;margin:0 0 8px">Poznań (przeróbki AI zdjęć z Wikimedia Commons): Koefbac (dworzec), Diego Delso (Zamek) – CC BY-SA 4.0; Mains (Stary Rynek), Tomasta1 (Okrąglak), Magda Felis (Ostrów Tumski) – CC BY-SA 3.0 pl; Tommy Jantarek (kamienica z Żabką), A.Savin (Stary Browar) – CC BY-SA 3.0; Igor123121 (Plac Wolności) – CC BY 4.0; Mister No (Cytadela) – CC BY 3.0. Przeróbki udostępniamy na CC BY-SA 4.0.</p>
@@ -467,6 +472,7 @@ html,body{font-family:'Baloo',system-ui,sans-serif;font-weight:600}
 <p style="font-size:12px;opacity:.9;margin:0 0 8px">Jeżyce (przeróbki AI zdjęć z Wikimedia Commons): Radomil (Rynek Jeżycki, CC BY-SA 3.0); Koroniec (Stare Zoo, CC BY-SA 4.0); Yxyv (Rusałka, CC BY-SA 4.0); Radomil (Teatr Nowy, CC BY-SA 3.0); Radomil (Rialto, CC BY-SA 3.0); Radomil (Ogród Botaniczny, CC BY-SA 3.0); Koefbac (Golęcin, CC BY-SA 4.0); Radomil talk (Park Sołacki, CC BY-SA 3.0). Przeróbki udostępniamy na CC BY-SA 4.0.</p>
 <p style="font-size:12px;opacity:.9;margin:0 0 8px">Rataje (przeróbki AI zdjęć z Wikimedia Commons): Koefbac (Malta, CC BY-SA 4.0); MOs810 (Posnania, CC BY-SA 4.0); Rzuwig (Termy, CC BY-SA 3.0); Koefbac (Politechnika, CC BY-SA 4.0); Kapitel (Nowe Zoo, CC0); Radomil (Kopiec Wolności, CC BY-SA 3.0); Rzuwig (Rondo Rataje, CC BY-SA 3.0); Koefbac (Park Rataje, CC BY-SA 4.0). Przeróbki udostępniamy na CC BY-SA 4.0.</p>
 </div></div>
+  <div class="pane" id="pg-stroje"><div id="skins"></div></div>
   <div class="pane" id="pg-zlec"><div id="qpanel"></div></div>
   <div class="pane" id="pg-stat"><div class="cols"><div class="card"><h3>Ostatnie dni</h3><div class="chart" id="pg-chart"></div><div class="legend">Słupki: zarobek w złotych. Różowy = rekord, biała ramka = dziś.</div><div id="pg-day"></div></div><div class="card"><h3>Razem w całej grze</h3><div class="stats" id="pg-life"></div></div></div></div>
 </div></div>
@@ -913,7 +919,7 @@ function drawProg(){
   const rows=[['Butelki oddane',lf('p')+lf('g')],['Plastik / szkło',lf('p')+' / '+lf('g')],['Zarobione łącznie',fz(lf('zl'))],['Dni zagrane',lf('dni')],['Rekord dnia',fz(best1)],['Zlecenia wykonane',lf('zlec')],['Wizyty w Poznaniu',lf('pozn')],['Omdlenia',lf('omdl')],['Mandaty od kanara',lf('mand')],['Przeszukania',lf('prz')],['W drodze',(Math.round(lf('min')/60*10)/10)+' h'],['Wydane łącznie',fz(lf('wyd'))]];
   document.getElementById('pg-life').innerHTML=rows.map(([k,v])=>`<div class="stat"><span>${k}</span><b>${v}</b></div>`).join('');
 }
-function progTab(t){ if(t==='zlec'){ ZSEL=null; drawQuestPanel(); } document.querySelectorAll('#prog .pane').forEach(p=>p.classList.toggle('on',p.id==='pg-'+t)); document.querySelectorAll('#prog .tab').forEach(b=>b.classList.toggle('on',b.dataset.t===t)); }
+function progTab(t){ if(t==='stroje')drawSkins(); if(t==='zlec'){ ZSEL=null; drawQuestPanel(); } document.querySelectorAll('#prog .pane').forEach(p=>p.classList.toggle('on',p.id==='pg-'+t)); document.querySelectorAll('#prog .tab').forEach(b=>b.classList.toggle('on',b.dataset.t===t)); }
 function openProg(t){ closeBurger(); drawProg(); progTab(t||'ach'); document.getElementById('prog').classList.add('on'); }
 function closeProg(){ document.getElementById('prog').classList.remove('on'); showBurger(); }
 
@@ -1515,13 +1521,20 @@ function cityFor(id,t){
 }
 const ART={lawka:'lawka',sklep:'sklep',rynek:'rynek',pkp:'dworzec',michal:'kosciol',czapka:'czapka',szuwarek:'szuwarek',skansen:'skansen',biezdruchowo:'biezdruchowo',kazimierz:'kazimierz',maciejowa:'maciejowa',letnisko:'letnisko',duch:'duch',okis:'okis',dobre:'dobre',zlotniczki:'zlotniczki',wronczyn:'wronczyn',kosciolw:'kosciolw',eco:'eco',steszewko:'steszewko',ryj:'zajazd',sklepw:'sklepw',dworzecp:'dworzecp',staryrynek:'staryrynek',browar:'browar',zamek:'zamek',wolnosci:'wolnosci',okraglak:'okraglak',tumski:'tumski',cytadela:'cytadela',zabkap:'zabka',zabkaw:'zabka',zabkapi:'zabka',zabkaj:'zabka',zabkara:'zabka',wildarynek:'wildarynek',wildapark:'wildapark',cegielski:'cegielski',debina:'debina',szyca:'szyca',wartostrada:'wartostrada',hetmanska:'hetmanska',pst:'pst',bloki:'bloki',wieza:'wieza',morasko:'morasko',batorego:'batorego',sobieskiego:'sobieskiego',zurawiniec:'zurawiniec',fort:'fort',jezrynek:'jezrynek',zoo:'zoo',rusalka:'rusalka',teatr:'teatr',rialto:'rialto',botanik:'botanik',golecin:'golecin',solacz:'solacz',malta:'malta',posnania:'posnania',termy:'termy',politechnika:'politechnika',nowezoo:'nowezoo',kopiec:'kopiec',rondorataje:'rondorataje',parkrataje:'parkrataje',bema:'bema'};
 let heroUntil=0;
+/* stroje: tylko wygląd, wybór zostaje po restarcie */
+const SKINS={'':'Zwykły łach','mikolaj-':'Święty Mikołaj'};
+let SKIN=''; try{const k=localStorage.getItem('menel_skin'); if(k in SKINS)SKIN=k}catch(e){}
+const heroSrc=f=>`img/${SKIN}bohater-${f}.webp`;
+function setSkin(k){ SKIN=k; try{localStorage.setItem('menel_skin',k)}catch(e){} drawSkins(); if(S)render(); }
+function drawSkins(){ document.getElementById('skins').innerHTML=Object.entries(SKINS).map(([k,n])=>`<button class="skin${k===SKIN?' on':''}" onclick="setSkin('${k}')"><img src="img/${k}bohater-stoi.webp" alt=""><b>${n}</b><small>${k===SKIN?'✔ założony':'załóż'}</small></button>`).join(''); }
 /* auto i hulajnoga z celów: pokazujemy to, co kupione później */
 function wheels(){ const a=own('auto'), h=own('hulajnoga'); return a&&h?(S.goals.hulajnoga>=S.goals.auto?'hulajnoga':'auto'):a?'auto':h?'hulajnoga':''; }
 function heroPose(){ const h=document.getElementById('hero'), p=Date.now()<heroUntil?'szuka':'stoi';
   { const cn=p==='szuka'?'szuka':''; if(h.className!==cn)h.className=cn; }
 
   const g=wheels()||S.ride||(S.has.worek?'worek':S.has.torba?'torba':''), f=p+(g?'-'+g:''); // pojazd przed workiem i torbą
-  if(h.dataset.p!==f){h.dataset.p=f; h.src=`img/bohater-${f}.webp`;} }
+  const src=heroSrc(f);
+  if(h.dataset.p!==src){h.dataset.p=src; h.src=src;} }
 /* zmierzch 18–19, noc 19–5, świt 5–7 */
 function nightLevel(t){ const h=(t%1440)/60; return h>=19||h<5?1:h>=18?h-18:h<7?(7-h)/2:0; }
 let LITE=false;
@@ -1679,7 +1692,7 @@ function drawBoard(){
   const px=OX+(S.pos.c-c0)*TS+(TS-2)/2, py=OY+S.pos.r*TS+(TS-2)/2;
   if(LASTC!==null&&S.pos.c!==LASTC) FACE=S.pos.c<LASTC?-1:1;
   LASTC=S.pos.c;
-  o+=`<g pointer-events="none"><ellipse cx="${px-17}" cy="${py+5}" rx="9" ry="4" fill="#000" opacity=".35"/><g class="pawn"><image transform="translate(${FACE<0?2*(px-17):0} 0) scale(${FACE} 1)" href="img/bohater-stoi.webp" x="${px-30}" y="${py-30}" width="26" height="36"/></g></g>`;
+  o+=`<g pointer-events="none"><ellipse cx="${px-17}" cy="${py+5}" rx="9" ry="4" fill="#000" opacity=".35"/><g class="pawn"><image transform="translate(${FACE<0?2*(px-17):0} 0) scale(${FACE} 1)" href="${heroSrc('stoi')}" x="${px-30}" y="${py-30}" width="26" height="36"/></g></g>`;
   const pawn=o; o='';
   const noc=nightLevel(S.t);
   if(noc) o+=`<g pointer-events="none" opacity="${noc}"><rect x="${OX}" y="${OY}" width="${W}" height="${H}" rx="10" fill="#0b1550" opacity=".34"/><radialGradient id="nocglow"><stop offset="0" stop-color="#ffd070" stop-opacity=".55"/><stop offset=".55" stop-color="#ffa02a" stop-opacity=".25"/><stop offset="1" stop-color="#ffa02a" stop-opacity="0"/></radialGradient>${lights.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="38" fill="url(#nocglow)" style="mix-blend-mode:screen"/>`).join('')}</g>`;
@@ -1894,7 +1907,7 @@ function startGame(inf){
   if(!seen)showTut();
 }
 /* ten sam numer co WERSJA w sw.js */
-document.getElementById('ver').textContent='v79';
+document.getElementById('ver').textContent='v80';
 S=newState(); render(); soundIcon(); drawMenu();
 addEventListener('pagehide',saveGame);
 </script>
