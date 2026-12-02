@@ -70,6 +70,7 @@ Przeglądarkowa gra na telefon (poziomo) o zbieraniu butelek z kaucją w Pobiedz
 - Osobne nocne tła niepotrzebne (noc i deszcz załatwione nakładką).
 Wszystkie pomysły są w [BACKLOG.md](../BACKLOG.md).
 - Prawdziwa pogoda z Open-Meteo z wpływem na butelki (część punktu „Pogoda”).
+- Nowy styl przycisków (komiks, nieregularny kształt, wzór od Marcina): 3 warianty A/B/C i demo w `design/demo-buttony/` (warianty.png). Odłożone 2.12 na parking; wrócić po graniu na telefonie.
 
 ## Blokery / pytania do użytkownika
 - Strażnik (1.12, cały dzień): v51–v60 to same dodatki, lista 3 uwag z grania nadal nie powstała, a przed nią rusza duża praca nad tłami Poznania.

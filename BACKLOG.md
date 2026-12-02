@@ -36,6 +36,7 @@ Rozmiar: S = jedna krótka sesja, M = jedna sesja, L = kilka sesji.
 - [x] Grafiki miejsc zamiast prostych pól (L)
 
 ## Parking (poza kierunkiem „prototyp dla siebie”)
+- [ ] Nowy styl przycisków w całej grze (komiks, nieregularny kształt, ikona + pigułka). Demo i 3 warianty A/B/C: `design/demo-buttony/warianty.png`. Odłożone 2.12 (Marcin).
 - [ ] Ranking online (wymaga serwera)
 - [ ] Inne miasta (Poznań przeniesiony do „Nowe funkcje”)
 - [ ] Natywna apka w sklepie
