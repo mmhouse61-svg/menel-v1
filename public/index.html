@@ -73,6 +73,7 @@ button{font:inherit;color:inherit}
 .cloud{pointer-events:none;opacity:.38;animation:cloud linear infinite}
 /* woda na planszy */
 .wave{pointer-events:none;animation:wave ease-in-out infinite alternate}
+#mapsvg.walk .wave,#mapsvg.walk .cloud{animation-play-state:paused}
 @keyframes wave{from{transform:translate(-4px,1px);opacity:.35}to{transform:translate(4px,-1.5px);opacity:1}}
 @keyframes cloud{from{transform:translateX(-180px)}to{transform:translateX(860px)}}
 .tc{fill:#aaa396;font-size:12px;text-anchor:middle;font-family:inherit}
@@ -1394,6 +1395,7 @@ function drawBoard(){
   /* trasa */
   if(SEL){ const pts=[[S.pos.c,S.pos.r],...SEL.path].filter(([c])=>c>=c0&&c<c0+SW).map(([c,r])=>`${OX+(c-c0)*TS+TS/2},${OY+r*TS+TS/2}`).join(' ');
     for(const [col,wd,d] of [[ink,8,''],['#ffd23f',4.5,'7 6']]) o+=`<polyline pointer-events="none" points="${pts}" fill="none" stroke="${col}" stroke-width="${wd}" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="${d}"/>`; }
+  const rt=o; o='';
   const top=[], labels=[], lights=[];
   each((c,r,ch,x,y,id)=>{
     const T=TERR[ch], k=c+','+r;
@@ -1422,10 +1424,12 @@ function drawBoard(){
       <text x="-23" y="${ty+TS*1.5+8}" text-anchor="middle" font-size="22">🚆</text>
       <text class="pl" x="-23" y="${ty+TS*3-10}">${scr===2?'Powrót':'Poznań'}</text></g>`;
   }
+  const pins=o; o='';
   const px=OX+(S.pos.c-c0)*TS+(TS-2)/2, py=OY+S.pos.r*TS+(TS-2)/2;
   if(LASTC!==null&&S.pos.c!==LASTC) FACE=S.pos.c<LASTC?-1:1;
   LASTC=S.pos.c;
   o+=`<g pointer-events="none"><ellipse cx="${px-17}" cy="${py+5}" rx="9" ry="4" fill="#000" opacity=".35"/><g class="pawn"><image transform="translate(${FACE<0?2*(px-17):0} 0) scale(${FACE} 1)" href="img/bohater-stoi.webp" x="${px-30}" y="${py-30}" width="26" height="36"/></g></g>`;
+  const pawn=o; o='';
   const noc=nightLevel(S.t);
   if(noc) o+=`<g pointer-events="none" opacity="${noc}"><rect x="${OX}" y="${OY}" width="${W}" height="${H}" rx="10" fill="#0b1550" opacity=".34"/><radialGradient id="nocglow"><stop offset="0" stop-color="#ffd070" stop-opacity=".55"/><stop offset=".55" stop-color="#ffa02a" stop-opacity=".25"/><stop offset="1" stop-color="#ffa02a" stop-opacity="0"/></radialGradient>${lights.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="38" fill="url(#nocglow)" style="mix-blend-mode:screen"/>`).join('')}</g>`;
   const now=Date.now()/1000;
@@ -1436,8 +1440,9 @@ function drawBoard(){
   document.getElementById('mapsvg').setAttribute('viewBox',scr<2?'-44 0 888 360':'-44 -34 888 426');
   const sv=document.getElementById('mapsvg');
   /* teren, drzewa i chmury przerysowujemy tylko przy zmianie ekranu; co krok zmienia się wyłącznie warstwa #bdy (bez migania) */
-  if(sv._k!==scr||!sv.querySelector('#bdy')){ sv.innerHTML=`<g id="bst">${stat}${hit}</g><g id="bdy"></g><g id="bcl" pointer-events="none">${clouds}</g>`; sv._k=scr; }
-  document.getElementById('bdy').innerHTML=o;
+  if(sv._k!==scr||!sv.querySelector('#bdy')){ sv.innerHTML=`<g id="bst">${stat}${hit}</g><g id="brt"></g><g id="bpn"></g><g id="bpw"></g><g id="btl"></g><g id="bcl" pointer-events="none">${clouds}</g>`; sv._k=scr; }
+  /* warstwy zapisujemy tylko gdy się zmieniły: przy kroku to sam pionek (i trasa), ikony miejsc nie są przebudowywane */
+  [['brt',rt],['bpn',pins],['bpw',pawn],['btl',o]].forEach(([id,h])=>{ const e=document.getElementById(id); if(e._h!==h){e.innerHTML=h; e._h=h;} });
 }
 function planTo(c,r){
   const path=findPath(S.pos.c,S.pos.r,c,r); if(!path)return null;
@@ -1587,10 +1592,10 @@ function confirmWalk(){
 }
 function walkPath(path,closeMap,then){
   if(WALKING||S.over||!path.length)return;
-  WALKING=true; const f0=S.faints||0; let i=0, wasAt=S.at;
+  WALKING=true; document.getElementById('mapsvg').classList.add('walk'); const f0=S.faints||0; let i=0, wasAt=S.at;
   const mapOpen=()=>document.getElementById('map').classList.contains('on');
   (function step(){
-    if(S.over){WALKING=false; if(closeMap)toggleMap(false); render(); return}
+    if(S.over){WALKING=false; document.getElementById('mapsvg').classList.remove('walk'); if(closeMap)toggleMap(false); render(); return}
     if(i>=path.length){ finish(); return }
     const [c,r]=path[i++], q=stepCost(c,r);
     sfx(S.ride||own('auto')?'ride':'step'); S.pos={c,r}; S.at=atFor(c,r); S.walked+=q.t; S.hp-=q.e;
@@ -1606,7 +1611,7 @@ function walkPath(path,closeMap,then){
     setTimeout(step,260);
   })();
   function finish(){
-    WALKING=false;
+    WALKING=false; document.getElementById('mapsvg').classList.remove('walk');
     if(!S.over&&PLACE_AT[S.pos.c+','+S.pos.r]&&S.at!==wasAt){log(`Docierasz: ${L[S.at].name}.`);}
     if(closeMap)toggleMap(false);
     render(); if(mapOpen()){updateBar();drawBoard();}
@@ -1638,7 +1643,7 @@ function startGame(inf){
   if(!seen)showTut();
 }
 /* ten sam numer co WERSJA w sw.js */
-document.getElementById('ver').textContent='v67';
+document.getElementById('ver').textContent='v68';
 S=newState(); render(); soundIcon(); drawMenu();
 addEventListener('pagehide',saveGame);
 </script>

@@ -102,3 +102,4 @@ Wymyślone: „Ławka pod blokiem” (start), „Sklep z punktem zwrotu” (godz
 - v65 (1.12): tła Jeżyc i Ratajów (16); w Poznaniu bez tła została Giełda na Bema (brak zdjęcia).
 - v66 (1.12): tło Giełdy na Bema (zdjęcie od Marcina). Wszystkie 45 teł Poznania gotowe.
 - v67 (1.12): koniec migania przy chodzeniu: plansza przerysowuje tylko warstwę dynamiczną (teren/chmury raz na ekran), panele boczne tylko gdy zmieni się treść (setH).
+- v68 (2.12): migotanie na telefonie (desktop ok): plansza w osobnych warstwach (teren, trasa, ikony miejsc, pionek, noc/chmury), przy kroku zapisuje się tylko zmieniona warstwa; animacje fal i chmur wstrzymane na czas chodzenia.
