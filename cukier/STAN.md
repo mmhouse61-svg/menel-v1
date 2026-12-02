@@ -21,6 +21,7 @@ Przeglądarkowa gra na telefon (poziomo) o zbieraniu butelek z kaucją w Pobiedz
 3. Jeśli wróci temat przycisków: demo A/B/C w `design/demo-buttony/warianty.png`.
 
 ## Decyzje
+- 2026-12-02 — Poznań wg prawdziwej mapy (OSM): Piątkowo góra, Jeżyce lewo, Wilda dół, Rataje prawo (zastępuje układ z 30.11); Warta, Malta, Rusałka; bloki zamiast domków. Online v84; Kopiec naprzeciw Term.
 - 2026-11-30 — Cel „Hulajnoga KuKirin” 1000 zł: szybka jazda, prawie bez zmęczenia, bez miejsca na butelki; bohater pokazuje auto albo hulajnogę (kupione później).
 - 2026-11-30 — Kajak w Szuwarku: 20 zł, +50 sił, 9–19 w grze, cały rok (sezon odrzucony — nie dałoby się grać).
 - 2026-11-30 — Deszcz jako nakładka CSS; muzyka i deszcz z ElevenLabs, muzyka wyłączana osobno.
