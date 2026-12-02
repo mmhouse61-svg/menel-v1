@@ -189,6 +189,9 @@ html,body{font-family:'Baloo',system-ui,sans-serif;font-weight:600}
 #prog #qpanel .qcard:not(.on){flex-direction:column;text-align:center;gap:4px;padding:8px 6px}
 #prog #qpanel .qcard:not(.on) p{font-size:12px}
 @media(max-width:560px){#prog #qpanel{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#prog #qpanel>.btn,#prog #qpanel>.card,#prog #qpanel>.qcard.on{grid-column:1/-1}
+#prog #qpanel .qcard{cursor:pointer}
+#prog #qpanel>.btn{max-width:440px}
 /* osiągnięcia i statystyki (projekt: design/osiagniecia) */
 #prog .box{max-width:900px;width:100%;text-align:left}
 #prog .ptop{display:flex;align-items:center;gap:10px;margin-bottom:8px}
@@ -908,7 +911,7 @@ function drawProg(){
   const rows=[['Butelki oddane',lf('p')+lf('g')],['Plastik / szkło',lf('p')+' / '+lf('g')],['Zarobione łącznie',fz(lf('zl'))],['Dni zagrane',lf('dni')],['Rekord dnia',fz(best1)],['Zlecenia wykonane',lf('zlec')],['Wizyty w Poznaniu',lf('pozn')],['Omdlenia',lf('omdl')],['Mandaty od kanara',lf('mand')],['Przeszukania',lf('prz')],['W drodze',(Math.round(lf('min')/60*10)/10)+' h'],['Wydane łącznie',fz(lf('wyd'))]];
   document.getElementById('pg-life').innerHTML=rows.map(([k,v])=>`<div class="stat"><span>${k}</span><b>${v}</b></div>`).join('');
 }
-function progTab(t){ if(t==='zlec')drawQuestPanel(); document.querySelectorAll('#prog .pane').forEach(p=>p.classList.toggle('on',p.id==='pg-'+t)); document.querySelectorAll('#prog .tab').forEach(b=>b.classList.toggle('on',b.dataset.t===t)); }
+function progTab(t){ if(t==='zlec'){ ZSEL=null; drawQuestPanel(); } document.querySelectorAll('#prog .pane').forEach(p=>p.classList.toggle('on',p.id==='pg-'+t)); document.querySelectorAll('#prog .tab').forEach(b=>b.classList.toggle('on',b.dataset.t===t)); }
 function openProg(t){ closeBurger(); drawProg(); progTab(t||'ach'); document.getElementById('prog').classList.add('on'); }
 function closeProg(){ document.getElementById('prog').classList.remove('on'); showBurger(); }
 
@@ -948,12 +951,35 @@ function showBurger(){
   document.getElementById('burger').classList.add('on');
 }
 /* panel zleceń w menu: aktywne, a gdy go nie ma, to kto dziś czeka */
+let ZSEL=null;
+function questInfo(id){ ZSEL=id; drawQuestPanel(); }
+function questBack(){ ZSEL=null; drawQuestPanel(); }
+/* opis zlecenia: kto, gdzie, co zrobić krok po kroku, nagroda, termin */
+function questHowTo(id){
+  const n=QUESTS[id], place=k=>L[k]?L[k].name:k;
+  if(id==='zbychu')return [`Przynieś ${GLASS_QUEST} szklanych butelek (zbierz je w koszach).`,`Zanieś je Zbychowi: ${place(n.at)}.`];
+  if(id==='pani')return ['Odbierz zakupy w sklepie w Pobiedziskach (w godzinach otwarcia).',`Zanieś je starszej pani: ${place(n.at)}.`];
+  if(id==='dzialka')return ['Przeszukaj kosze nad Jeziorem Biezdruchowo, aż znajdziesz klucz.',`Oddaj klucz Panu z działki: ${place(n.at)}.`];
+  if(n.kind==='bring')return [`Zbierz ${n.need.n} ${n.need.w} butelek.`,`${n.go[0].toUpperCase()+n.go.slice(1)} (${place(n.at)}).`];
+  if(n.kind==='carry')return [`Weź rzecz od ${n.who} (${place(n.at)}), dostajesz ją od razu.`,`${n.go[0].toUpperCase()+n.go.slice(1)} (${place(qTo(n))}).`];
+  if(n.kind==='fetch')return [`${n.pick[0].toUpperCase()+n.pick.slice(1)} (${place(n.from)}).`,`${n.go[0].toUpperCase()+n.go.slice(1)} (${place(qTo(n))}).`];
+  return [`${n.pick[0].toUpperCase()+n.pick.slice(1)} (${place(n.find)}).`,`${n.go[0].toUpperCase()+n.go.slice(1)} (${place(qTo(n))}).`];
+}
+function questDetail(id,reward){
+  const n=QUESTS[id], art=ART[n.at], act=S&&S.q&&S.q.id===id, done=questDone(id);
+  const term=act?`do ${S.q.due%END?fmtDay(S.q.due):'północy'}`:(n.time?`${n.time/60} godz. od przyjęcia`:'do północy');
+  return `<button class="btn" onclick="questBack()"><b>◀ Wróć do listy zleceń</b></button>
+  <div class="qcard on"><i style="${art?`background-image:url(img/${art}.jpg)`:''}"></i><div><h3>${act?'AKTYWNE ZLECENIE':done?'WYKONANE DZIŚ':'CZEKA NA CIEBIE'}</h3><b>${n.who}</b><p>📍 ${L[n.at].name}</p>${reward(n).map(c=>`<span>${c}</span>`).join('')}<span>⏳ ${term}</span></div></div>
+  <div class="card" style="margin-top:8px"><h3>Czego chce</h3><p style="font-size:14px">${n.ask}</p></div>
+  <div class="card" style="margin-top:8px"><h3>Co trzeba zrobić</h3><ol style="margin:0;padding-left:20px;font-size:14px;line-height:1.5">${questHowTo(id).map(x=>`<li>${x}</li>`).join('')}</ol>${act?`<p style="margin-top:6px"><b style="color:var(--sodium2)">Teraz:</b> ${questStep().txt}.</p>`:''}</div>`;
+}
 function drawQuestPanel(){
   questExpire();
   const card=(id,head,txt,chips,on)=>{ const n=QUESTS[id], art=ART[n.at];
-    return `<div class="qcard${on?' on':''}"><i style="${art?`background-image:url(img/${art}.jpg)`:''}"></i><div><h3>${head}</h3><b>${n.who}</b><p>${txt}</p>${chips.map(c=>`<span>${c}</span>`).join('')}</div></div>`; };
+    return `<div class="qcard${on?' on':''}" onclick="questInfo('${id}')"><i style="${art?`background-image:url(img/${art}.jpg)`:''}"></i><div><h3>${head}</h3><b>${n.who}</b><p>${txt}</p>${chips.map(c=>`<span>${c}</span>`).join('')}</div></div>`; };
   const reward=n=>[...(n.pay?[`💰 ${zl(n.pay)}`]:[]),...(n.hp?[`⚡ +${n.hp} sił`]:[])];
   let h='';
+  if(ZSEL&&QUESTS[ZSEL]){ document.getElementById('qpanel').innerHTML=questDetail(ZSEL,reward); return; }
   if(S&&S.q){ const n=QUESTS[S.q.id];
     h=card(S.q.id,'AKTYWNE ZLECENIE',`${questStep().txt}.`,[...reward(n),`⏳ do ${S.q.due%END?fmtDay(S.q.due):'północy'}`],true); }
   else if(S) h=Object.keys(QUESTS).filter(id=>!questDone(id)&&(screenOf(PLACES[QUESTS[id].at][0])>=2)===(screenOf(S.pos.c)>=2)).map(id=>card(id,'CZEKA NA CIEBIE',`📍 ${SHORT[QUESTS[id].at]}`,reward(QUESTS[id]))).join('')||'<p>Na dziś wszystkie zlecenia załatwione.</p>';
@@ -1863,7 +1889,7 @@ function startGame(inf){
   if(!seen)showTut();
 }
 /* ten sam numer co WERSJA w sw.js */
-document.getElementById('ver').textContent='v77';
+document.getElementById('ver').textContent='v78';
 S=newState(); render(); soundIcon(); drawMenu();
 addEventListener('pagehide',saveGame);
 </script>
