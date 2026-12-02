@@ -7,7 +7,7 @@ Rozmiar: S = jedna krótka sesja, M = jedna sesja, L = kilka sesji.
 - [ ] Pograć w v19 i spisać, co wkurza (30.11: po graniu „jest ok”).
 
 ## 1. Następne: powód, żeby wrócić jutro
-- [ ] Osiągnięcia i statystyki dni (M)
+- [x] Osiągnięcia i statystyki dni (M) — v73
 
 ## Nowe funkcje (dodane 30.11.2026)
 

@@ -174,6 +174,46 @@ html,body{font-family:'Baloo',system-ui,sans-serif;font-weight:600}
 #locname h1{text-shadow:0 2px 0 #2a0d4d,2px 0 0 #2a0d4d,-2px 0 0 #2a0d4d,0 -2px 0 #2a0d4d,0 4px 0 #2a0d4d}
 #tag{background:#35135ecc} #log div{background:#2a0d4de0}
 #map{background:#1d0b36} #mapbar{background:#2e0f55} .ov{background:#1d0b36f2}
+/* osiągnięcia i statystyki (projekt: design/osiagniecia) */
+#prog .box{max-width:900px;width:100%;text-align:left}
+#prog .ptop{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+#prog .ptop h2{flex:1;margin:0;font-family:Titan,Baloo,sans-serif;font-weight:400;font-size:clamp(16px,3vw,24px);letter-spacing:.5px}
+#prog .tabs{display:flex;gap:6px}
+#prog .tab{font:800 clamp(11px,1.8vw,15px) Baloo,sans-serif;padding:5px 12px;border-radius:12px;border:2px solid var(--line);background:var(--panel2);color:var(--txt);cursor:pointer;box-shadow:0 3px 0 #1d0b36}
+#prog .tab.on{background:linear-gradient(#ffe14d,#ffb81c);border-color:#fff0a0;color:#2a0d4d;box-shadow:0 3px 0 #a86d00}
+#prog .pane{display:none} #prog .pane.on{display:block}
+#prog .sum{display:flex;align-items:center;gap:12px;margin-bottom:8px;font-size:clamp(12px,1.8vw,15px)}
+#prog .sum .pbar{flex:1;height:12px;border:2px solid #2a0d4d;border-radius:8px;background:#1d0b36;overflow:hidden}
+#prog .sum .pbar i{display:block;height:100%;background:linear-gradient(#ffe14d,#ffb81c)}
+#prog .agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+#prog .ach{display:flex;gap:9px;align-items:center;padding:7px 9px;border:3px solid #2a0d4d;border-radius:14px;background:linear-gradient(#4a1c80,#35135e);box-shadow:0 0 0 2px #8a4fc4;min-height:58px}
+#prog .ach .ic{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:21px;background:#ffd23f;border:3px solid #2a0d4d;box-shadow:0 0 0 2px #fff0a0}
+#prog .ach h4{font:800 clamp(12px,1.7vw,14px) Baloo,sans-serif;line-height:1.05;margin:0}
+#prog .ach p{font-size:clamp(10px,1.4vw,12px);color:var(--dim);line-height:1.15;margin:0}
+#prog .ach .pb{height:6px;border-radius:4px;background:#1d0b36;margin-top:3px;overflow:hidden} #prog .ach .pb i{display:block;height:100%;background:#7fae5a}
+#prog .ach.lock{opacity:.62;background:linear-gradient(#2e0f55,#26104a);box-shadow:0 0 0 2px #5a3590}
+#prog .ach.lock .ic{background:#3b2160;box-shadow:0 0 0 2px #5a3590;filter:grayscale(1)}
+#prog .cols{display:grid;grid-template-columns:1.1fr 1fr;gap:12px}
+@media(max-width:640px){#prog .cols{grid-template-columns:1fr}}
+#prog .card{border:3px solid #2a0d4d;border-radius:16px;background:linear-gradient(#4a1c80,#35135e);box-shadow:0 0 0 2px #8a4fc4;padding:8px 12px}
+#prog .card h3{font:400 clamp(13px,2vw,17px) Titan,Baloo,sans-serif;color:#ffd23f;margin:0 0 6px;text-shadow:0 2px 0 #2a0d4d}
+#prog .stats{display:grid;grid-template-columns:1fr 1fr;gap:5px 14px}
+#prog .stat{display:flex;justify-content:space-between;gap:6px;font-size:clamp(11px,1.6vw,14px);border-bottom:1px dashed #8a4fc466;padding:1px 0}
+#prog .stat b{color:var(--sodium2);white-space:nowrap}
+#prog .chart{display:flex;align-items:flex-end;gap:7px;height:clamp(80px,17vw,140px);padding-top:16px}
+#prog .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:clamp(9px,1.3vw,12px);color:var(--dim);position:relative}
+#prog .col i{display:block;width:100%;border-radius:7px 7px 2px 2px;background:linear-gradient(#ffe14d,#ffb81c);border:2px solid #2a0d4d}
+#prog .col.best i{background:linear-gradient(#ff7ac8,#d6317f)} #prog .col.today i{outline:3px solid #fff;outline-offset:1px}
+#prog .col em{font-style:normal;font-weight:800;color:var(--txt);position:absolute;top:-1px;transform:translateY(-100%);white-space:nowrap}
+#prog .legend{font-size:11px;color:var(--dim);margin-top:4px}
+#prog .chip,.endchips .chip{display:inline-block;background:#1d0b36;border:2px solid var(--line);border-radius:12px;padding:2px 9px;font-size:clamp(10px,1.5vw,13px);margin:4px 6px 0 0}
+#prog .chip b,.endchips .chip b{color:var(--sodium2)}
+.endchips{margin-top:6px;text-align:center}
+#achtoast{position:fixed;left:50%;top:-90px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:8px 16px 8px 10px;border:3px solid #2a0d4d;border-radius:18px;background:linear-gradient(#ffe14d,#ffb81c);color:#2a0d4d;box-shadow:0 0 0 3px #fff0a0,0 6px 0 #a86d00;transition:top .45s cubic-bezier(.2,1.4,.4,1);z-index:30;pointer-events:none}
+#achtoast.on{top:max(10px,env(safe-area-inset-top))}
+#achtoast .ic{width:38px;height:38px;border-radius:50%;background:#35135e;display:grid;place-items:center;font-size:21px}
+#achtoast small{display:block;font-weight:800;font-size:11px;letter-spacing:.5px}
+#achtoast b{font:400 clamp(13px,2.4vw,17px) Titan,Baloo,sans-serif}
 /* popup zlecenia: pas przez ekran z medalionem miejsca */
 #qpanel{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 4px;text-align:left}
 .qcard{flex:1 1 150px;display:flex;gap:14px;align-items:center;padding:10px 14px;border:3px solid #2a0d4d;border-radius:16px;background:linear-gradient(#4a1c80,#35135e);box-shadow:0 0 0 2px #8a4fc4}
@@ -386,6 +426,8 @@ html,body{font-family:'Baloo',system-ui,sans-serif;font-weight:600}
   <h2>MENU</h2>
   <p style="color:var(--dim)"><span id="mode"></span> · wersja <span id="ver"></span></p>
   <div id="qpanel"></div>
+  <button class="btn" onclick="openProg('ach')"><b>🏆 Osiągnięcia</b><small id="achsmall"></small></button>
+  <button class="btn" onclick="openProg('stat')"><b>📊 Statystyki</b><small>ostatnie dni i całość gry</small></button>
   <button class="btn" onclick="openMenu()"><b>💾 Zapisz i wyjdź</b><small>do ekranu startowego</small></button>
   <button class="btn" onclick="toggleSound()"><b id="snd">🔊 Dźwięk</b><small>włącz / wyłącz</small></button>
   <button class="btn" onclick="toggleMusic()"><b id="muz">🎵 Muzyka</b><small>włącz / wyłącz</small></button>
@@ -400,6 +442,13 @@ html,body{font-family:'Baloo',system-ui,sans-serif;font-weight:600}
   <br><button class="btn" onclick="closeBurger()"><b>Wróć do gry</b></button>
 </div></div>
 
+<div class="ov" id="prog"><div class="box">
+  <div class="ptop"><h2>MENU · PROGRES</h2><div class="tabs"><button class="tab on" data-t="ach" onclick="progTab('ach')">🏆 Osiągnięcia</button><button class="tab" data-t="stat" onclick="progTab('stat')">📊 Statystyki</button></div></div>
+  <div class="pane on" id="pg-ach"><div class="sum"><b id="pg-cnt"></b><div class="pbar"><i id="pg-bar"></i></div><span>odblokowane</span></div><div class="agrid" id="pg-grid"></div></div>
+  <div class="pane" id="pg-stat"><div class="cols"><div class="card"><h3>Ostatnie dni</h3><div class="chart" id="pg-chart"></div><div class="legend">Słupki: zarobek w złotych. Różowy = rekord, biała ramka = dziś.</div><div id="pg-day"></div></div><div class="card"><h3>Razem w całej grze</h3><div class="stats" id="pg-life"></div></div></div></div>
+  <button class="btn" onclick="closeProg()"><b>Wróć do menu</b></button>
+</div></div>
+<div id="achtoast"><div class="ic">🏆</div><div><small>NOWE OSIĄGNIĘCIE</small><b id="at-name"></b></div></div>
 <div class="ov" id="rotate"><div class="box"><h2>↻</h2><p>Obróć telefon poziomo.</p></div></div>
 
 <script>
@@ -773,9 +822,83 @@ function buyGoal(k){
   render(); drawGoals();
 }
 
+/* ===== OSIĄGNIĘCIA I STATYSTYKI (projekt: design/osiagniecia/PROJEKT.md) ===== */
+const STK='menel_stats';
+const freshStats=()=>({life:{},ach:{},days:[],dz:{},ko:{},fl:{}});
+let ST=(()=>{ try{const z=JSON.parse(localStorage.getItem(STK)||'null'); if(z&&z.life)return Object.assign(freshStats(),z)}catch(e){} return freshStats(); })();
+const saveStats=()=>{ try{localStorage.setItem(STK,JSON.stringify(ST))}catch(e){} };
+const stat=(k,n=1)=>{ ST.life[k]=(ST.life[k]||0)+n; };
+const lf=k=>ST.life[k]||0;
+const DC=()=>S.dc||(S.dc={e:0,b:0,q:0,s:0,w0:S.walked||0});
+const ACH=[
+ {id:'pierwsza',ic:'🍼',n:'Pierwsza butelka',d:'Oddaj pierwszą butelkę',v:()=>lf('p')+lf('g'),max:1},
+ {id:'setka',ic:'💯',n:'Setka',d:'Oddaj 100 butelek',v:()=>lf('p')+lf('g'),max:100},
+ {id:'tysiac',ic:'🏔',n:'Tysiąc',d:'Oddaj 1000 butelek',v:()=>lf('p')+lf('g'),max:1000},
+ {id:'szklarz',ic:'🍾',n:'Szklarz',d:'Oddaj 100 szklanych butelek',v:()=>lf('g'),max:100},
+ {id:'plastik',ic:'🥤',n:'Plastikowy król',d:'Oddaj 200 plastikowych butelek',v:()=>lf('p'),max:200},
+ {id:'bilet',ic:'🚆',n:'Pierwszy bilet',d:'Pojedź pociągiem do Poznania',v:()=>lf('pozn'),max:1},
+ {id:'gapowicz',ic:'🎫',n:'Gapowicz',d:'Daj się złapać kanarowi',v:()=>lf('mand'),max:1},
+ {id:'obiezy',ic:'🗺',n:'Obieżyświat',d:'Odwiedź wszystkie 5 dzielnic Poznania',v:()=>Object.keys(ST.dz).length,max:5},
+ {id:'zlec5',ic:'📋',n:'Zleceniobiorca',d:'Wykonaj 5 zleceń',v:()=>lf('zlec'),max:5},
+ {id:'zlec25',ic:'🛠',n:'Złota rączka',d:'Wykonaj 25 zleceń',v:()=>lf('zlec'),max:25},
+ {id:'dzien100',ic:'💰',n:'Dzień jak z bajki',d:'Zarób 100 zł w jeden dzień',v:()=>S?DC().e:0,max:100},
+ {id:'nocny',ic:'🌙',n:'Nocny marek',d:'Oddaj butelki po 22:00',v:()=>ST.fl.noc?1:0,max:1},
+ {id:'omdlenie',ic:'😵',n:'Ciemność',d:'Zemdlej po raz pierwszy',v:()=>lf('omdl'),max:1},
+ {id:'kat',ic:'🛋',n:'Własny kąt',d:'Kup kawalerkę (tryb Bez końca)',v:()=>own('kawalerka')||ST.fl.kat?1:0,max:1},
+ {id:'rower',ic:'🚲',n:'Na kółkach',d:'Kup rower',v:()=>ST.fl.rower||(S&&/rower/.test(S.ride||''))?1:0,max:1},
+ {id:'swiatynie',ic:'🙏',n:'Trzy świątynie',d:'Pomódl się w 3 kościołach',v:()=>Object.keys(ST.ko).length,max:3},
+ {id:'kajak',ic:'🛶',n:'Wodny menel',d:'Popłyń kajakiem',v:()=>ST.fl.kajak?1:0,max:1},
+ {id:'kitrunek',ic:'📦',n:'Kitrunek',d:'Przykitraj 40 butelek',v:()=>ST.fl.kit?1:(S?S.kit.p+S.kit.g:0),max:40},
+ {id:'rekord',ic:'🏅',n:'Rekordzista',d:'Pobij własny rekord dnia',v:()=>ST.fl.rekord?1:0,max:1},
+ {id:'weteran',ic:'📅',n:'Weteran',d:'Przetrwaj 7 dni w trybie Bez końca',v:()=>S&&S.inf?Math.max(0,dayNo()-1):0,max:7},
+];
+let ACHQ=[], ACHBUSY=false;
+function achCheck(){
+  if(!S||!S.live)return;
+  { const sc=screenOf(S.pos.c); if(sc>=2&&!ST.dz[sc]){ ST.dz[sc]=1; } }
+  if(own('kawalerka'))ST.fl.kat=1;
+  if(S.kit.p+S.kit.g>=KIT_CAP)ST.fl.kit=1;
+  ACH.forEach(a=>{ if(!ST.ach[a.id]&&a.v()>=a.max){ ST.ach[a.id]=dayNo(); ACHQ.push(a); ST.newToday=(ST.newToday||[]).concat(a.n); } });
+  if(ACHQ.length)achToast();
+}
+function achToast(){
+  if(ACHBUSY||!ACHQ.length)return; ACHBUSY=true;
+  const a=ACHQ.shift(), t=document.getElementById('achtoast');
+  document.getElementById('at-name').textContent=a.n; t.firstElementChild.textContent=a.ic;
+  sfx('qdone',.6); t.classList.add('on'); saveStats();
+  setTimeout(()=>{ t.classList.remove('on'); setTimeout(()=>{ ACHBUSY=false; achToast(); },500); },2800);
+}
+/* zamknięcie dnia: do historii, raz */
+function closeDay(n){
+  const d=DC(); if(d.done)return; d.done=1;
+  stat('dni'); stat('min',Math.max(0,(S.walked||0)-d.w0));
+  ST.days.push({n:n||S.day||1,zl:Math.round(d.e*100)/100,b:d.b,q:d.q,s:Math.round(d.s*100)/100}); ST.days=ST.days.slice(-14);
+  saveStats();
+}
+const fz=v=>zl(Math.round(v*100)/100);
+function drawProg(){
+  const done=ACH.filter(a=>ST.ach[a.id]).length;
+  document.getElementById('pg-cnt').textContent=done+' / '+ACH.length; document.getElementById('pg-bar').style.width=(done/ACH.length*100)+'%';
+  document.getElementById('pg-grid').innerHTML=ACH.map(a=>{ const ok=!!ST.ach[a.id], p=Math.min(1,a.v()/a.max);
+    return `<div class="ach ${ok?'':'lock'}"><div class="ic">${ok?a.ic:'🔒'}</div><div style="flex:1"><h4>${a.n}</h4><p>${a.d}</p>${ok?'':`<div class="pb"><i style="width:${p*100}%"></i></div>`}</div></div>`; }).join('');
+  const td=S&&S.live?DC():{e:0,b:0,q:0,s:0};
+  const L7=[...ST.days.filter(x=>!(S&&S.live&&!S.inf&&false)).slice(-6).map(x=>({d:S&&S.inf?'d'+x.n:'dz.'+x.n,z:x.zl})),{d:'dziś',z:td.e}];
+  const mx=Math.max(1,...L7.map(x=>x.z)), best=L7.reduce((b,x)=>x.z>b.z?x:b,L7[0]);
+  document.getElementById('pg-chart').innerHTML=L7.map((x,i)=>`<div class="col ${x===best&&x.z?'best':''} ${i===L7.length-1?'today':''}"><em>${x.z?Math.round(x.z):''}</em><i style="height:${Math.max(3,x.z/mx*100)}%"></i>${x.d}</div>`).join('');
+  const prev=ST.days.slice(-7), avg=prev.length?prev.reduce((a,x)=>a+x.zl,0)/prev.length:0;
+  document.getElementById('pg-day').innerHTML=`<span class="chip">Dziś: <b>${td.b}</b> butelek</span><span class="chip">Zlecenia: <b>${td.q}</b></span>`+(prev.length?`<span class="chip">Średnia: <b>${fz(avg)}</b></span>`:'<span class="chip">Zagraj dzień do końca, a pojawi się historia.</span>');
+  const best1=Math.max(0,...ST.days.map(x=>x.zl),td.e);
+  const rows=[['Butelki oddane',lf('p')+lf('g')],['Plastik / szkło',lf('p')+' / '+lf('g')],['Zarobione łącznie',fz(lf('zl'))],['Dni zagrane',lf('dni')],['Rekord dnia',fz(best1)],['Zlecenia wykonane',lf('zlec')],['Wizyty w Poznaniu',lf('pozn')],['Omdlenia',lf('omdl')],['Mandaty od kanara',lf('mand')],['Przeszukania',lf('prz')],['W drodze',(Math.round(lf('min')/60*10)/10)+' h'],['Wydane łącznie',fz(lf('wyd'))]];
+  document.getElementById('pg-life').innerHTML=rows.map(([k,v])=>`<div class="stat"><span>${k}</span><b>${v}</b></div>`).join('');
+}
+function progTab(t){ document.querySelectorAll('#prog .pane').forEach(p=>p.classList.toggle('on',p.id==='pg-'+t)); document.querySelectorAll('#prog .tab').forEach(b=>b.classList.toggle('on',b.dataset.t===t)); }
+function openProg(t){ closeBurger(); drawProg(); progTab(t||'ach'); document.getElementById('prog').classList.add('on'); }
+function closeProg(){ document.getElementById('prog').classList.remove('on'); showBurger(); }
+
 /* ===== ZAPIS GRY (osobno dla każdego trybu) ===== */
 const SAVE={day:'menel_save_day', inf:'menel_save_inf'};
 function saveGame(){
+  saveStats();
   if(!S||!S.live||S.over)return false;
   try{localStorage.setItem(S.inf?SAVE.inf:SAVE.day,JSON.stringify(S));return true}catch(e){return false}
 }
@@ -793,7 +916,7 @@ function loadGame(m){
     else { if(!walkable(S.pos.c,S.pos.r)) S.pos={c:PLACES.lawka[0],r:PLACES.lawka[1]}; S.at=atFor(S.pos.c,S.pos.r); } }
   recalcCap(); closeOverlays(); log('Wczytano zapis.'); render();
 }
-function closeOverlays(){ ['intro','end','goals','tut','burger','quest'].forEach(i=>document.getElementById(i).classList.remove('on')); }
+function closeOverlays(){ ['intro','end','goals','tut','burger','quest','prog'].forEach(i=>document.getElementById(i).classList.remove('on')); }
 function drawMenu(){
   const d=readSave('day'), i=readSave('inf'), c=(id,z,txt)=>{const b=document.getElementById(id); b.style.display=z?'':'none'; if(z)b.querySelector('small').textContent=txt};
   c('contday',d,d?`${fmtDay(d.t)} · ${zl(d.cash)}`:'');
@@ -802,6 +925,7 @@ function drawMenu(){
 const fmtDay=t=>String(Math.floor(t/60)%24).padStart(2,'0')+':'+String(t%60|0).padStart(2,'0');
 function showBurger(){
   if(WALKING)return;
+  { const n=ACH.filter(a=>ST.ach[a.id]).length, el=document.getElementById('achsmall'); if(el)el.textContent=n+' / '+ACH.length+' odblokowane'; }
   drawQuestPanel();
   document.getElementById('mode').textContent=S&&S.inf?'♾ Bez końca':'☀ Jeden dzień';
   document.getElementById('burger').classList.add('on');
@@ -982,6 +1106,7 @@ function passTime(min){
 /* tryb bez końca: o północy zaczyna się kolejny dzień i ktoś może znaleźć kitrunek */
 function newDay(){
   if(!S.inf||dayNo()<=S.day)return;
+  closeDay(S.day); S.dc=null;
   S.day=dayNo(); log(`Północ minęła. Zaczyna się dzień ${S.day}.`);
   if(S.kit.p+S.kit.g>0&&Math.random()<KIT_RISK){ S.kit.p=Math.floor(S.kit.p/2); S.kit.g=Math.floor(S.kit.g/2); saveKit(); log('Ktoś znalazł twój kitrunek i zabrał połowę.','bad'); }
 }
@@ -991,7 +1116,7 @@ function search(){
   heroUntil=Date.now()+1500; setTimeout(heroPose,1550);
   const l=L[S.at], pl=S.pools[l.id];
   passTime(SEARCH_MIN); if(S.over)return;
-  S.searches++; S.hp-=2;
+  S.searches++; stat('prz'); S.hp-=2;
   const luck=Math.max(0.15, 0.85-pl.searched*0.3);
   let fp=0,fg=0;
   for(let i=0;i<pl.p;i++) if(Math.random()<luck) fp++;
@@ -1019,11 +1144,13 @@ function cashIn(){
   passTime(Math.max(5,Math.ceil(n/5)*5)); if(S.over)return;
   const v=S.bagP*PLASTIC+S.bagG*GLASS;
   S.cash+=v; S.totalP+=S.bagP; S.totalG+=S.bagG;
+  stat('p',S.bagP); stat('g',S.bagG); stat('zl',v); DC().e+=v; DC().b+=S.bagP+S.bagG; if(hod(S.t)>=22)ST.fl.noc=1;
   sfx('bottles'); sfx('cash',1.3);
   log(`Automat połknął ${S.bagP} plastik i ${S.bagG} szkło. +${zl(v)}`,'good');
   S.bagP=0;S.bagG=0; render();
 }
 function buy(item){
+  const c0=S.cash;
   const l=L[S.at]; if(!isOpen(l,S.t)){log('Zamknięte.','bad');return}
   if(item==='bulka'){ if(S.cash<2)return log('Brakuje na bułkę.','bad'); S.cash-=2; S.hp=Math.min(100,S.hp+20); passTime(5); sfx('eat'); log('Bułka z pasztetem. Lepiej. +20 sił','good'); }
   if(BAGS[item]){ const b=BAGS[item]; if(S.has[item])return;
@@ -1037,6 +1164,7 @@ function buy(item){
   if(MENU[S.at]&&MENU[S.at][item]){ const j=MENU[S.at][item]; if(item==='kajak'&&!kajakOpen(S.t))return log('Kajaki: czynne 12–20.','bad'); if(S.cash<j.price)return log(`Brakuje na: ${j.n.toLowerCase()}.`,'bad');
     S.cash-=j.price; S.hp=Math.min(100,S.hp+j.hp); passTime(j.min); sfx(item==='kajak'?'rest':'eat'); log(item==='kajak'?`Godzina na kajaku, cisza i woda. +${j.hp} sił`:`${j.n} ${WHERE[S.at]}. +${j.hp} sił`,'good'); }
   if(item==='piwo'){ if(S.cash<4)return log('Brakuje.','bad'); S.cash-=4; S.hp=Math.min(100,S.hp+35); S.bagG++; passTime(15); sfx('drink'); log(`${S.at==='ryj'?'Piwo w zajeździe.':'Piwo na ławce przed sklepem.'} +35 sił i jedna butelka więcej do zwrotu.`,'good'); }
+  if(S.cash<c0){ stat('wyd',c0-S.cash); DC().s+=c0-S.cash; if(item==='kajak')ST.fl.kajak=1; if(RIDES[item]&&/rower/.test(item))ST.fl.rower=1; }
   render();
 }
 function stash(){
@@ -1065,7 +1193,7 @@ const CHURCHES=['michal','duch','kosciolw'];
 const PRAY_HP=25;
 function pray(){
   if(!CHURCHES.includes(S.at)||S.prayed===dayNo())return;
-  S.prayed=dayNo(); passTime(15); if(S.over)return;
+  S.prayed=dayNo(); ST.ko[S.at]=1; passTime(15); if(S.over)return;
   S.hp=Math.min(100,S.hp+PRAY_HP); sfx('angel'); log(`Chwila ciszy w ławce. Lżej na duszy. +${PRAY_HP} sił`,'good'); render();
   banner(ART[S.at],'ŁASKA SPŁYNĘŁA!',L[S.at].name,'„Anioł Stróż odhaczył cię na liście. Powiedział, że na dziś wystarczy, bo jeszcze zaczniesz unosić się nad ławką i kto pozbiera butelki? Wróć jutro.”',[`⚡ +${PRAY_HP} sił`,'⏳ następna jutro'],[['Amen!','closeQuest()']],true);
 }
@@ -1091,7 +1219,7 @@ function faint(){
   sfx('faint'); LAST.bad=Date.now()+1000;
   log('Ciemność. Odpływasz na chodniku...','bad');
   const stolen=Math.ceil((S.bagP+S.bagG)/2);
-  S.hp=35; S.t+=180; S.faints=(S.faints||0)+1;
+  S.hp=35; S.t+=180; S.faints=(S.faints||0)+1; stat('omdl');
   let s=stolen; while(s>0&&(S.bagP||S.bagG)){ if(S.bagG){S.bagG--}else{S.bagP--} s--; }
   /* butelki giną zawsze, gotówka z kieszeni czasem */
   const money=Math.random()<FAINT_ROB?Math.ceil(S.cash*50)/100:0; S.cash=Math.round((S.cash-money)*100)/100;
@@ -1213,6 +1341,7 @@ function questFinish(){
   if(id==='zbychu')S.bagG-=GLASS_QUEST;
   if(n.need)S[n.need.k]-=n.need.n;
   S.cash+=n.pay; S.hp=Math.min(100,S.hp+n.hp); (S.qd=S.qd||{})[id]=dayNo(); S.q=null;
+  stat('zlec'); stat('zl',n.pay); DC().e+=n.pay; DC().q++;
   closeQuest(); sfx('cash'); log(`Zlecenie wykonane (${n.who}): ${[n.pay?'+'+zl(n.pay):'',n.hp?`+${n.hp} sił`:''].filter(Boolean).join(', ')}`,'good'); render();
 }
 
@@ -1258,20 +1387,30 @@ function searchEvent(){
 function pick(a){return a[Math.floor(Math.random()*a.length)]}
 function log(t,c=''){ if(c==='bad')sfx('bad'); if(c==='luck'){sfx('luck',.35);c='good'}S.log.unshift({t:`[${fmt(S.t)}] ${t}`,c}); S.log=S.log.slice(0,6); }
 
+/* dopisek do ekranu końca dnia: dzień na tle wczoraj i średniej, nowe osiągnięcia */
+function endChips(){
+  const d=DC(), h=ST.days, y=h.length>1?h[h.length-2]:null, avg=h.length>1?h.slice(-8,-1).reduce((a,x)=>a+x.zl,0)/Math.min(7,h.length-1):0;
+  let c=`<span class="chip">Dziś: <b>${d.b}</b> butelek</span><span class="chip">Zlecenia: <b>${d.q}</b></span><span class="chip">Wydane: <b>${fz(d.s)}</b></span>`;
+  if(y){ const df=d.e-y.zl; c+=`<br><span class="chip">Wczoraj: <b>${fz(y.zl)}</b> ${df>=0?'▲ +':'▼ '}${fz(Math.abs(df))}</span><span class="chip">Średnia: <b>${fz(avg)}</b></span>`; }
+  const nw=ST.newToday||[]; ST.newToday=[]; if(nw.length)c+=`<br><span class="chip" style="border-color:#ffd23f">🏆 Nowe: <b>${nw.join('</b>, <b>')}</b></span>`;
+  return `<div class="endchips">${c}</div>`;
+}
 /* ===== KONIEC ===== */
 function endGame(){
+  closeDay(S.day||1);
   S.over=true; S.t=END; sfx('end'); dropSave('day');
   const left=S.bagP*PLASTIC+S.bagG*GLASS;
   if(S.kit.p+S.kit.g>0 && Math.random()<KIT_RISK){ S.kit.p=Math.floor(S.kit.p/2); S.kit.g=Math.floor(S.kit.g/2); S.kitLost=true; saveKit(); }
   let best=0; try{best=+localStorage.getItem('menel_best')||0}catch(e){}
-  const rec=S.cash>best; if(rec){try{localStorage.setItem('menel_best',S.cash)}catch(e){}}
+  const rec=S.cash>best; if(rec){try{localStorage.setItem('menel_best',S.cash)}catch(e){}} if(rec&&best>0)ST.fl.rekord=1;
+  achCheck();
   document.getElementById('endtitle').textContent= rec?'NOWY REKORD':'PÓŁNOC';
   document.getElementById('endtxt').textContent= S.cash>=95?'Dzień jak z bajki. Starczy na tydzień.':S.cash>=60?'Przeżyłeś. Jutro to samo.':'Marny dzień. Pobiedziska nie były łaskawe.';
   document.getElementById('endcash').textContent=zl(S.cash);
   document.getElementById('endstats').innerHTML=`Oddane: ${S.totalP} plastik, ${S.totalG} szkło · przeszukań: ${S.searches} · w drodze: ${Math.round(S.walked/60*10)/10} h`+
     (left?`<br>Przepadło w torbie: ${zl(left)}`:'')+
     (S.kit.p+S.kit.g?`<br>W kitrunku na jutro: ${S.kit.p} plastik, ${S.kit.g} szkło (${zl(S.kit.p*PLASTIC+S.kit.g*GLASS)})`:'')+
-    (S.kitLost?'<br>Ktoś znalazł twój kitrunek w nocy i zabrał połowę.':'');
+    (S.kitLost?'<br>Ktoś znalazł twój kitrunek w nocy i zabrał połowę.':'')+endChips();
   document.getElementById('end').classList.add('on');
   render();
 }
@@ -1349,7 +1488,8 @@ function render(){
   let best=0; try{best=+localStorage.getItem('menel_best')||0}catch(e){}
   document.getElementById('best').textContent=zl(best);
   document.querySelector('#hud .rec').style.display=S.inf?'none':'';
-  if(LITE){ saveGame(); return; } /* podczas chodzenia z otwartą planszą scena pod spodem czeka do końca marszu */
+  if(LITE){ saveGame(); return; }
+  achCheck(); /* podczas chodzenia z otwartą planszą scena pod spodem czeka do końca marszu */
   document.getElementById('sky').style.background=skyFor(S.t);
   setH('city',cityFor(l.id,S.t));
   const wies=!screenOf(S.pos.c); /* ekran 0 = wsie */
@@ -1535,7 +1675,7 @@ function trainPopup(){
 function ride(paid){
   closeQuest(); if(S.over||S.at!==station())return;
   const back=S.at==='dworzecp';
-  if(paid){ if(S.cash<TICKET)return; S.cash-=TICKET; }
+  if(paid){ if(S.cash<TICKET)return; S.cash-=TICKET; stat('wyd',TICKET); DC().s+=TICKET; }
   const caught=!paid&&Math.random()<CATCH;
   const to=caught||back?'pkp':'dworzecp';
   passTime(caught?TRAIN_MIN/2+60:TRAIN_MIN); if(S.over)return;
@@ -1543,6 +1683,7 @@ function ride(paid){
   if(caught){ const f=Math.min(S.cash,FINE); S.cash-=f;
     log(`Kanar! Wysiadasz w Biskupicach, mandat ${zl(f)}${f<FINE?' (wszystko, co miałeś)':''}. Wracasz pieszo na dworzec w Pobiedziskach.`,'bad'); }
   else log(back?'Z powrotem w Pobiedziskach.':'Poznań Główny. Wielkie miasto, dużo koszy.','good');
+  if(caught)stat('mand'); else if(!back)stat('pozn');
   render();
 }
 
@@ -1685,7 +1826,7 @@ function resetAll(b){
   if(!b.dataset.sure){ b.dataset.sure='1'; t.textContent='Na pewno? Stuknij jeszcze raz';
     setTimeout(()=>{delete b.dataset.sure; t.textContent='Zacznij od zera'},3000); return; }
   delete b.dataset.sure; t.textContent='Zacznij od zera';
-  try{['menel_gear','menel_kit','menel_best',SAVE.day,SAVE.inf].forEach(k=>localStorage.removeItem(k))}catch(e){}
+  try{['menel_gear','menel_kit','menel_best',STK,SAVE.day,SAVE.inf].forEach(k=>localStorage.removeItem(k))}catch(e){} ST=freshStats();
   S=newState(); render(); drawMenu(); closeOverlays(); document.getElementById('intro').classList.add('on');
 }
 function startGame(inf){
@@ -1697,7 +1838,7 @@ function startGame(inf){
   if(!seen)showTut();
 }
 /* ten sam numer co WERSJA w sw.js */
-document.getElementById('ver').textContent='v72';
+document.getElementById('ver').textContent='v73';
 S=newState(); render(); soundIcon(); drawMenu();
 addEventListener('pagehide',saveGame);
 </script>
