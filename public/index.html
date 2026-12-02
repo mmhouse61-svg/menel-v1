@@ -1275,15 +1275,17 @@ let heroUntil=0;
 /* auto i hulajnoga z celów: pokazujemy to, co kupione później */
 function wheels(){ const a=own('auto'), h=own('hulajnoga'); return a&&h?(S.goals.hulajnoga>=S.goals.auto?'hulajnoga':'auto'):a?'auto':h?'hulajnoga':''; }
 function heroPose(){ const h=document.getElementById('hero'), p=Date.now()<heroUntil?'szuka':'stoi';
-  h.className=p==='szuka'?'szuka':''; 
+  { const cn=p==='szuka'?'szuka':''; if(h.className!==cn)h.className=cn; }
+
   const g=wheels()||S.ride||(S.has.worek?'worek':S.has.torba?'torba':''), f=p+(g?'-'+g:''); // pojazd przed workiem i torbą
   if(h.dataset.p!==f){h.dataset.p=f; h.src=`img/bohater-${f}.webp`;} }
 /* zmierzch 18–19, noc 19–5, świt 5–7 */
 function nightLevel(t){ const h=(t%1440)/60; return h>=19||h<5?1:h>=18?h-18:h<7?(7-h)/2:0; }
+let LITE=false;
 const _h={};
 function setH(id,h){ if(_h[id]===h)return; _h[id]=h; document.getElementById(id).innerHTML=h; }
 function render(){
-  document.getElementById('scene').style.setProperty('--noc',nightLevel(S.t));
+  { const nl=nightLevel(S.t), scn=document.getElementById('scene'); if(scn._nl!==nl){scn._nl=nl; scn.style.setProperty('--noc',nl);} }
   questExpire();
   const l=L[S.at];
   document.getElementById('clock').textContent=fmt(S.t);
@@ -1296,11 +1298,12 @@ function render(){
   let best=0; try{best=+localStorage.getItem('menel_best')||0}catch(e){}
   document.getElementById('best').textContent=zl(best);
   document.querySelector('#hud .rec').style.display=S.inf?'none':'';
+  if(LITE){ saveGame(); return; } /* podczas chodzenia z otwartą planszą scena pod spodem czeka do końca marszu */
   document.getElementById('sky').style.background=skyFor(S.t);
   setH('city',cityFor(l.id,S.t));
   const wies=!screenOf(S.pos.c); /* ekran 0 = wsie */
   const art=l.tile?(l.id==='ulica'?(wies?'szosa':'ulica'):(l.id==='las'?'zarosla':'trawnik')+(wies?'-wies':'')):ART[l.id], sc=document.getElementById('scene');
-  sc.classList.toggle('art',!!art); sc.classList.toggle('deszcz',wx===WEATHER.deszcz); sc.style.backgroundImage=art?`url(img/${art}.jpg)`:'';
+  sc.classList.toggle('art',!!art); sc.classList.toggle('deszcz',wx===WEATHER.deszcz); {const bg=art?`url(img/${art}.jpg)`:''; if(sc._bg!==bg){sc._bg=bg; sc.style.backgroundImage=bg;}}
   heroPose();
   const home=l.id==='lawka'&&own('kawalerka');
   document.getElementById('lname').textContent=home?'Twoja kawalerka':l.name;
@@ -1437,10 +1440,9 @@ function drawBoard(){
     clouds+=`<g class="cloud" style="animation-duration:${dur}s;animation-delay:-${((now+off)%dur).toFixed(2)}s"><g transform="translate(0 ${y}) scale(${k})"><path d="M20 40a18 18 0 0 1 12-30a26 26 0 0 1 46-4a20 20 0 0 1 30 12a14 14 0 0 1-4 27H26a8 8 0 0 1-6-5z" fill="#fff"/></g></g>`;
   });
   o+=linkArrows(scr);
-  document.getElementById('mapsvg').setAttribute('viewBox',scr<2?'-44 0 888 360':'-44 -34 888 426');
-  const sv=document.getElementById('mapsvg');
+  const sv=document.getElementById('mapsvg'); const vb=scr<2?'-44 0 888 360':'-44 -34 888 426'; if(sv.getAttribute('viewBox')!==vb)sv.setAttribute('viewBox',vb);
   /* teren, drzewa i chmury przerysowujemy tylko przy zmianie ekranu; co krok zmienia się wyłącznie warstwa #bdy (bez migania) */
-  if(sv._k!==scr||!sv.querySelector('#bdy')){ sv.innerHTML=`<g id="bst">${stat}${hit}</g><g id="brt"></g><g id="bpn"></g><g id="bpw"></g><g id="btl"></g><g id="bcl" pointer-events="none">${clouds}</g>`; sv._k=scr; }
+  if(sv._k!==scr||!sv.querySelector('#bpw')){ sv.innerHTML=`<g id="bst">${stat}${hit}</g><g id="brt"></g><g id="bpn"></g><g id="bpw"></g><g id="btl"></g><g id="bcl" pointer-events="none">${clouds}</g>`; sv._k=scr; }
   /* warstwy zapisujemy tylko gdy się zmieniły: przy kroku to sam pionek (i trasa), ikony miejsc nie są przebudowywane */
   [['brt',rt],['bpn',pins],['bpw',pawn],['btl',o]].forEach(([id,h])=>{ const e=document.getElementById(id); if(e._h!==h){e.innerHTML=h; e._h=h;} });
 }
@@ -1606,12 +1608,12 @@ function walkPath(path,closeMap,then){
       while(S.acc>=5&&!S.over){S.acc-=5; passTime(5); if((S.faints||0)!==f0){stop=true;break}}
       if(!stop&&!S.over&&!PLACE_AT[c+','+r]&&Math.random()<0.04){travelEvent();stop=true}
     }
-    render(); if(mapOpen())drawBoard();
+    LITE=mapOpen(); render(); if(LITE)drawBoard(); LITE=false;
     if(stop||S.over){ finish(); return }
     setTimeout(step,260);
   })();
   function finish(){
-    WALKING=false; document.getElementById('mapsvg').classList.remove('walk');
+    LITE=false; WALKING=false; document.getElementById('mapsvg').classList.remove('walk');
     if(!S.over&&PLACE_AT[S.pos.c+','+S.pos.r]&&S.at!==wasAt){log(`Docierasz: ${L[S.at].name}.`);}
     if(closeMap)toggleMap(false);
     render(); if(mapOpen()){updateBar();drawBoard();}
@@ -1643,7 +1645,7 @@ function startGame(inf){
   if(!seen)showTut();
 }
 /* ten sam numer co WERSJA w sw.js */
-document.getElementById('ver').textContent='v68';
+document.getElementById('ver').textContent='v70';
 S=newState(); render(); soundIcon(); drawMenu();
 addEventListener('pagehide',saveGame);
 </script>
