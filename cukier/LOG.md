@@ -107,3 +107,10 @@
 - Decyzje: stroje i asortyment tylko wygląd; KuKirin jako easter egg.
 - Niedokończone / ryzyka: auto/hulajnoga w Asortymencie nietestowane; 6 zakładek w Progres może się łamać; design/ bez kopii.
 - Następny krok: pograć w v82 i spisać 3 rzeczy, które wkurzają.
+
+## 2026-12-02 23:20 — Poznań wg mapy, Uliczny Wojownik (v83–v86)
+- Zrobione: bloki w Poznaniu; układ wg OSM z Wartą, Maltą, Rusałką i mostami; Kopiec naprzeciw Term; nowa nazwa i animowany ekran startowy z golfem; poprawka ramki przewijania i ikon. Online v86.
+- Zmienione pliki: public/index.html, public/sw.js, public/manifest.json, cukier/; design/mapa, design/demo-start lokalnie.
+- Decyzje: dzielnice jak na prawdziwej mapie (prośba o realizm); nazwa „Uliczny Wojownik” (prośba Marcina).
+- Niedokończone / ryzyka: nic nieograne na telefonie; kilka współrzędnych z pamięci, nie z OSM; podgląd mapy nieaktualny dla Kopca; Warta nieciągła między planszami.
+- Następny krok: sprawdzić start v86 na telefonie i spisać 3 rzeczy, które wkurzają.
