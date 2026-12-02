@@ -100,3 +100,10 @@
 - Zrobione: wypchnięto na GitHub commity z notatkami (parking przycisków, stan po v79); HEAD = origin/main.
 - Niedokończone / ryzyka: `design/` tylko lokalnie (508 MB), bez kopii.
 - Następny krok: pograć w v79 na telefonie i spisać 3 rzeczy, które wkurzają.
+
+## 2026-12-02 19:07 — Stroje, asortyment i easter egg (v80–v82)
+- Zrobione: strój Mikołaja (16 grafik, Codex) i zakładka Stroje; Asortyment po demie; ukryty KuKirin. Online v82, Marcin potwierdził, że działa.
+- Zmienione pliki: public/index.html, public/sw.js, public/img/mikolaj-*, NOTATKI.md, cukier/; design/mikolaj, design/demo-asortyment lokalnie.
+- Decyzje: stroje i asortyment tylko wygląd; KuKirin jako easter egg.
+- Niedokończone / ryzyka: auto/hulajnoga w Asortymencie nietestowane; 6 zakładek w Progres może się łamać; design/ bez kopii.
+- Następny krok: pograć w v82 i spisać 3 rzeczy, które wkurzają.

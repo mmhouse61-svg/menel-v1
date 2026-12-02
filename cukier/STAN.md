@@ -1,21 +1,22 @@
 # Stan projektu: Menel: Pobiedziska
-Zaktualizowano: 2026-12-02 14:18
+Zaktualizowano: 2026-12-02 19:07
 
 ## Kierunek
 Przeglądarkowa gra na telefon (poziomo) o zbieraniu butelek z kaucją w Pobiedziskach; tryby „Jeden dzień” (7:00–24:00) i „Bez końca” z celami. Prototyp dla siebie, hostowany jak gry Łucji i Róży. Bez planu biznesowego, cel: grywalna, zbalansowana wersja.
 
 ## Gdzie jesteśmy
-- Online **v79**: https://mmhouse61-svg.github.io/menel-v1/ (repo mmhouse61-svg/menel-v1; push do `main` = wdrożenie, po „wrzuć”/„wdrażaj” od Marcina). Wersja w menu ☰.
+- Online **v82**: https://mmhouse61-svg.github.io/menel-v1/ (repo mmhouse61-svg/menel-v1; push do `main` = wdrożenie, po „wrzuć”/„wdrażaj” od Marcina). Wersja w menu ☰.
 - v61–v66: wszystkie 45 teł Poznania (5 dzielnic + Giełda na Bema ze zdjęcia Marcina), autorzy zdjęć w zakładce Grafiki. Źródła i arkusze w `design/poznan/` poza gitem.
 - v67–v70: koniec migania na telefonie (plansza w warstwach, pauza animacji i lekki render w trakcie chodzenia, `LITE`); Marcin potwierdził, że działa.
 - v71–v72: 33 zlecenia (3 stare + 10 wiejskich + 20 poznańskich, część między dzielnicami); silnik: kind carry/fetch/find/bring w `QUESTS`.
 - v73–v78: osiągnięcia (20) i statystyki (localStorage `menel_stats`), menu ☰ w jednej kolumnie z „Wróć do gry” na górze, okno Progres z zakładkami Osiągnięcia / Statystyki / Zlecenia (po 3 w rzędzie, klik = opis) / Grafiki. v79: dziennik 10 wpisów, widoczne 3, reszta do przewinięcia.
+- v80: strój Mikołaja (zakładka Stroje, `public/img/mikolaj-*`; skrypty gen.sh/fit.py w `design/mikolaj/`). v81: Asortyment (zdejmowanie sprzętu, tylko wygląd). v82: easter egg, 7 stuknięć w linijkę wersji w ☰ daje KuKirina; Marcin potwierdził, że działa.
 - Wszystko wypchnięte na GitHub (HEAD = origin/main, 2.12). Folder `design/` (508 MB: zdjęcia źródłowe, demo przycisków A/B/C, projekt osiągnięć) jest tylko lokalnie, poza gitem; warto zrobić kopię.
 - Na telefonie Claude nic nie testował (Marcin sprawdza sam); testy w Chrome (kod, headless zrzuty z lokalnego serwera).
 - Kod: `public/index.html` + `public/sw.js` (podbij wersję w obu, nowe pliki do listy w sw.js). [NOTATKI.md](../NOTATKI.md).
 
 ## Następny krok
-1. **Pograć w v79 na telefonie (Poznań, zlecenia, osiągnięcia) i spisać 3 rzeczy, które wkurzają** (trasy, nagrody zleceń, czytelność). Dopiero z tej listy wybieramy kolejne prace; to krok zalegający od 1.12.
+1. **Pograć w v82 na telefonie (Poznań, zlecenia, stroje, asortyment) i spisać 3 rzeczy, które wkurzają** (trasy, nagrody zleceń, czytelność). Dopiero z tej listy wybieramy kolejne prace; to krok zalegający od 1.12.
 2. Dostroić stawki zleceń i osiągnięcia po graniu (np. „Weteran”, „Własny kąt” niesprawdzone w prawdziwej grze).
 3. Jeśli wróci temat przycisków: demo A/B/C w `design/demo-buttony/warianty.png`.
 
@@ -71,6 +72,9 @@ Przeglądarkowa gra na telefon (poziomo) o zbieraniu butelek z kaucją w Pobiedz
 - 2026-12-02 — Menu ☰: jedna kolumna, wszystkie przyciski tej szerokości, „Wróć do gry” na górze; zlecenia, osiągnięcia, statystyki i autorzy grafik w oknie Progres (zakładki) (prośba Marcina).
 - 2026-12-02 — Migotanie na telefonie: renderowanie w warstwach i lekki render podczas chodzenia; bez filtrów i ciężkich animacji w SVG planszy (telefon przerysowuje cały ekran).
 - 2026-12-02 — Nowy styl przycisków (komiks, nieregularny kształt) odłożony na parking po 3 iteracjach demo.
+- 2026-12-02 — Stroje są darmowe i tylko wizualne.
+- 2026-12-02 — Asortyment zmienia tylko wygląd, pojemność i szybkość zostają (nie ruszamy balansu).
+- 2026-12-02 — KuKirin za 7 stuknięć w wersję to ukryty easter egg, bez podpowiedzi w grze.
 
 ## Parking pomysłów
 - Osobne nocne tła niepotrzebne (noc i deszcz załatwione nakładką).
@@ -86,3 +90,4 @@ Wszystkie pomysły są w [BACKLOG.md](../BACKLOG.md).
 - Prawdziwy sklep w Pobiedziskach i jego godziny: czeka na zrzut.
 - Podróż dalej niż Poznań: kierunek nieustalony.
 - Strażnik (2.12): znów cała sesja to dodatki (tła, 30 zleceń, osiągnięcia, menu, przyciski), a lista 3 uwag z grania nadal nie powstała; kolejne funkcje dopiero po niej.
+- Strażnik (2.12, wieczór): kolejne trzy dodatki (stroje, asortyment, easter egg) przed listą 3 uwag z grania.
