@@ -1935,7 +1935,11 @@ function startGame(inf){
   if(!seen)showTut();
 }
 /* ten sam numer co WERSJA w sw.js */
-document.getElementById('ver').textContent='v81';
+document.getElementById('ver').textContent='v82';
+/* ukryty prezent: 7 stuknięć w numer wersji daje KuKirina w bieżącej grze */
+{ let n=0; document.getElementById('ver').parentElement.addEventListener('click',()=>{
+  if(++n<7||!S||!S.live||own('hulajnoga'))return;
+  S.goals.hulajnoga=dayNo(); delete OFF.hulajnoga; OFF.auto=1; recalcCap(); saveGame(); render(); sfx('cash'); log('Dostałeś Hulajnogę KuKirin!'); closeBurger(); }); }
 S=newState(); render(); soundIcon(); drawMenu();
 addEventListener('pagehide',saveGame);
 </script>
